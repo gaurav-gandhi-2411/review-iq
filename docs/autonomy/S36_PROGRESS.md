@@ -86,8 +86,27 @@ Done: audit, the urgent fixes (PRs open), the next-steps plan. See the queue and
 | 2d-2 | required check vs Docker Hub 429 | **#678**: postgres image from ECR Public | self-tests on its own run |
 | 1e | A18 120b secondary | **#677**: scored once, INCOMPLETE n = 45; verifier 14/14 | PR comment |
 | 2d-3 | #485 conflict | **resolved**, net diff 5 lines (Gemini wording on main's newer bindings) | pushed |
-| 2b | #610 CLEAN + screenshots | see below | |
-| 3 | Plan | `docs/plans/s37-next-steps.md` | |
+| 2b | #610 CLEAN + screenshots | **done, not merged**: main merged twice (second time after #660), lockfile regenerated, criticals cleared (`npm audit` 0), lint 0, 70/70 tests, build OK; screenshots re-rendered in CI and committed in `reports/screenshots/s36-tailwind4/`; PR body lists every difference | below |
+| 3 | Plan | `docs/plans/s37-next-steps.md` | this PR |
+
+### 2b detail: every visual difference in #610 (pixel diff, 24 pairs, CI runs 49896951867 before / 49896876876 after)
+
+- 360 px dashboard (normal, urgent, error, empty): **identical**. Dark = light in every pair.
+- 1280 px dashboard: (1) the range selector's chips and border box are about 3 px taller, and everything below moves down 3 px (error
+  and empty states: a pure 3 px shift, 0 residual); (2) normal and urgent states: the urgent card's heading block is about 5-6 px
+  taller, so its rows sit lower; page height +9 px (2720 -> 2729); text, colours and borders unchanged.
+- Login (both widths): (3) the autofocused "Work email" input shows a dark outline around its green focus ring (0.14 / 0.43 percent
+  of pixels). The only difference a user would plausibly notice.
+- /try (both widths): (4) the header's bottom shadow/border renders differently (rows 57-60, full width, 0.44 percent).
+- Not covered: session-gated pages (no fixture preview).
+
+## Incidents and concurrent activity
+
+- **#660 (jsdom 30 -> 31, a major, dev-only) was merged to main at 2026-12-16 20:26 UTC by the `gaurav-gandhi-2411` account, not by
+  this session** (this session merged nothing). It made #610 conflict on the lockfile (resolved) and put #675-#678 BEHIND (updated).
+  BELIEVED: GG, or another session using GG's gh credentials.
+- The GitHub API rate limit for the account ran out twice (20:35, 20:38 UTC) with this session having made a few hundred calls; another
+  consumer on the same account is active. Waited for the reset rather than retrying in a loop.
 
 ## Decisions log
 

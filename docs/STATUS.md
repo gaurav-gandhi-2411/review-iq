@@ -22,7 +22,9 @@ Record: `docs/autonomy/S36_PROGRESS.md`. Plan: `docs/plans/s37-next-steps.md`.
   `bypassrls-check` (#678 pulls the image from ECR Public).
 - **A18 120b secondary scored once, INCOMPLETE n = 45 of 200** (#677, verifier 14/14): R1+ 44/45 vs 120b 41/45, paired +0.067
   [0.000, 0.156], McNemar 3 vs 0 (p 0.25). Not gating; P1 PASS unchanged.
-- #485's conflict resolved (net diff 5 lines). #610 refreshed (lockfile, criticals cleared) with new before/after screenshots.
+- #485's conflict resolved (net diff 5 lines). #610 refreshed (lockfile, criticals cleared) with new before/after screenshots and a
+  list of every visual difference (4 found; 360 px dashboards identical); still needs GG's sign-off.
+- #660 (jsdom 31, dev) was merged to main at 20:26 UTC on 12-16 by GG's account during this session, not by S36.
 - claude-config: the live checkout is on `origin/main` with #82 live; it still carries uncommitted edits (report only).
 - **Billed cost not verified** (no billing export; the Budget API sits behind another project's quota setting). GG: Console cost view.
 
