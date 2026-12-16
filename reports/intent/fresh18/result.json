@@ -96,6 +96,42 @@
     0.0186,
     0.0251
    ]
+  },
+  "r1_plus_vs_120b_subsample": {
+   "router_recall": {
+    "k": 44,
+    "n": 45,
+    "rate": 0.9778,
+    "wilson95": [
+     0.8843,
+     0.9961
+    ]
+   },
+   "llm_recall": {
+    "k": 41,
+    "n": 45,
+    "rate": 0.9111,
+    "wilson95": [
+     0.7927,
+     0.9649
+    ]
+   },
+   "paired": {
+    "delta": 0.0667,
+    "boot95": [
+     0.0,
+     0.1556
+    ],
+    "n": 45
+   },
+   "mcnemar": {
+    "router_only": 3,
+    "llm_only": 0,
+    "p": 0.25
+   },
+   "missed_by_both": 1,
+   "n_registered": 200,
+   "complete": false
   }
  }
 }
