@@ -1,9 +1,30 @@
 # Samidha Reviews: status
 
-Updated at the end of every session. Last update: 2026-11-02 (S35; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
+Updated at the end of every session. Last update: 2026-12-17 IST (S36; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
 session or by a committed artifact (command and output exist); BELIEVED = inferred or stated by someone else,
 not observed. Synthetic = produced on generated data, never a statement about real customers.
 
+
+## Session 36 (2026-12-17 IST, after a six-week gap): audit, unblocking CI, next-steps plan
+
+Record: `docs/autonomy/S36_PROGRESS.md`. Plan: `docs/plans/s37-next-steps.md`.
+
+- **Production unchanged and healthy over six weeks** (VERIFIED, 11-02 to 12-16 UTC): no deploy since `review-iq-00111-kfc` (11-03);
+  `/health` 200 in 0.4 s; `llm.rate_limited` 0, `llm.failover` 0, `db_timeout` 1 (12-12); failover probe 50/50; backups and the
+  restore test green; classify private (403). 80 of 82 ERROR logs are one external scan on 12-11 against endpoints that fail closed.
+- **Uptime alerts flapped** (13 failure-rate and 3 availability openings, all auto-resolved) while Cloud Run served 200s: the failures
+  are 500s at about 7 s from the Firebase Hosting edge in front of Cloud Run (BELIEVED mechanism). No app change made.
+- **Models:** both Groq orgs serve gpt-oss-120b and 20b; neither is on Groq's deprecation page (VERIFIED).
+- **The 2026-12-31 braces deadline is moot:** GitHub WITHDREW GHSA-vfj7-8cjw-p6xm on 2026-10-23 and `npm audit` no longer reports it.
+  #676 removes the dead allowlist entry. Tailwind 4 (#610) is no longer forced by a date.
+- **What actually blocked merging:** new critical advisories in dev tooling (cross-spawn, vite) failed the npm-audit job on every PR
+  since 12-07 (fixed in #675, lockfile only, CSS output byte-identical); and Docker Hub's anonymous-pull 429 failed the REQUIRED
+  `bypassrls-check` (#678 pulls the image from ECR Public).
+- **A18 120b secondary scored once, INCOMPLETE n = 45 of 200** (#677, verifier 14/14): R1+ 44/45 vs 120b 41/45, paired +0.067
+  [0.000, 0.156], McNemar 3 vs 0 (p 0.25). Not gating; P1 PASS unchanged.
+- #485's conflict resolved (net diff 5 lines). #610 refreshed (lockfile, criticals cleared) with new before/after screenshots.
+- claude-config: the live checkout is on `origin/main` with #82 live; it still carries uncommitted edits (report only).
+- **Billed cost not verified** (no billing export; the Budget API sits behind another project's quota setting). GG: Console cost view.
 
 ## Session 35 (autonomous prep, 2026-11-02): served R1+
 
@@ -588,9 +609,17 @@ branch for a few minutes (fixed in `c969e11`, nothing merged).
 | Error analysis of the router misses (S29) | #570 MERGED (analysis report, descriptive); the pre-registered Amendment 16 is a proposal in the encoder-first bullet, not started |
 | DB region (Sydney pooler, Cloud Run in Mumbai) | GG decides among options A to D in #499; Mumbai move is a plan only, about 20 to 30 min write freeze (BELIEVED), the backup lacks `auth.users` |
 | Engine deployment | Waits for the review-intent model |
-| Tailwind 4 (#106) | Plan in `docs/ops/tailwind4-migration-plan.md`, before the braces allowlist expires 2026-12-31 |
+| Tailwind 4 (#610) | GG's UI sign-off. No deadline any more: the braces advisory was withdrawn on 2026-10-23 (S36; #676 removes the entry) |
 
 ## GG must do
+
+S36, in unblock order:
+
+1. Merge the CI unblockers if not already merged: #678 (required check's image) and #675 (npm criticals); then #676 and #677.
+2. Decide the next phase: `docs/plans/s37-next-steps.md` (recommendation: one named brand, end to end; Judge.me store as its ingestion step).
+3. #610 Tailwind 4: visual sign-off on the refreshed screenshots, whenever convenient (no deadline).
+4. Check the Console cost view for 11-02 to now (not verifiable from here).
+5. Dependabot majors: #664 (python-dateutil 4.0.0), #660 (jsdom 31, dev). The S35 dateutil plan was for 3.0; re-check it for 4.0.
 
 S35, in unblock order (details: `docs/HANDOFF_S35.md`, section 6):
 
