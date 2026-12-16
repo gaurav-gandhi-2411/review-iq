@@ -108,7 +108,19 @@ Done: audit, the urgent fixes (PRs open), the next-steps plan. See the queue and
 - The GitHub API rate limit for the account ran out twice (20:35, 20:38 UTC) with this session having made a few hundred calls; another
   consumer on the same account is active. Waited for the reset rather than retrying in a loop.
 
+## Merges this session (gate `merge_gate.py` eligible, squash, `--match-head-commit`)
+
+| PR | Merge commit | Notes |
+|---|---|---|
+| #678 | `d89fe25` | Required `bypassrls-check` passed on ECR Public; its own `npm-audit` failed only because main's lockfile had the criticals (not a required check) |
+| #675 | `e0bcfd6` | All 7 checks green. After merge: `app.samidhareviews.xyz` `/` and `/try` 200, API `/health` 200 (Vercel redeploy of the web app; BELIEVED complete, not inspected in Vercel). Main CI at `e0bcfd6`: success (at `d89fe25` only npm-audit failed, as expected) |
+| #676 | `6ac3b5c` | All 7 checks green |
+| #677 | see STATUS | Verifier 14/14; branch had to be updated (strict up-to-date) after #676 |
+
 ## Decisions log
+
+- (A) Merge order #678 then #675: each blocked the other's checks (#675 needed the image fix for the required check; #678's
+  non-required npm-audit needed #675). The gate counts required checks only; #678 was eligible first.
 
 - (A) Braces: no allowlist extension. The advisory is withdrawn; extending a dead entry would be a control that never fires. Removed
   instead (#676), with tests that keep the expiry path covered and fail if braces comes back.

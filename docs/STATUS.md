@@ -19,7 +19,7 @@ Record: `docs/autonomy/S36_PROGRESS.md`. Plan: `docs/plans/s37-next-steps.md`.
   #676 removes the dead allowlist entry. Tailwind 4 (#610) is no longer forced by a date.
 - **What actually blocked merging:** new critical advisories in dev tooling (cross-spawn, vite) failed the npm-audit job on every PR
   since 12-07 (fixed in #675, lockfile only, CSS output byte-identical); and Docker Hub's anonymous-pull 429 failed the REQUIRED
-  `bypassrls-check` (#678 pulls the image from ECR Public).
+  `bypassrls-check` (#678 pulls the image from ECR Public). **Both merged** (#678 `d89fe25`, #675 `e0bcfd6`); web app 200 after.
 - **A18 120b secondary scored once, INCOMPLETE n = 45 of 200** (#677, verifier 14/14): R1+ 44/45 vs 120b 41/45, paired +0.067
   [0.000, 0.156], McNemar 3 vs 0 (p 0.25). Not gating; P1 PASS unchanged.
 - #485's conflict resolved (net diff 5 lines). #610 refreshed (lockfile, criticals cleared) with new before/after screenshots and a
@@ -617,7 +617,7 @@ branch for a few minutes (fixed in `c969e11`, nothing merged).
 
 S36, in unblock order:
 
-1. Merge the CI unblockers if not already merged: #678 (required check's image) and #675 (npm criticals); then #676 and #677.
+1. Nothing blocking: #678, #675 and #676 are merged; #677 merges by gate once its re-run CI is green (see the progress file).
 2. Decide the next phase: `docs/plans/s37-next-steps.md` (recommendation: one named brand, end to end; Judge.me store as its ingestion step).
 3. #610 Tailwind 4: visual sign-off on the refreshed screenshots, whenever convenient (no deadline).
 4. Check the Console cost view for 11-02 to now (not verifiable from here).
