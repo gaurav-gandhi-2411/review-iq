@@ -617,7 +617,7 @@ branch for a few minutes (fixed in `c969e11`, nothing merged).
 
 S36, in unblock order:
 
-1. Nothing blocking: #678, #675 and #676 are merged; #677 merges by gate once its re-run CI is green (see the progress file).
+1. Nothing blocking: #678, #675, #676 and #677 are merged (S36, by gate).
 2. Decide the next phase: `docs/plans/s37-next-steps.md` (recommendation: one named brand, end to end; Judge.me store as its ingestion step).
 3. #610 Tailwind 4: visual sign-off on the refreshed screenshots, whenever convenient (no deadline).
 4. Check the Console cost view for 11-02 to now (not verifiable from here).

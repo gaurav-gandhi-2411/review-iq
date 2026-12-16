@@ -115,7 +115,7 @@ Done: audit, the urgent fixes (PRs open), the next-steps plan. See the queue and
 | #678 | `d89fe25` | Required `bypassrls-check` passed on ECR Public; its own `npm-audit` failed only because main's lockfile had the criticals (not a required check) |
 | #675 | `e0bcfd6` | All 7 checks green. After merge: `app.samidhareviews.xyz` `/` and `/try` 200, API `/health` 200 (Vercel redeploy of the web app; BELIEVED complete, not inspected in Vercel). Main CI at `e0bcfd6`: success (at `d89fe25` only npm-audit failed, as expected) |
 | #676 | `6ac3b5c` | All 7 checks green |
-| #677 | see STATUS | Verifier 14/14; branch had to be updated (strict up-to-date) after #676 |
+| #677 | `caddb9f` | Verifier 14/14; branch updated after #676 (strict up-to-date), all 7 checks green |
 
 ## Decisions log
 
