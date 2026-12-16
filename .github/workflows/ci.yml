@@ -207,7 +207,7 @@ jobs:
       # Blocking gate: fail the build on any HIGH/CRITICAL-severity CVE. MODERATE/LOW
       # findings remain informational only, matching the Python gate's own threshold.
       # S17: scripts/npm_audit_gate.py == `npm audit --audit-level=high` except for a dated,
-      # reasoned allowlist (braces GHSA-vfj7-8cjw-p6xm: no patched 3.x, dev-only via tailwind 3).
+      # reasoned allowlist (empty since S36: the braces advisory it held was withdrawn 2026-10-23).
       - name: npm audit (blocking on high/critical CVEs, dated allowlist)
         run: python3 scripts/npm_audit_gate.py
 
