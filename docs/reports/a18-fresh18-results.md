@@ -26,7 +26,7 @@ Labels are SILVER (four-judge LLM panel consensus).
 | R1+ routed share, gold-no | 818 / 7,673 = 0.107 |
 | 20b yes-rate, gold-no | 166 / 7,673 = 0.022 |
 | 20b empty or missing rows | 0 and 0 (so the sensitivity analysis is identical) |
-| **120b secondary (200-item subsample)** | **NOT RUN.** The shared Groq pool is held by triage-iq's recorder. Deadline 2026-11-15 |
+| **120b secondary (200-item subsample)** | **INCOMPLETE, n = 45 of 200.** R1+ 44/45 vs 120b 41/45; paired delta +0.067, CI [0.000, +0.156]; McNemar 3 vs 0, p = 0.25. Scored once in S36 (see below); not gating |
 
 By category, gold-yes counts are apparel 170, beauty 49 and food 82.
 
@@ -34,8 +34,33 @@ By category, gold-yes counts are apparel 170, beauty 49 and food 82.
 
 - It shows that R1+ is **no worse than the LLM path the product can run on its own hardware** (gpt-oss-20b on a T4). Here R1+ is clearly
   better: 25 more complaints caught out of 301.
-- It does **not** show that R1+ matches the strongest LLM. The registered 120b comparison is secondary and has not run yet. In S32's
-  exploratory data, R1+ and 120b tied on S4 (138/147 each, CI [-0.048, +0.048]).
+- It does **not** show that R1+ matches the strongest LLM. The registered 120b comparison is secondary and finished only 45 of its 200
+  items (INCOMPLETE; section below): too few to say anything beyond "no sign that 120b catches what R1+ misses". In S32's exploratory
+  data, R1+ and 120b tied on S4 (138/147 each, CI [-0.048, +0.048]).
+
+## 120b secondary: INCOMPLETE, n = 45 (scored once, S36, 2026-12-16 UTC)
+
+The registered rule (Amendment 18, Comparators): "Deadline: 14 days after the labels are final. A partial run is analysed on its completed
+rows (a random subsample by construction), labelled INCOMPLETE with n." The run stopped at 45 of 200 items on 2026-11-02 (the shared
+ledger's `benchmark` cap); no later session continued it, and the 2026-11-15 deadline passed. S36 applied the rule: one scoring run.
+
+- Inputs: the same files as the primary result, plus the 120b rows `D:/ml-cache/s34/groq120_f18/gpt-oss-120b.jsonl` (private; 45 rows,
+  all `finish_reason=stop`, sha256 `5425b3e5...00e5`). The 45 are the first 45 ids of the registered Random(42) subsample order.
+- Input check before scoring: re-running the scorer without `--llm120` reproduced the committed `result.json` exactly (JSON-equal). With
+  `--llm120`, every field except the new `report_only.r1_plus_vs_120b_subsample` block is unchanged (P1 PASS stands).
+
+| Quantity (n = 45 gold-yes, subsample) | Value |
+|---|---|
+| R1+ recall | 44 / 45 = 0.978, Wilson [0.884, 0.996] |
+| gpt-oss-120b recall | 41 / 45 = 0.911, Wilson [0.793, 0.965] |
+| Paired delta R1+ minus 120b | +0.067, bootstrap 95 percent CI [0.000, +0.156] (10,000 resamples, seed 42) |
+| McNemar exact | router only 3, LLM only 0, p = 0.25 |
+| Missed by both | 1 |
+
+Reading: with n = 45 the interval is wide; it excludes a large 120b advantage on this subsample but is not evidence of parity at the -0.05
+margin over the full population, and it is not gating. Process note: the first scoring attempt pointed `--llm20` at the wrong directory,
+so the scorer crashed in the 20b sensitivity branch before writing anything (every 20b row read as empty, and an empty array has no
+boolean `~`). Nothing was scored or written by that attempt; the corrected run is the one scoring.
 - **A17's F2 failure stands and is not changed.** That was S4 recall against an absolute 0.85 bar on fresh17, lower bound 0.831. On fresh18,
   R1+ S4 recall has a lower bound of 0.911. That is reported here for continuity only.
 - Expectation, written before the draw: "P1 is expected to pass with room to spare; 20b is the weaker comparator." That is what happened.
