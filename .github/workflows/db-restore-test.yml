@@ -58,7 +58,7 @@ jobs:
       - name: Start throwaway postgres:17
         run: |
           docker run -d --name pgrestore -e POSTGRES_PASSWORD=restore_test \
-            -p 127.0.0.1:5432:5432 postgres:17 >/dev/null
+            -p 127.0.0.1:5432:5432 public.ecr.aws/docker/library/postgres:17 >/dev/null
           for i in $(seq 1 30); do
             docker exec pgrestore pg_isready -U postgres -q && break
             sleep 2
