@@ -134,6 +134,84 @@ Done: audit, the urgent fixes (PRs open), the next-steps plan. See the queue and
   project's 2.4.4, scikit-learn 1.9.1) layered over the project venv by a `.pth`. Nothing installed into any shared environment.
 - (A) Did not update the ~15 BEHIND parked PRs: each update reruns CI on a backlogged runner pool and none changes what GG decides.
 
+## Addendum (GG, after the plan): Docker Hub, Firebase 500s, billing, then GG's decisions
+
+### 1. Remaining Docker Hub pulls: #683, merged `89be2e8`
+
+`db-backup.yml`, `db-restore-test.yml`, `schema-drift-check.yml`, `pre-cutover-verification.yml` now use
+`public.ecr.aws/docker/library/postgres:17` (5 lines). Proven before merging by `workflow_dispatch` on the branch (VERIFIED):
+DB Backup 49932835312 (ECR digest `sha256:2c8b5bd9…`, dump 64K, integrity checks passed), DB Restore Test 49933422681 (restored
+that dump), Schema Drift 49932840480, Pre-Cutover 49932845414; no rate-limit lines in any log. Gate: eligible (no gate-4 path).
+Open: confirm the first scheduled backup (18:00 UTC) after the merge. Not covered: `Dockerfile`/`Dockerfile.classify` still use
+`python:3.11-slim` from Docker Hub (Cloud Build, not Actions; not seen failing).
+
+### 2. Uptime 500s: the failures never reach Cloud Run
+
+Script-level evidence (Cloud Monitoring `uptime_check/check_passed`, `uptime_checks` result log, Cloud Run request log):
+- 36 failure windows from 11-02 to 12-16; most are one checker location (a network blip near the checker); about 10 hit 4-6
+  regions at once.
+- Reach test, every multi-region window since 11-25 (VERIFIED; Cloud Run request logs keep about 30 days):
+
+  | window (UTC) | expected checks | reached Cloud Run | failures logged | sum |
+  |---|---|---|---|---|
+  | 11-25 10:30-10:45 | 90 | 84 (all 200) | 8 | 92 |
+  | 11-30 15:45-15:57 | 72 | 61 | 12 | 73 |
+  | 11-30 17:20-17:32 | 72 | 65 | 9 | 74 |
+  | 12-01 12:10-12:20 | 60 | 55 | 5 | 60 |
+  | 12-02 09:05-09:20 | 90 | 87 | 3 | 90 |
+  | 12-10 14:05-16:30 | 870 | 868 | 28 | 896 |
+  | 12-12 11:05-11:15 | 60 | 57 | 6 | 63 |
+  | 12-16 17:38-17:46 | 48 | 46 | 3 | 49 |
+
+  Arrivals plus failures equal the checks sent, so the failing checks never reached Cloud Run; Cloud Run answered every request
+  in every window with 200 (max 1.4 s; 6.9 s once, during an instance start at 12-16 17:42). The 12-10 exception (sum above
+  expected) is the Singapore-only stretch of 10 s timeouts: those requests reached Cloud Run and were answered fast, so the time was
+  lost between the edge and the checker.
+- Failure kinds since 11-17 (91): 49 REQUEST_EXCEPTION at 10 s, 28 HTTP 500 with a 14-byte body at about 1 s, 8 HOST_UNREACHABLE,
+  6 others (500/502/503 singles).
+- Firebase status: one Hosting incident since 11-02, "elevated 502 errors on requests for dynamic content", 11-11 19:25 to 11-12
+  18:06, overlapping our 11-11 19:23 window (that window predates log retention, so it is not reach-tested).
+- Real users: requests that reached Cloud Run in these windows were all 200; a real request that failed at the edge leaves no
+  record, because Firebase Hosting's Cloud Logging integration is off. UNKNOWN, not "none".
+- Cloud Run domain mapping: not available in asia-south1 (Google's list: asia-east1, asia-northeast1, asia-southeast1,
+  europe-north1, europe-west1, europe-west4, us-central1, us-east1, us-east4, us-west1) and Preview, "not recommended for production".
+
+Proposed (free; nothing changed, each needs GG's yes because it touches production config):
+1. Turn on Firebase Hosting's Cloud Logging integration, to see edge status codes for real traffic (volume far inside the free
+   50 GiB logging allotment).
+2. Add a second uptime check straight at the service's `run.app` URL, so an alert says "edge" or "app".
+3. Retry idempotent GETs once on 5xx in the web client (a small code change, normal review).
+4. Not recommended: a global external Application Load Balancer (the documented production path) costs about $18/month; moving
+   the service to a domain-mapping region moves the data path out of India.
+
+### 3. Billing
+
+Billing and Budget APIs were already enabled in the project. Budgets read (`reviewiq-prod-260813-monthly-cap`: 2,500). Actual spend:
+NOT VERIFIED, because no project on the billing account exports billing to BigQuery (checked all 15 projects) and no API returns
+spend without one. Usage (VERIFIED, Cloud Monitoring, 11-02 to 12-17): `review-iq` 103,958 instance-seconds and 431,043 requests;
+`review-iq-classify` 162 s and 766; `review-iq-admin` 25 s and 4. That is inside the Cloud Run free tier, which is shared across
+the billing account. Likely charges (BELIEVED): Secret Manager (17 secrets against 6 free versions), Artifact Registry (1.45 GB
+against 0.5 GB free). Four scheduler jobs exist (2 paused) against 3 free per billing account.
+
+### GG's decisions, acted on
+
+- **#610:** main merged in again (conflict with #680 in `web/package.json` resolved: `@vitejs/plugin-react` ^6.3.1, autoprefixer
+  dropped as in Tailwind 4; lockfile rebuilt; audit 0, lint 0, 70/70, build OK); all checks green, CLEAN at `aac30a4`. The merge
+  gate FAILS gate 4 on `web/src/pages/ApiKeys.tsx` (path segment "apikeys"); the change in that file is only
+  `focus:outline-none` to `focus:outline-hidden` on two inputs. A failing gate is a human merge (rule 70a; s31 spec 1), so it is
+  back in draft. The live smoke test waits for the merge.
+- **#660:** closed as GG's merge. Also by GG's account on 12-16 at 22:23-22:39 UTC: #673, #680, #664 (python-dateutil 4.0.0).
+- **Judge.me first:** runbook rewritten (`docs/runbooks/judgeme-test-store.md`, re-verified 2026-12-17); seed CSV
+  `ops/judgeme/seed-reviews.csv` built by `scripts/build_judgeme_seed_csv.py`; recorder takes `--secret judgeme-test-token`.
+  - Free-plan REST API: UNCONFIRMED (App Store free list does not mention it; the API page names no plan; judge.me/pricing returned
+    403 to fetching). Free route: a development store gets the Awesome plan free for testing (VERIFIED, help 8278390). CSV import
+    is on the Free plan (VERIFIED, help 8415368).
+  - Seed: 50 rows from the CC0 Women's E-Commerce Clothing Reviews corpus; ratings 1-5 = 9/9/8/9/15; 12 of the 18 low-star rows
+    name an actionable problem. 4,382 corpus rows were dropped by the leakage ledger before sampling; an independent per-body
+    re-check gives 0 sealed (of 11,583), 0 ledger and 0 excluded hashes; `leakage_ledger check` passes with the CSV tracked. The
+    quarantined held-out Hindi/Hinglish fixtures were NOT used (putting them in a store would expose them), and the Flipkart
+    vernacular subset was not used (its rows come from non-CC0 corpora).
+
 ## Deviations
 
 None against a registered rule.
