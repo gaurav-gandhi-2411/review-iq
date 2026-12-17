@@ -1,9 +1,40 @@
 # Samidha Reviews: status
 
-Updated at the end of every session. Last update: 2026-12-17 IST (S36; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
+Updated at the end of every session. Last update: 2026-12-17 UTC (S37; S36 on 2026-12-17 IST; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
 session or by a committed artifact (command and output exist); BELIEVED = inferred or stated by someone else,
 not observed. Synthetic = produced on generated data, never a statement about real customers.
 
+
+## Session 37 (2026-12-17 UTC, same day as S36): GG's decisions on the S36 report
+
+- **Live web app is 69 days stale** (VERIFIED). app.samidhareviews.xyz serves the 2026-10-09 production build (`60117920`).
+  - Vercel's Ignored Build Step canceled every later production build. On a push to main, `merge-base(HEAD, main)` is HEAD, so
+    the script always found `web/` unchanged; the #610 build log says exactly that.
+  - Never shipped: the #263 dashboard series (8 PRs, 10-11), #577 and #610. That is 17 commits, +3,674/−1,507 lines in `web/`.
+  - The live CSS still loads DM Serif/DM Sans (removed 10-11) and is Tailwind 3 output. S36's "web app 200 after" proved the page
+    loads, not that it was current.
+  - Fix with 4 regression tests (3 fail on the old script): **#700, draft for GG, because merging it deploys all of the above.**
+- **Live smoke test:** the login page renders, with 1 console issue (a missing `autocomplete` attribute) and all assets 200, but
+  it is the old build. The dashboard needs a magic-link sign-in, so it was not reached.
+- **python-dateutil 4.0.0 (#664):**
+  - Differential check of the app's own parser under 2.9.0.post0 and 4.0.0, in throwaway uv environments: 18,144 parse calls over
+    6,093 date strings and 501 day/month convention checks; **0 differences**. The corpus included every input the 4.0 notes name.
+  - 4.0 changes only `isoparse`, which the app does not call.
+  - Live: revision `00115-vvq` runs `sha-90f76d7`, whose lock has 4.0.0; no ERROR log and no 5xx since the 12-16 22:30 UTC deploy.
+  - No real CSV ingest happened in that time, and there is no probe credential to send one, so the live parse path is unexercised.
+- **Firebase fixes (GG approved all three):**
+  - (a) Hosting logging can only be linked in the Firebase console (Project settings → Integrations → Cloud Logging); no API, so
+    it is GG's step.
+  - Logging baseline: 9.0 MiB/day ingested; month to date 145.5 MiB of the 50 GiB free.
+  - (b) Uptime check `app-health-run-direct` on the run.app host plus two `[APP: Cloud Run direct]` policies **applied**; the edge
+    policies were renamed `[EDGE: Firebase Hosting -> Cloud Run]` (#699). First 15 min: 82/82 passed from 6 locations.
+  - (c) GET-only retry on a 5xx in the web client (#701; 3 of 8 tests fail on the old client). It reaches users only after #700.
+- **Dependabot:**
+  - The failed uv job was httpx 0.29 (no supabase 2.x allows it) and numpy 2.5 (needs Python 3.12), not the supabase bound.
+    #698 merged, ignoring both ranges.
+  - #693 (cryptography 51, major) and #697 fail gate 3b and were not merged. #697 also moves the classify stack's onnxruntime off
+    the evaluated 1.31.0.
+  - #687–#690 are gate-eligible, left for GG. #691 (jest-dom 8, major) fails gate 3b.
 
 ## Session 36 (2026-12-17 IST, after a six-week gap): audit, unblocking CI, next-steps plan
 
