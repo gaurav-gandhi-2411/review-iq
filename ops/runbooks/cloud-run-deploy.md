@@ -173,7 +173,8 @@ live source.
 **Secret-backed env vars (13, via Secret Manager; env var ← secret:version):**
 `ADMIN_PASSWORD_HASH` ← `admin-password-hash:3`, `DETECTOR_SWEEP_TRIGGER_TOKEN` ←
 `detector-sweep-trigger-token:3`, `DIGEST_TRIGGER_TOKEN` ← `digest-trigger-token:3`,
-`GEMINI_API_KEY` ← `gemini-api-key:latest`, `GROQ_API_KEY` ← `groq-api-key-samidha:latest`,
+`GEMINI_API_KEY` ← `gemini-api-key:latest` (no longer read by the app since S17; to be unbound,
+GG action in ADR 0035), `GROQ_API_KEY` ← `groq-api-key-samidha:latest`,
 `INGEST_TICK_TOKEN` ← `ingest-tick-token:3`, `LEADS_IP_HASH_SALT` ← `leads-ip-hash-salt:latest`,
 `RESEND_API_KEY` ← `resend-api-key:latest`, `RESEND_FROM_EMAIL` ← `resend-from-email:latest`,
 `SECONDARY_PROVIDER_API_KEY` ← `groq-api-key:latest`, `SUPABASE_DATABASE_URL` ←
