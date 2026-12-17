@@ -20,6 +20,12 @@ updates:
       - gaurav-gandhi-2411
     labels:
       - dependencies
+    ignore:
+      # supabase 3.0.0a1 (an alpha of the next major) arrived inside the minor-and-patch
+      # group in #672 and broke mypy on app/auth/signup.py. Majors (and their pre-releases)
+      # need a deliberate migration, not a grouped bump.
+      - dependency-name: "supabase"
+        update-types: ["version-update:semver-major"]
 
   # Node — web
   - package-ecosystem: npm
