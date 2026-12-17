@@ -27,7 +27,7 @@ dependencies = [
     # supabase 3 (alpha 3.0.0a1 arrived via Dependabot #672/#692/#695) breaks mypy on
     # app/auth/signup.py, and the dependabot.yml ignore did not hold for the uv group.
     # Raise this bound only as part of a deliberate supabase 3 migration.
-    "supabase>=2.10.0,<3.0.0a0",
+    "supabase>=2.10.0,<3",
     "psycopg2-binary>=2.9.12",
     "python-dotenv>=1.2.2",
     "argon2-cffi>=25.1.0",
