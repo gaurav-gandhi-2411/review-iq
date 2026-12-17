@@ -12,14 +12,8 @@ Record: `docs/autonomy/S36_PROGRESS.md`. Plan: `docs/plans/s37-next-steps.md`.
 - **Production unchanged and healthy over six weeks** (VERIFIED, 11-02 to 12-16 UTC): no deploy since `review-iq-00111-kfc` (11-03);
   `/health` 200 in 0.4 s; `llm.rate_limited` 0, `llm.failover` 0, `db_timeout` 1 (12-12); failover probe 50/50; backups and the
   restore test green; classify private (403). 80 of 82 ERROR logs are one external scan on 12-11 against endpoints that fail closed.
-- **Uptime alerts flapped** (13 failure-rate and 3 availability openings, all auto-resolved). Addendum diagnosis (VERIFIED for the 8
-  multi-region windows since 11-25, the Cloud Run log retention limit): uptime requests reaching Cloud Run plus logged failures equal
-  the checks sent (6/min, within 1-3), so the failed checks never reached Cloud Run, which returned only 200s (max 1.4 s; 6.9 s once,
-  at an instance start). Failures since 11-17: 49 timeouts at 10 s (mostly Singapore-only, 12-10; those requests did reach Cloud Run),
-  28 HTTP 500 with a 14-byte body at about 1 s, 8 host-unreachable. Firebase status lists one Hosting incident in the period (elevated
-  502s on dynamic content, 11-11 19:25 to 11-12 18:06). Real-user impact: unknown, because Firebase Hosting logging is off. Cloud Run
-  domain mapping is not offered in asia-south1 (and is Preview, "not recommended for production"). Proposed free steps in the
-  progress file; nothing changed in production.
+- **Uptime alerts flapped** (13 failure-rate and 3 availability openings, all auto-resolved) while Cloud Run served 200s: the failures
+  are 500s at about 7 s from the Firebase Hosting edge in front of Cloud Run (BELIEVED mechanism). No app change made.
 - **Models:** both Groq orgs serve gpt-oss-120b and 20b; neither is on Groq's deprecation page (VERIFIED).
 - **The 2026-12-31 braces deadline is moot:** GitHub WITHDREW GHSA-vfj7-8cjw-p6xm on 2026-10-23 and `npm audit` no longer reports it.
   #676 removes the dead allowlist entry. Tailwind 4 (#610) is no longer forced by a date.
@@ -29,20 +23,10 @@ Record: `docs/autonomy/S36_PROGRESS.md`. Plan: `docs/plans/s37-next-steps.md`.
 - **A18 120b secondary scored once, INCOMPLETE n = 45 of 200** (#677, verifier 14/14): R1+ 44/45 vs 120b 41/45, paired +0.067
   [0.000, 0.156], McNemar 3 vs 0 (p 0.25). Not gating; P1 PASS unchanged.
 - #485's conflict resolved (net diff 5 lines). #610 refreshed (lockfile, criticals cleared) with new before/after screenshots and a
-  list of every visual difference (4 found; 360 px dashboards identical). GG approved the merge; main was merged in again (lint 0,
-  70/70, build OK, audit 0) and it is CLEAN at `aac30a4`, but the merge gate FAILS gate 4 on `web/src/pages/ApiKeys.tsx` (its only
-  change: `focus:outline-none` to `focus:outline-hidden` on two inputs), so it is back in draft for GG to merge.
-- **#683** (`89be2e8`): backup, restore-test, schema-drift and pre-cutover workflows pull Postgres 17 from ECR Public; each was run
-  by `workflow_dispatch` on the branch before merging, all green. The first scheduled backup after the merge is the remaining check.
+  list of every visual difference (4 found; 360 px dashboards identical); still needs GG's sign-off.
 - #660 (jsdom 31, dev) was merged to main at 20:26 UTC on 12-16 by GG's account during this session, not by S36.
 - claude-config: the live checkout is on `origin/main` with #82 live; it still carries uncommitted edits (report only).
-- **Billed cost not verified:** no project on the billing account exports billing to BigQuery, and no API returns actual spend
-  without one; it is only in the Console's Billing Reports. Usage since 11-02 (VERIFIED, Cloud Monitoring): `review-iq` about 104k
-  instance-seconds and 431k requests in 44 days, inside the Cloud Run free tier (shared across the billing account). Likely small
-  charges (BELIEVED): Secret Manager, 17 secrets against 6 free versions; Artifact Registry, 1.45 GB against 0.5 GB free.
-- **Next phase: Judge.me test store first** (GG decision). Runbook re-verified, seed CSV (`ops/judgeme/seed-reviews.csv`, 50 CC0
-  reviews, leakage-checked) and a token path that never touches a terminal (`record_judgeme_fixture.py --secret judgeme-test-token`).
-  Free-plan API access is UNCONFIRMED; the development store's free Awesome access (VERIFIED) is the route.
+- **Billed cost not verified** (no billing export; the Budget API sits behind another project's quota setting). GG: Console cost view.
 
 ## Session 35 (autonomous prep, 2026-11-02): served R1+
 
