@@ -37,9 +37,23 @@ async function getJwt(): Promise<string> {
   return token
 }
 
+// One retry of a GET that came back 5xx (S37). The S36 diagnosis found the uptime failures were
+// transient errors at the Firebase Hosting edge (HTTP 500 with a 14-byte body, 502s), not in the
+// API, so a second attempt usually succeeds. GET only: a POST/PUT/DELETE may already have taken
+// effect server-side, and repeating it could double an ingest, a reply or a key revocation.
+export const GET_RETRY_DELAY_MS = 400
+
+export async function fetchRetryingGet(url: string, init: RequestInit = {}): Promise<Response> {
+  const res = await fetch(url, init)
+  const method = (init.method ?? 'GET').toUpperCase()
+  if (method !== 'GET' || res.status < 500) return res
+  await new Promise((resolve) => setTimeout(resolve, GET_RETRY_DELAY_MS))
+  return fetch(url, init)
+}
+
 async function bff<T>(path: string, init: RequestInit = {}): Promise<T> {
   const jwt = await getJwt()
-  const res = await fetch(`${API_URL}/bff${path}`, {
+  const res = await fetchRetryingGet(`${API_URL}/bff${path}`, {
     ...init,
     headers: {
       'Authorization': `Bearer ${jwt}`,
@@ -257,7 +271,7 @@ export async function requestQuotaIncrease(notes?: string): Promise<{ recorded: 
 // JSON-decoded body bff() always returns. Reuses the same JWT-attachment approach.
 export async function downloadReviewsExport(format: 'csv' | 'json'): Promise<void> {
   const jwt = await getJwt()
-  const res = await fetch(`${API_URL}/bff/export/reviews?format=${format}`, {
+  const res = await fetchRetryingGet(`${API_URL}/bff/export/reviews?format=${format}`, {
     headers: { 'Authorization': `Bearer ${jwt}` },
   })
   if (!res.ok) {
