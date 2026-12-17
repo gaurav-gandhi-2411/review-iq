@@ -24,7 +24,11 @@ updates:
       # supabase 3.0.0a1 (an alpha of the next major) arrived inside the minor-and-patch
       # group in #672 and broke mypy on app/auth/signup.py. Majors (and their pre-releases)
       # need a deliberate migration, not a grouped bump.
+      # The update-types rule alone did not stop 3.0.0a1 (measured: #692 still bumped
+      # supabase 2.33.0 -> 3.0.0a1 in uv.lock), so a version range is used as well.
+      # Remove this entry when doing the deliberate supabase 3 migration.
       - dependency-name: "supabase"
+        versions: [">=3.0.0a0"]
         update-types: ["version-update:semver-major"]
 
   # Node — web
