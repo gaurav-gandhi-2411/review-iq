@@ -1,9 +1,35 @@
 # Samidha Reviews: status
 
-Updated at the end of every session. Last update: 2026-12-17 UTC (S37; S36 on 2026-12-17 IST; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
+Updated at the end of every session. Last update: 2026-12-18 UTC (S38; S37 on 2026-12-17 UTC; S36 on 2026-12-17 IST; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
 session or by a committed artifact (command and output exist); BELIEVED = inferred or stated by someone else,
 not observed. Synthetic = produced on generated data, never a statement about real customers.
 
+
+## Session 38 (2026-12-18 UTC): deploy freshness, Dependabot, cryptography 51, probe credential
+
+- **Deploy-freshness check** (VERIFIED). `scripts/check_live_freshness.py` + `live-freshness.yml` (#706, daily 05:15 UTC,
+  one ci-alert issue) compare the live web (`/version.json`, #704) and API (`/version`, #705) commits with main and fail
+  when either lags main's last change to its paths by more than 24h, or when the live commit cannot be read.
+  - Proof against today's state: CI run 50252425046 on `57baa75b` failed on both surfaces (web returns index.html for
+    `/version.json`, API 404). With the real live SHAs supplied, web is STALE (18 commits, oldest 1628.8h) and the API ok.
+  - Goes green only after #700 (Vercel skip fix) and #705 (API SHA, gate 4: Dockerfile + cloudbuild.yaml) merge. Until
+    then the scheduled run opens "Live web or API is behind main"; that is the intended signal.
+- **Dependabot**: #687, #688, #689, #690 merged (#690 updated from main first). A manual DB backup after #687 succeeded
+  (run 50245093174: upload-artifact v7.0.2, ECR Postgres, 63,233 bytes). #707 makes Dependabot ignore onnxruntime
+  (pinned at the evaluated 1.31.0; lift with a classify parity re-run). VERIFIED: Dependabot closed #703 and opened
+  #709 without onnxruntime. #709 is not merged: gate 3b fails (148 reviewable lines of hash-pinned
+  `requirements-classify.txt`), and it still moves the classify stack's numpy 2.4.4 to 2.4.6.
+- **cryptography 51 (#693)**: changelog read against every use. The app uses it only for Fernet/MultiFernet (Shopify and
+  Google token encryption); PyJWT (via supabase-auth) imports it, but JWTs are verified by Supabase `get_user`, not
+  locally. argon2 is argon2-cffi and backups use gpg, neither touches cryptography. 51.0.0 broke Fernet in two ways
+  (generator input to MultiFernet; keys/tokens with non-canonical base64), both fixed in 51.0.1, which #693 targets.
+  VERIFIED: tokens made with 50.0.2 decrypt and rotate under 51.0.1 and the reverse; PyJWT 2.12.1 HS256/ES256/RS256 round
+  trips; #693's CI green. Exposure: none found. Not merged (gate 3b, major); GG's call.
+- **Probe credential: BLOCKED on GG.** The admin service can create orgs and keys and is reachable with an IAM token, but
+  its Basic password exists only in GG's password manager. New orgs are `stateless`, which CSV ingest refuses, and no
+  endpoint sets retention. #708 (draft) gives GG one command that provisions org + key into Secret Manager
+  (`probe-api-key`, never printed) and sets that org to retained/30d; `scripts/live_csv_date_check.py` then runs the
+  live mixed-format CSV comparison.
 
 ## Session 37 (2026-12-17 UTC, same day as S36): GG's decisions on the S36 report
 
