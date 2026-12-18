@@ -30,6 +30,23 @@ updates:
       - dependency-name: "supabase"
         versions: [">=3.0.0a0"]
         update-types: ["version-update:semver-major"]
+      # httpx 0.29 cannot resolve while supabase stays below 3: every non-yanked supabase 2.x
+      # pins httpx<0.29 (measured: Dependabot job 1798110477, 2026-12-17, failed with
+      # dependency_file_not_resolvable on httpx). Remove together with the supabase entry.
+      - dependency-name: "httpx"
+        versions: [">=0.29"]
+      # numpy 2.5 requires Python >=3.12; the classify image and requirements-classify.in
+      # compile for Python 3.11 (Dockerfile.classify: python:3.11-slim), so the same job
+      # failed resolving numpy 2.5.5. Remove when the classify image moves to 3.12+.
+      - dependency-name: "numpy"
+        versions: [">=2.5"]
+      # onnxruntime runs the classify model (requirements-classify.in, Dockerfile.classify). It
+      # stays at 1.31.0, the version the offline evaluation and the sealed-set parity check ran
+      # with (2026-10-18); a different runtime can change the model's numbers, so it moves only
+      # by hand, with a parity re-run. #653 (1.31.1) and #697/#703 (1.32.0) each bumped it
+      # inside the minor-and-patch group. Lift this entry in the PR that re-runs the classify
+      # parity check on a newer onnxruntime and moves the pin.
+      - dependency-name: "onnxruntime"
 
   # Node — web
   - package-ecosystem: npm

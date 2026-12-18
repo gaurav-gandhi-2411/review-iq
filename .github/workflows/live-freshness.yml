@@ -1,0 +1,45 @@
+name: Live Freshness Check
+
+# S38: production web served the 2026-10-09 build for 69 days while every check stayed green,
+# because nothing compared what is live with what is merged. scripts/check_live_freshness.py
+# reads the live commit from app.samidhareviews.xyz/version.json and api.samidhareviews.xyz/version
+# and fails when either lags main's last change to its own paths by more than 24h, or when the
+# live commit cannot be read at all (fail closed). A scheduled failure opens or updates one
+# ci-alert issue and closes it on recovery. Cost: 2 GET requests a day, $0.
+
+on:
+  schedule:
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: live-freshness
+  cancel-in-progress: true
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0 # the check walks main's history back to the live commit
+
+      - name: Compare live web and API commits with main
+        run: python3 scripts/check_live_freshness.py --main-ref origin/main --max-lag-hours 24
+
+      - name: Alert on failure / close alert on recovery (scheduled runs only)
+        if: always() && !cancelled() && github.event_name == 'schedule'
+        uses: ./.github/actions/schedule-failure-alert
+        with:
+          status: ${{ job.status == 'success' && 'success' || 'failure' }}
+          title: "Live web or API is behind main"
+          details: |
+            `live-freshness.yml` found the live web app (`/version.json`) or API (`/version`)
+            more than 24h behind main's last change to its paths, or could not read the live
+            commit at all. The run log names the surface and the oldest undeployed commit.
+            Web: check Vercel production deployments and web/scripts/vercel-ignore.sh.
+            API: check the Deploy to Cloud Run workflow.
