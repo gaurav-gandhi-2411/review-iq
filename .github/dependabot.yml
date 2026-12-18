@@ -24,8 +24,22 @@ updates:
       # supabase 3.0.0a1 (an alpha of the next major) arrived inside the minor-and-patch
       # group in #672 and broke mypy on app/auth/signup.py. Majors (and their pre-releases)
       # need a deliberate migration, not a grouped bump.
+      # The update-types rule alone did not stop 3.0.0a1 (measured: #692 still bumped
+      # supabase 2.33.0 -> 3.0.0a1 in uv.lock), so a version range is used as well.
+      # Remove this entry when doing the deliberate supabase 3 migration.
       - dependency-name: "supabase"
+        versions: [">=3.0.0a0"]
         update-types: ["version-update:semver-major"]
+      # httpx 0.29 cannot resolve while supabase stays below 3: every non-yanked supabase 2.x
+      # pins httpx<0.29 (measured: Dependabot job 1798110477, 2026-12-17, failed with
+      # dependency_file_not_resolvable on httpx). Remove together with the supabase entry.
+      - dependency-name: "httpx"
+        versions: [">=0.29"]
+      # numpy 2.5 requires Python >=3.12; the classify image and requirements-classify.in
+      # compile for Python 3.11 (Dockerfile.classify: python:3.11-slim), so the same job
+      # failed resolving numpy 2.5.5. Remove when the classify image moves to 3.12+.
+      - dependency-name: "numpy"
+        versions: [">=2.5"]
 
   # Node — web
   - package-ecosystem: npm
