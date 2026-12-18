@@ -217,7 +217,7 @@ jobs:
           echo "upload set verified encrypted: ${FILES[*]}"
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.encrypt.outputs.encrypted_filename }}
           path: upload/*.gpg
