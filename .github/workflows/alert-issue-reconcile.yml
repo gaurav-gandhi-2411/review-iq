@@ -1,0 +1,60 @@
+name: Alert Issue Reconcile
+
+# S38: ci-alert issue #457 "Failover probe is failing" stayed open for 69 days after the probe
+# recovered, because #504 deleted the workflow that opened it, and the schedule-failure-alert
+# action closes an issue only when that same workflow succeeds again. This job closes open
+# ci-alert issues that no workflow on main can ever update or close (source workflow gone and its
+# title carried by no workflow), with a comment naming the missing workflow. An issue whose source
+# cannot be resolved is left open and fails this job (fail closed). See
+# scripts/reconcile_alert_issues.py. Cost: a few GitHub API calls a day, $0.
+#
+# `force_fail` (manual runs only) fails the job on purpose so the open-then-close-on-recovery path
+# of the alert action below can be exercised end to end: run once with it, then once without.
+
+on:
+  schedule:
+    - cron: "40 4 * * *"
+  workflow_dispatch:
+    inputs:
+      force_fail:
+        description: "Fail on purpose to test the alert path (opens the alert issue)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: alert-issue-reconcile
+  cancel-in-progress: false # never cut a run off between its comment and its close
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Forced failure (alert-path test)
+        if: github.event_name == 'workflow_dispatch' && inputs.force_fail
+        run: |
+          echo "force_fail=true: failing on purpose to exercise the alert issue path."
+          exit 1
+
+      - name: Close orphaned ci-alert issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/reconcile_alert_issues.py --repo "${{ github.repository }}"
+
+      - name: Alert on failure / close alert on recovery
+        if: always() && !cancelled()
+        uses: ./.github/actions/schedule-failure-alert
+        with:
+          status: ${{ job.status == 'success' && 'success' || 'failure' }}
+          title: "Alert issue reconciler is failing"
+          details: |
+            `alert-issue-reconcile.yml` could not verify the source of an open ci-alert issue
+            (no run link, deleted run, or an API error), or was failed on purpose with
+            `force_fail`. The run log lists each issue with [keep], [close] or [FAIL].
+            See scripts/reconcile_alert_issues.py.

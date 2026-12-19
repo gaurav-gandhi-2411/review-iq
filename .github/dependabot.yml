@@ -58,6 +58,13 @@ updates:
       # inside the minor-and-patch group. Lift this entry in the PR that re-runs the classify
       # parity check on a newer onnxruntime and moves the pin.
       - dependency-name: "onnxruntime"
+      # tokenizers turns review text into the classify model's input ids (requirements-classify.in,
+      # app/core/classify/runtime.py loads artifacts/classify/hf/tokenizer.json). It is pinned only
+      # there (not in uv.lock), at 0.23.3, the version the offline evaluation and sealed-set parity
+      # check ran with; a different tokenizer can change the ids and so the model's numbers. #713
+      # proposed 1.0.0, a major. Lift this entry in the PR that re-runs the classify parity check on
+      # a newer tokenizers and moves the pin.
+      - dependency-name: "tokenizers"
 
   # Node — web
   - package-ecosystem: npm
