@@ -11,13 +11,16 @@ decision A, S23); the job reads Secret Manager directly. It replaced the GitHub-
 | Piece | Name | Notes |
 | --- | --- | --- |
 | Cloud Run Job | `failover-probe` | Same image as the serving revision; SA `failover-probe` |
-| Job SA | `failover-probe@` | `secretAccessor` on `groq-api-key` ONLY. Never `groq-api-key-samidha` |
+| Job SA | `failover-probe@` | `secretAccessor` on `groq-api-key` ONLY. Never `groq-api-key-samidha`. Also `run.invoker` on the `workflow-staleness` job only (S38) |
+| Entrypoint | `scripts/run_probe_then_start_job.py` (inline, `CHAIN_SRC_B64`) | Runs the probe, then ALWAYS starts `workflow-staleness` (see `workflow-staleness.md`). The probe's exit code is the job's exit code; a failed start is a WARNING, not a failover alert |
 | Scheduler | `failover-probe-nightly` | `30 2 * * *` UTC, OAuth as `failover-probe-sched@`, `run.invoker` on the job only |
 | Log metric | `failover_probe_failures` | ERROR logs of the job (stderr marker `FAILOVER_PROBE_FAILED`, `Container called exit(1)`) or of the scheduler job |
 | Alert policy | `Failover probe failing` | metric > 0 -> the existing email channel (the one used by `Uptime failure [APP: Cloud Run direct] - Samidha Reviews`) |
 
 Everything is created/updated idempotently by `ops/probes/apply-failover-probe.sh`. Re-run it
-after each deploy so the job follows the serving image.
+after each deploy so the job follows the serving image, or with `PROBE_IMAGE=<image>` to keep a
+given image. Env vars go through `--env-vars-file`, because the two inline scripts together exceed
+the Windows command-line limit.
 
 ## States
 

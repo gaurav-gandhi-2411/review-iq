@@ -8,10 +8,12 @@
 #         -> scripts/probe_failover.py, PROBE_PATHS=failover: forces an invalid primary key
 #            in-process and requires the production secondary to answer.
 #     -> log-based metric `failover_probe_failures` -> alert policy -> the EXISTING email channel.
+#         -> then, always, starts the Cloud Run Job `workflow-staleness` (S38; run.invoker on that
+#            job only, granted by ops/probes/apply-workflow-staleness.sh).
 #
 # Image: the SAME image the serving revision runs (read from `gcloud run services describe`;
 # nothing is built or pushed, review-iq itself is never modified). Re-run this script after a
-# deploy to move the job to the new image.
+# deploy to move the job to the new image. PROBE_IMAGE=<image> keeps a given image instead.
 #
 # PROBE_SOURCE=inline (default until the Dockerfile COPY line has shipped): scripts/ is not in
 # the image, so the script is passed base64 in PROBE_SRC_B64 and exec'd by `python -c`.
@@ -57,32 +59,46 @@ echo "== secret accessor (job SA, ${SECRET} only)"
 g secrets add-iam-policy-binding "${SECRET}" \
   --member="serviceAccount:${JOB_SA}" --role=roles/secretmanager.secretAccessor >/dev/null
 
-echo "== image of the serving revision"
-IMAGE="$(g run services describe "${SERVICE}" --region="${REGION}" \
-  --format='value(spec.template.spec.containers[0].image)')"
+if [[ -n "${PROBE_IMAGE:-}" ]]; then
+  IMAGE="${PROBE_IMAGE}" # keep a pinned image, e.g. the job's current one
+else
+  echo "== image of the serving revision"
+  IMAGE="$(g run services describe "${SERVICE}" --region="${REGION}" \
+    --format='value(spec.template.spec.containers[0].image)')"
+fi
 echo "image: ${IMAGE}"
 
 COMMON=(--region="${REGION}" --image="${IMAGE}" --service-account="${JOB_SA}"
   --max-retries=0 --task-timeout=120s --cpu=1 --memory=512Mi
   --set-secrets="SECONDARY_PROVIDER_API_KEY=${SECRET}:latest")
-ENVVARS="SECONDARY_PROVIDER_KIND=groq,SECONDARY_PROVIDER_MODEL=${SECONDARY_MODEL},PROBE_PATHS=failover"
-
-if [[ "${SOURCE}" == "image" ]]; then
-  CMD=(--command=python --args="scripts/probe_failover.py")
-  ENVS="${ENVVARS}"
-else
-  # Pass the script itself as a (non-secret) env var; `^@^` makes @ the list delimiter.
-  B64="$(base64 -w0 "${REPO}/scripts/probe_failover.py" 2>/dev/null || base64 "${REPO}/scripts/probe_failover.py" | tr -d '\n')"
-  ENVS="^@^${ENVVARS//,/@}@PROBE_SRC_B64=${B64}"
-  CODE="import base64,os;p='/app/scripts/probe_failover.py';exec(compile(base64.b64decode(os.environ['PROBE_SRC_B64']),p,'exec'),{'__name__':'__main__','__file__':p})"
-  CMD=(--command=python "--args=^@^-c@${CODE}")
-fi
+# CHAIN_*: after the probe, scripts/run_probe_then_start_job.py starts the `workflow-staleness`
+# job (S38: its daily trigger, since a new Cloud Scheduler job is not free). The probe's exit code
+# stays this job's exit code; see that script for the independence rules.
+b64() { base64 -w0 "$1" 2>/dev/null || base64 "$1" | tr -d '\n'; }
+# Env vars go through a YAML file: the two inline scripts together exceed the Windows command-line
+# limit (~32K). The wrapper is not in the image, so it is always passed inline (non-secret).
+ENVFILE="$(mktemp)"
+trap 'rm -f "${ENVFILE}"' EXIT
+{
+  echo "SECONDARY_PROVIDER_KIND: \"groq\""
+  echo "SECONDARY_PROVIDER_MODEL: \"${SECONDARY_MODEL}\""
+  echo "PROBE_PATHS: \"failover\""
+  echo "CHAIN_JOB: \"workflow-staleness\""
+  echo "CHAIN_PROJECT: \"${PROJECT}\""
+  echo "CHAIN_REGION: \"${REGION}\""
+  echo "CHAIN_SRC_B64: \"$(b64 "${REPO}/scripts/run_probe_then_start_job.py")\""
+  if [[ "${SOURCE}" != "image" ]]; then
+    echo "PROBE_SRC_B64: \"$(b64 "${REPO}/scripts/probe_failover.py")\""
+  fi
+} >"${ENVFILE}"
+CODE="import base64,os;p='/app/scripts/run_probe_then_start_job.py';exec(compile(base64.b64decode(os.environ['CHAIN_SRC_B64']),p,'exec'),{'__name__':'__main__','__file__':p})"
+CMD=(--command=python "--args=^@^-c@${CODE}")
 
 echo "== cloud run job (${SOURCE} mode)"
 if g run jobs describe "${JOB}" --region="${REGION}" >/dev/null 2>&1; then
-  g run jobs update "${JOB}" "${COMMON[@]}" "${CMD[@]}" --set-env-vars="${ENVS}"
+  g run jobs update "${JOB}" "${COMMON[@]}" "${CMD[@]}" --env-vars-file="${ENVFILE}"
 else
-  g run jobs create "${JOB}" "${COMMON[@]}" "${CMD[@]}" --set-env-vars="${ENVS}"
+  g run jobs create "${JOB}" "${COMMON[@]}" "${CMD[@]}" --env-vars-file="${ENVFILE}"
 fi
 
 echo "== run.invoker on the job only (scheduler SA)"
@@ -117,7 +133,7 @@ if [[ -z "${CHANNEL}" ]]; then
   exit 1
 fi
 TMP="$(mktemp)"
-trap 'rm -f "${TMP}"' EXIT
+trap 'rm -f "${TMP}" "${ENVFILE}"' EXIT
 sed -e "s#__CHANNEL__#${CHANNEL}#" -e "s#__METRIC__#${METRIC}#" -e "s#__NAME__#${POLICY_NAME}#" \
   "${HERE}/failover-probe-alert-policy.json" >"${TMP}"
 EXISTING="$(g monitoring policies list --filter="displayName=\"${POLICY_NAME}\"" --format='value(name)')"
