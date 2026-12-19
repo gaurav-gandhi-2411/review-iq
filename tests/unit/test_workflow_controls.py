@@ -219,6 +219,10 @@ def test_every_check_script_is_wired_into_a_workflow_or_declared_manual() -> Non
         # Runs nightly as the Cloud Run job `failover-probe` (Cloud Scheduler 02:30 UTC; a failure
         # alerts through a log-based metric). It moved off GitHub so no production key sits in CI.
         "probe_failover.py": "scheduled GCP job, see ops/probes/apply-failover-probe.sh",
+        # Runs as the Cloud Run job `workflow-staleness`, started nightly by the failover-probe
+        # job. It is outside GitHub on purpose: it detects scheduled runs GitHub skipped, which a
+        # workflow cannot see about itself.
+        "check_workflow_staleness.py": "GCP job workflow-staleness, see ops/runbooks",
     }
     # A declaration is a claim: the thing that schedules it must still ship it.
     apply_script = (REPO_ROOT / "ops" / "probes" / "apply-failover-probe.sh").read_text(
