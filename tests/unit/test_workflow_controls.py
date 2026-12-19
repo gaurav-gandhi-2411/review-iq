@@ -225,10 +225,12 @@ def test_every_check_script_is_wired_into_a_workflow_or_declared_manual() -> Non
         "check_workflow_staleness.py": "GCP job workflow-staleness, see ops/runbooks",
     }
     # A declaration is a claim: the thing that schedules it must still ship it.
-    apply_script = (REPO_ROOT / "ops" / "probes" / "apply-failover-probe.sh").read_text(
-        encoding="utf-8"
-    )
-    assert "probe_failover.py" in apply_script, "the GCP job no longer ships the failover probe"
+    for apply_name, shipped in (
+        ("apply-failover-probe.sh", "probe_failover.py"),
+        ("apply-workflow-staleness.sh", "check_workflow_staleness.py"),
+    ):
+        apply_script = (REPO_ROOT / "ops" / "probes" / apply_name).read_text(encoding="utf-8")
+        assert shipped in apply_script, f"{apply_name} no longer ships {shipped}"
     workflow_text = _executed_workflow_text(WORKFLOWS_DIR)
     scripts = sorted(
         [*(REPO_ROOT / "scripts").glob("check_*.py"), *(REPO_ROOT / "scripts").glob("probe_*.py")]
