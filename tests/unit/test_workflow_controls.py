@@ -224,9 +224,12 @@ def test_every_check_script_is_wired_into_a_workflow_or_declared_manual() -> Non
         # workflow cannot see about itself.
         "check_workflow_staleness.py": "GCP job workflow-staleness, see ops/runbooks",
     }
-    # A declaration is a claim: the thing that schedules it must still ship it.
+    # A declaration is a claim: the thing that schedules it must still ship it. The failover-probe
+    # job also ships the wrapper that starts the staleness job every night (S38).
     for apply_name, shipped in (
         ("apply-failover-probe.sh", "probe_failover.py"),
+        ("apply-failover-probe.sh", "run_probe_then_start_job.py"),
+        ("apply-failover-probe.sh", 'CHAIN_JOB: \\"workflow-staleness\\"'),
         ("apply-workflow-staleness.sh", "check_workflow_staleness.py"),
     ):
         apply_script = (REPO_ROOT / "ops" / "probes" / apply_name).read_text(encoding="utf-8")
