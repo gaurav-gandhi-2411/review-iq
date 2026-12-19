@@ -35,11 +35,22 @@ updates:
       # dependency_file_not_resolvable on httpx). Remove together with the supabase entry.
       - dependency-name: "httpx"
         versions: [">=0.29"]
-      # numpy 2.5 requires Python >=3.12; the classify image and requirements-classify.in
-      # compile for Python 3.11 (Dockerfile.classify: python:3.11-slim), so the same job
-      # failed resolving numpy 2.5.5. Remove when the classify image moves to 3.12+.
+      # numpy is pinned directly only in the classify stack (requirements-classify.in, 2.4.4);
+      # in uv.lock it is transitive (pandas, datasets), and version updates do not move
+      # transitive pins, so this entry in practice only holds the classify pin. Dependabot
+      # cannot scope an ignore to one file within a directory, so it is written for the whole
+      # uv block.
+      # Why: the classify service builds the model's input arrays and makes its decisions in
+      # numpy (app/core/classify/runtime.py, engine/intent/decide.py), next to onnxruntime
+      # (see the entry below); 2.4.4 is the version the offline evaluation and sealed-set
+      # parity check ran with, so it moves only by hand, with a parity re-run. #709 bumped it
+      # to 2.4.6 inside the minor-and-patch group.
+      # Also: numpy 2.5 requires Python >=3.12, and the classify image compiles for 3.11
+      # (Dockerfile.classify: python:3.11-slim); Dependabot job 1798110477 failed resolving
+      # numpy 2.5.5.
+      # Lift: in the PR that re-runs the classify parity check on a newer numpy and moves the
+      # pin. If the classify image is still on Python 3.11 then, keep versions: [">=2.5"].
       - dependency-name: "numpy"
-        versions: [">=2.5"]
       # onnxruntime runs the classify model (requirements-classify.in, Dockerfile.classify). It
       # stays at 1.31.0, the version the offline evaluation and the sealed-set parity check ran
       # with (2026-10-18); a different runtime can change the model's numbers, so it moves only
