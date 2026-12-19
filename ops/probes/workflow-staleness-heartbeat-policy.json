@@ -1,0 +1,27 @@
+{
+  "displayName": "__NAME__",
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "The workflow staleness check (Cloud Run Job `workflow-staleness`) has not completed a check for 30 hours: the nightly failover-probe job did not start it, the job cannot start, or every run hit the shared unauthenticated GitHub API limit. While this is open, missed workflow runs are NOT being detected. See ops/runbooks/workflow-staleness.md."
+  },
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "No staleness_check_complete heartbeat for 30h (25h summing window + 5h absent)",
+      "conditionAbsent": {
+        "filter": "metric.type=\"logging.googleapis.com/user/__METRIC__\" AND resource.type=\"cloud_run_job\"",
+        "duration": "18000s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "90000s",
+            "perSeriesAligner": "ALIGN_SUM",
+            "crossSeriesReducer": "REDUCE_SUM"
+          }
+        ],
+        "trigger": { "count": 1 }
+      }
+    }
+  ],
+  "notificationChannels": ["__CHANNEL__"],
+  "enabled": true
+}
