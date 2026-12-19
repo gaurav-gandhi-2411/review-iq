@@ -85,10 +85,18 @@ def open_alert_issues(gh: GhRunner, repo: str, label: str) -> list[dict[str, obj
     return issues
 
 
+def strip_comment_lines(text: str) -> str:
+    """Drop full-line YAML comments, so a title quoted in a comment (an incident note) does not
+    count as a workflow carrying that title. Found live (S38): this job's own header comment
+    quoted #457's title, and the first live run kept #457 open as a result. A title inside a
+    trailing `# ...` comment on a code line still counts (fails toward keeping an issue open)."""
+    return "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+
+
 def workflow_texts(repo_root: Path) -> dict[str, str]:
     wf_dir = repo_root / WORKFLOW_DIR
     texts = {
-        f"{WORKFLOW_DIR.as_posix()}/{p.name}": p.read_text(encoding="utf-8")
+        f"{WORKFLOW_DIR.as_posix()}/{p.name}": strip_comment_lines(p.read_text(encoding="utf-8"))
         for p in sorted(wf_dir.iterdir())
         if p.suffix in {".yml", ".yaml"}
     }

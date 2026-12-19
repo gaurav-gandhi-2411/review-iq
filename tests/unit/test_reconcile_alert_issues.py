@@ -49,7 +49,9 @@ def issue(number: int, title: str, run_id: str | None) -> dict[str, object]:
     return {"number": number, "title": title, "body": f"## {title}\n\n{link}"}
 
 
-LIVE = {"live.yml": 'name: x\non:\n  schedule: []\njobs: {}\n# title: "Live check failing"\n'}
+LIVE = {
+    "live.yml": 'name: x\non:\n  schedule: []\nenv:\n  ALERT_TITLE: "Live check failing"\njobs: {}\n'
+}
 
 
 def test_orphan_is_closed_when_workflow_and_title_are_gone(tmp_path: Path) -> None:
@@ -77,6 +79,18 @@ def test_issue_kept_when_another_workflow_carries_the_title(tmp_path: Path) -> N
     gh = FakeGh([issue(2, "Live check failing", "5")], {"5": ".github/workflows/old-name.yml"})
     assert rai.main(["--repo", REPO, "--repo-root", str(root)], gh=gh) == 0
     assert gh.closed() == []
+
+
+def test_title_quoted_only_in_a_comment_does_not_keep_an_orphan(tmp_path: Path) -> None:
+    # Regression (S38 live run): the reconciler's own header comment quoted #457's title.
+    files = {**LIVE, "reconcile.yml": '# #457 "Failover probe is failing" stayed open\nname: r\n'}
+    root = make_repo(tmp_path, files)
+    gh = FakeGh(
+        [issue(457, "Failover probe is failing", "1")],
+        {"1": ".github/workflows/failover-probe.yml"},
+    )
+    assert rai.main(["--repo", REPO, "--repo-root", str(root)], gh=gh) == 0
+    assert gh.closed() == ["457"]
 
 
 def test_ref_suffix_on_run_path_is_ignored(tmp_path: Path) -> None:
