@@ -1,0 +1,31 @@
+{
+  "displayName": "__NAME__",
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "A critical scheduled GitHub workflow (label `workflow`) has had no successful run on main for longer than its threshold, or the staleness check could not verify it. GitHub may have skipped its schedule; a skipped run raises no failure issue of its own. See ops/runbooks/workflow-staleness.md: read the latest execution's logs with `gcloud logging read 'resource.labels.job_name=\"workflow-staleness\"'`, then dispatch the workflow by hand if it is a missed run."
+  },
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "Workflow stale or unverifiable (per workflow)",
+      "conditionThreshold": {
+        "filter": "metric.type=\"logging.googleapis.com/user/__METRIC__\" AND resource.type=one_of(\"cloud_run_job\",\"cloud_scheduler_job\")",
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0,
+        "duration": "0s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "14400s",
+            "perSeriesAligner": "ALIGN_SUM",
+            "crossSeriesReducer": "REDUCE_SUM",
+            "groupByFields": ["metric.label.workflow"]
+          }
+        ],
+        "trigger": { "count": 1 }
+      }
+    }
+  ],
+  "alertStrategy": { "autoClose": "86400s" },
+  "notificationChannels": ["__CHANNEL__"],
+  "enabled": true
+}

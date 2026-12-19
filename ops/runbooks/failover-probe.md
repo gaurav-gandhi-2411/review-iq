@@ -14,7 +14,7 @@ decision A, S23); the job reads Secret Manager directly. It replaced the GitHub-
 | Job SA | `failover-probe@` | `secretAccessor` on `groq-api-key` ONLY. Never `groq-api-key-samidha` |
 | Scheduler | `failover-probe-nightly` | `30 2 * * *` UTC, OAuth as `failover-probe-sched@`, `run.invoker` on the job only |
 | Log metric | `failover_probe_failures` | ERROR logs of the job (stderr marker `FAILOVER_PROBE_FAILED`, `Container called exit(1)`) or of the scheduler job |
-| Alert policy | `Failover probe failing` | metric > 0 -> the existing email channel (the one used by `Uptime failure - Samidha Reviews`) |
+| Alert policy | `Failover probe failing` | metric > 0 -> the existing email channel (the one used by `Uptime failure [APP: Cloud Run direct] - Samidha Reviews`) |
 
 Everything is created/updated idempotently by `ops/probes/apply-failover-probe.sh`. Re-run it
 after each deploy so the job follows the serving image.
