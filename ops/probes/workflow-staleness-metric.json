@@ -1,0 +1,11 @@
+{
+  "name": "workflow_staleness_alerts",
+  "description": "Critical GitHub workflow has no successful run on main within its threshold, or the staleness check could not verify it (scripts/check_workflow_staleness.py). Label: workflow.",
+  "filter": "(resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"workflow-staleness\" AND (jsonPayload.event=\"workflow_stale\" OR jsonPayload.event=\"staleness_check_error\"))",
+  "metricDescriptor": {
+    "metricKind": "DELTA",
+    "valueType": "INT64",
+    "labels": [{ "key": "workflow", "valueType": "STRING", "description": "watched workflow label" }]
+  },
+  "labelExtractors": { "workflow": "EXTRACT(jsonPayload.workflow)" }
+}
