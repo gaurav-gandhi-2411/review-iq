@@ -13,7 +13,7 @@ summary. BELIEVED = inference.
 3. **Two of the three candidate features hit a hard limit.** ChatGPT's product feed takes only a review count and a star average, not
    review content. An AI claim audit collides with OpenAI's and Google's terms.
 4. The best-supported need is narrow and comes from earlier Reddit work (`n5-research-gaps.md`): sellers who are tired of reading reviews
-   by hand, cannot separate product problems from delivery noise, and find out late. That is a handful of people, not a market.
+   by hand, cannot separate product problems from delivery noise, and may find out late (our reading; no quote shows it). That is a handful of people, not a market.
 
 ## 1. Unmet needs
 
