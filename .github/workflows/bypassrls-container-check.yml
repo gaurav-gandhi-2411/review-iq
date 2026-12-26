@@ -30,23 +30,15 @@ jobs:
     permissions:
       contents: read
       issues: write # only used by the scheduled-run failure-alert step below
-    services:
-      postgres:
-        # The official image via AWS ECR Public, not Docker Hub: on 2026-12-16 Docker Hub's anonymous
-        # pull limit (HTTP 429 on auth.docker.io/token) failed this REQUIRED check on every PR (S36).
-        image: public.ecr.aws/docker/library/postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: postgres
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     steps:
       - uses: actions/checkout@v7.0.1
+
+      # Not a `services:` container: this step can fall back to a second registry.
+      - name: Start throwaway Postgres
+        uses: ./.github/actions/start-postgres
+        with:
+          version: "16"
+          password: postgres
 
       - name: Set up Python
         uses: actions/setup-python@v7.1.0

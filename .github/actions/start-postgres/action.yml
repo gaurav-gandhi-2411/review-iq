@@ -1,0 +1,53 @@
+name: "Start a throwaway Postgres"
+description: >
+  Pulls the official Postgres image from ECR Public, falling back to mirror.gcr.io, and starts it on
+  localhost:5432. Used instead of a `services:` container, because GitHub pulls those before any
+  step runs, so one registry refusing the image fails the job with no chance to try another
+  (Docker Hub on 2026-12-16, ECR Public on 2026-12-24).
+
+inputs:
+  version:
+    description: "Postgres major version (image tag)."
+    required: true
+  password:
+    description: "Password of the postgres superuser in the throwaway container (never a real credential)."
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Pull and start Postgres
+      shell: bash
+      env:
+        PG_VERSION: ${{ inputs.version }}
+        POSTGRES_PASSWORD: ${{ inputs.password }}
+      run: |
+        pull() {
+          for round in 1 2; do
+            for image in "public.ecr.aws/docker/library/postgres:${PG_VERSION}" "mirror.gcr.io/library/postgres:${PG_VERSION}"; do
+              if docker pull "${image}"; then
+                docker tag "${image}" review-iq-postgres:throwaway
+                echo "pulled ${image} (round ${round})"
+                return 0
+              fi
+              echo "::warning::could not pull ${image} (round ${round})"
+            done
+            sleep "${PG_RETRY_SECONDS:-20}"
+          done
+          echo "::error::postgres:${PG_VERSION} could not be pulled from any registry."
+          return 1
+        }
+        pull || exit 1
+
+        docker run -d --name review-iq-postgres -e POSTGRES_PASSWORD -p 5432:5432 review-iq-postgres:throwaway
+        # -h 127.0.0.1: the image's first-boot setup server listens on the socket only, so a TCP
+        # answer means the real server is up, not the temporary one that is about to restart.
+        for _ in $(seq 1 "${PG_POLL_TRIES:-60}"); do
+          if docker exec review-iq-postgres pg_isready -h 127.0.0.1 -U postgres; then
+            exit 0
+          fi
+          sleep "${PG_POLL_SECONDS:-1}"
+        done
+        echo "::error::Postgres did not become ready in time."
+        docker logs review-iq-postgres
+        exit 1
