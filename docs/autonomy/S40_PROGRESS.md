@@ -30,7 +30,7 @@ Standing rules: `docs/specs/s31-autonomous-run.md` sections 1-5 and 9. All VERIF
 | P5b | #725 | merged | `7d70b011`; the title was shortened so gate 3b can read it |
 | P5c | #726 | on hold | `docs/plans/typescript-7-upgrade.md`, comment on the PR |
 
-Deviations: tau was computed before the measurement but committed together with it (a hook refused the first commit). The scorer was re-run once to fix a
+Deviations: tau was computed before the measurement but committed only after it (a hook refused the first commit). The scorer was re-run once to fix a
 report-only line; tau, counts and verdict did not change.
 
 ## Production, 2026-12-20 to 12-26

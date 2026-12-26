@@ -68,4 +68,7 @@ could not agree on are left out of precision and recall, are counted in the list
 - The sets are balanced across three categories. Precision depends on how common problems are, so a real brand's precision will differ.
 - "Needs action" is the judges' reading of the spec's definition, not a merchant's opinion.
 
+**Note added 2026-12-26, after the result:** "each was used once" above is wrong. fresh17 was also used in the S32 check, and fresh18 in Amendment 18's
+120b secondary. Neither looked at precision by threshold. The rule is unchanged.
+
 Code: `engine/intent/daily_list.py`. Results: `reports/intent/daily_list/`. An independent verifier recomputes every reported number.

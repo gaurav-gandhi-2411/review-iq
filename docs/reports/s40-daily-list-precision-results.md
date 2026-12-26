@@ -2,7 +2,7 @@
 
 Rule: `docs/specs/s40-daily-list-precision.md`, pushed in `baa96367` before any number was computed. Measured once, 2026-12-26.
 Artifacts: `reports/intent/daily_list/tau.json`, `reports/intent/daily_list/result.json`. Labels are SILVER (LLM judges). This is a **secondary
-analysis**: fresh17 and fresh18 were each used once before, for router recall.
+analysis**: both sets had already been used (fresh17 for Amendment 17 and the S32 check, fresh18 for Amendment 18 and its 120b secondary).
 
 **Result.** The strict list is mostly right but misses too much. At the chosen threshold it finds about half of all problems and about a quarter
 of those hidden in 4-5 star reviews. **No threshold on this model alone passes on 4-5 star reviews, so none passes the whole test. As

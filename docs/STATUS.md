@@ -9,8 +9,8 @@ not observed. Synthetic = produced on generated data, never a statement about re
 
 - **Daily problem list: FAIL on recall** (VERIFIED, `docs/reports/s40-daily-list-precision-results.md`; rule pushed before any number existed). At the
   threshold chosen on validation (0.95), precision is 134/142 = 0.944 overall and 84/98 = 0.857 on 4-5 star reviews, but recall is only 134/260 = 0.515
-  and 84/301 = 0.279 (0.60 and 0.50 were required). Silver labels; secondary analysis of sets already used once.
-- **It is not just the threshold:** on 4-5 star reviews no threshold gives 0.80 precision with recall above 0.342.
+  and 84/301 = 0.279 (0.60 and 0.50 were required). Silver labels; secondary analysis of sets already used.
+- **It is not just the threshold:** on 4-5 star reviews no threshold gives 0.80 precision with recall above 0.342 (fresh18) or 0.383 (fresh17).
 - **As GG instructed, the baseline comparison and the demo were not started.**
 - **Lead, not a result:** requiring gpt-oss-20b to agree at a lower threshold (0.5) gives 187/226 = 0.827 precision and 0.621 recall on 4-5 star reviews. Found
   after looking, so it needs a new set.

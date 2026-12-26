@@ -14,7 +14,7 @@ BELIEVED = inference. **All quality figures here are measured against labels mad
 **Who pays:** the brand, at the published Starter price ($29 / INR 1,499 a month). **Our free plan covers 1,000 reviews a month, so smaller
 brands would pay nothing** unless GG makes the list a paid feature.
 
-## Recommendation in three lines
+## Recommendation in three lines (as written before the gate failed)
 
 1. Build the smallest **daily problem list**: the few reviews that need action today, plus one alert when the same product keeps failing.
 2. Build only the demo first, then show it to 5 brands. **The evidence for demand is weak, and more building will not fix that.**
@@ -34,7 +34,7 @@ brands would pay nothing** unless GG makes the list a paid feature.
 Links for each quote are in `docs/research/n5-research-gaps.md`.
 
 **Evidence against:** none of 118 reviews of review, support and returns apps (108 of them 1-2 stars) asks for this. The closest app to this idea, Product Pulse, has left
-the App Store, and so has ReasonWhy. Two neighbours in return analytics, ReturnIQ and ReturnGuardian, have 0 and 2 reviews. Larger apps (Yotpo, Okendo,
+the App Store, and so has ReasonWhy. Two neighbours, ReturnIQ (return analytics) and ReturnGuardian (product-page audit), have 0 and 2 reviews. Others (Yotpo, Okendo,
 Return Prime) sell insight features on top of reviews or returns. The top reply to the "tiered of reading" post was to paste the reviews into ChatGPT or Claude.
 
 ## 2. The solution
@@ -60,7 +60,7 @@ One page and one email.
 **In its high-recall setting, only about 1 in 4 flagged 4-5 star reviews is a real problem** (284 of 1,102, 25.8 percent). A list that is
 75 percent false alarms will not be opened twice. Adding a gpt-oss-20b second check lifts that to 60 percent or better (249 real out of at most 415) but lowers the
 catch rate to 82.7 percent. **gpt-oss-20b alone does as well: 60.9 percent precision and an 86.1 percent catch rate.** So the main list must use the stricter setting, and its precision must be measured before any brand
-sees it. These combined figures are derived from the committed Amendment 18 counts, not from a new run, and leave out
+sees it. **That was measured on 2026-12-26 and failed on the catch rate.** These combined figures are derived from the committed Amendment 18 counts, not from a new run, and leave out
 the reviews the label panel could not agree on (126 in all, 104 of them flagged).
 
 Two more limits: the model has no defect-only label. Its nearest is "product issue" (F1 0.889, n = 115), which also covers "not as described"
@@ -90,11 +90,10 @@ than 3 other complaints on that topic in its history.
 
 **Not included:** returns, tickets, Shopify sign-in, reply drafting, the router, payments.
 
-**Effort (BELIEVED):** if I build it, about half a day of session time for the demo and one more day for the pilot version. **The gaps added to the table above
-make the pilot figure too low; it has not been re-estimated.** Most of that is test
-runs and CI, not writing. Waiting on GG's merges and on brands comes on top and will take longer than the build.
+**Effort (BELIEVED):** if I build it, about half a day of session time for the demo and one more day for the pilot version. Most of that is test
+runs and CI, not writing. **The gaps added to the table above make the pilot figure too low; it has not been re-estimated.** Waiting on GG's merges and on brands comes on top and will take longer than the build.
 
-**From GG:** a yes or no on this page; one migration merge for the pilot; 5 brands to show it to.
+**From GG (if this is ever built):** one migration merge for the pilot; 5 brands to show it to.
 
 ## 5. How success is measured
 
@@ -106,7 +105,7 @@ runs and CI, not writing. Waiting on GG's merges and on brands comes on top and 
 ## 6. What would kill it
 
 - Fewer than 2 of 5 brands give us an export. This is the cheapest test, so it comes first.
-- Precision stays under 0.80 even with the strict setting.
+- Precision stays under 0.80 even with the strict setting, or reaching it leaves the catch rate too low. **The second has happened.**
 - Brands say pasting reviews into ChatGPT once a month is enough.
 - Too few brands exceed 1,000 reviews a month, or those that do have too few real problems to make a daily list worth opening.
 - Judge.me or Yotpo ships the same list for free. Yotpo already has "AI Insights" on its top plan.
@@ -124,9 +123,9 @@ runs and CI, not writing. Waiting on GG's merges and on brands comes on top and 
 | 50 quiet products, drawn at random | Nothing | - | - |
 
 **Script, about 3 minutes, on a local or preview copy, never production:**
-1. Upload the reviews as a CSV, the way a brand would.
+1. Upload the reviews as a CSV, in files of at most 500 rows, to an account that has been switched to storing reviews.
 2. Move a date slider day by day. The list fills with that day's problems.
-3. On Canidae, the repeat-problem card appears. Show the date, and how many bad reviews came after it.
+3. With a changed rule (section 4), check whether the repeat-problem card appears on Canidae. If it does, show the date, and how many bad reviews came after it.
 4. Open a 5-star review that hides a complaint, next to a star filter that misses it.
 5. Show the 50 quiet products and how many false alarms they raised, whatever the number is.
 
@@ -144,4 +143,4 @@ Approve the demo only, approve demo plus pilot build, or stop here. **I recommen
 
 The numbers held. These statements did not: what the CSV upload, corrections API and repeat-problem detector can do today; the gpt-oss-20b comparison
 without its precision; the free-tier capacity limit; customers' claims about recipes stated as fact; which apps left the App Store; "noticed late" stated as a
-finding; and the missing note that labels come from LLM judges.
+finding; the F1 score presented as if it said something about the list; and the missing note that labels come from LLM judges.
