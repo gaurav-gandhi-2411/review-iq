@@ -127,14 +127,14 @@ def _jsonl(path: Path) -> list[dict]:
     return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
-def corpus_shares(corpus: Path) -> dict[str, float]:
+def corpus_shares(corpus: Path, flipkart: Path) -> dict[str, float]:
     """Share of each cell among 4-5 star reviews, averaged over the three English categories."""
     from tokenizers import Tokenizer
 
     from engine.labelling.pilot_sample import LIMITS, clean, load_all
 
     tok = Tokenizer.from_file(str(TOKENIZER))
-    frames = load_all(corpus, Path("data/processed/vernacular_subset.jsonl"))
+    frames = load_all(corpus, flipkart)  # the loader reads it; its rows are not used
     out: dict[str, float] = {}
     for cat in CATEGORIES:
         df = frames[cat]
@@ -148,7 +148,7 @@ def corpus_shares(corpus: Path) -> dict[str, float]:
     return out
 
 
-def select(out: Path) -> dict:
+def select(out: Path, flipkart: Path) -> dict:
     from tokenizers import Tokenizer
 
     tok = Tokenizer.from_file(str(TOKENIZER))
@@ -170,7 +170,7 @@ def select(out: Path) -> dict:
     for i, p in zip([str(x) for x in z["ids"]], t_p, strict=True):
         if t_items[i]["stars"] >= 4 and lab_t.get(i) in ("yes", "no"):
             s4.append((float(p), lab_t[i] == "yes", cell_of(t_text[i], t_items[i]["ntok"])))
-    shares = corpus_shares(CACHE / "review-corpus")
+    shares = corpus_shares(CACHE / "review-corpus", flipkart)
     cells = [c for _, _, c in s4]
     res = choose(
         (np.array([p for _, p in v]), np.array([lab_v[i] == "yes" for i, _ in v])),
@@ -254,12 +254,13 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("select")
     s.add_argument("--out", type=Path, required=True)
+    s.add_argument("--flipkart", type=Path, default="data/processed/vernacular_subset.jsonl")
     m = sub.add_parser("measure")
     m.add_argument("--tau-file", type=Path, required=True)
     m.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     if a.cmd == "select":
-        res = select(a.out)
+        res = select(a.out, a.flipkart)
         print(json.dumps({k: res[k] for k in ("tau", "reachable_on_validation", "at_tau")}))
     else:
         res = measure(a.tau_file, a.out)
