@@ -68,7 +68,12 @@ def load_banned(manifests: list[str], ledger: str | None) -> tuple[set[str], dic
         banned |= shas
     if ledger:
         data = json.loads(Path(ledger).read_text(encoding="utf-8"))
-        rows = data if isinstance(data, list) else data.get("items", data.get("hashes", []))
+        # The ledger file keeps its hashes under "entries". Until S41 this looked only for "items" or "hashes" and silently
+        # banned nothing (every manifest up to fresh18 records `ledger hashes: 0`; the manifests list covered the same items).
+        key = next((k for k in ("entries", "items", "hashes") if k in data), None)
+        if not isinstance(data, list) and key is None:
+            raise ValueError(f"{ledger}: no entries, items or hashes")
+        rows = data if isinstance(data, list) else data[key]
         shas = {r if isinstance(r, str) else r.get("sha", r.get("hash")) for r in rows}
         if None in shas:
             raise ValueError("ledger row without a sha/hash")

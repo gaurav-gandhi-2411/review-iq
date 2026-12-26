@@ -124,3 +124,16 @@ def test_unrelated_text_is_clean(tmp_path) -> None:
     assert (
         _scan(tmp_path, "this sentence is about something else entirely, nothing in common\n") == []
     )
+
+
+def test_the_compact_fingerprint_file_round_trips(tmp_path) -> None:
+    items = {**_fp(ITEM)["items"], "h2": {"n": 5, "gj": [1, 4294967295], "g12": []}}
+    nd.save_npz(tmp_path / "x.npz", items)
+    assert nd.load_npz(tmp_path / "x.npz") == items
+
+
+def test_committed_fingerprints_include_the_sets_stored_separately() -> None:
+    separate = {p.stem for p in nd.FP_DIR.glob("*.npz")}
+    assert "fresh18" in separate
+    items = nd.load_fingerprints()["items"]
+    assert all(set(nd.load_npz(nd.FP_DIR / f"{s}.npz")) <= set(items) for s in separate)
