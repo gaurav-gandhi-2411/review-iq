@@ -13,9 +13,20 @@ file has been executed. Written in S34 (2026-11-01) after Amendment 18 passed.
 | A17 F2: R1+ recall on S4 (4-5 star), absolute 0.85 bar | 0.895, lower bound 0.831: **FAILED** (stands, not changed) | same |
 | **A18 P1: R1+ minus gpt-oss-20b recall on S4 gold-yes (fresh18, n = 301)** | **+0.083, CI [0.040, 0.126] > -0.05: PASS**; McNemar 35 vs 10, p = 0.00025 | `reports/intent/fresh18/result.json`, verified 31/31 (`docs/reports/a18-fresh18-results.md`, #648) |
 | A18 report-only: R1+ recall on S4 | 284/301 = 0.944, Wilson [0.911, 0.964] (above A17's 0.85 bar on fresh data) | same |
-| A18 secondary: R1+ vs gpt-oss-120b on a 200-item subsample | **NOT RUN YET**: blocked by the shared Groq pool (triage-iq recording). Deadline 2026-11-15 | section 7 |
+| A18 secondary: R1+ vs gpt-oss-120b on a 200-item subsample | INCOMPLETE, 45 of 200: 44/45 vs 41/45 (scored once in S36; `docs/reports/a18-fresh18-results.md`). Not evidence of parity | section 7 |
 
-**What P1 means, stated plainly (from the amendment):** R1+ is no worse than the LLM path the product can run on its own hardware
+**Correction, 2026-12-27: every comparison with gpt-oss-20b above is recall only.** Precision goes the other way
+(`reports/intent/router_precision.json`):
+
+| Flags a review as needing action | Router R1+ precision | gpt-oss-20b precision |
+|---|---|---|
+| Natural mix (fresh17 block A) | 250/468 = 0.534 | 235/293 = 0.802 |
+| 4-5 star reviews (fresh18) | 284/1,102 = **0.258** | 259/425 = **0.609** |
+
+So the model is a **cheap high-recall filter, not a better detector**. That is enough for this plan, where a false alarm only costs one LLM call. It is not
+a reason to show the router's flags to a customer.
+
+**What P1 means, stated plainly (from the amendment):** the recall of R1+ is no worse than the LLM path the product can run on its own hardware
 (gpt-oss-20b). It does **not** show the router is no worse than the strongest LLM (120b). In S32's exploratory data R1+ and 120b tied
 on S4 (138/147 each, CI [-0.048, +0.048]). Labels are SILVER (four-judge LLM panel; needs_action alpha 0.680 on fresh18, 0.740 on fresh17).
 
