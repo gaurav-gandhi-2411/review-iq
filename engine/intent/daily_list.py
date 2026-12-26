@@ -98,14 +98,18 @@ def measure_set(p: np.ndarray, gold: list[str | None], tau: float) -> dict:
 
 
 def hindsight(p: np.ndarray, gold: list[str | None]) -> dict:
-    """Descriptive only: the whole curve and the best recall any grid threshold reaches at precision >= 0.80."""
+    """Descriptive only: the curve on the grid, and the best recall ANY threshold (not only grid ones) reaches at precision >= 0.80."""
     curve = []
     for tau in GRID:
         m = measure_set(p, gold, tau)
         curve.append({"tau": tau, "precision": m["precision"]["rate"], "recall": m["recall"]["rate"], "listed": m["listed"]})  # fmt: skip
-    ok = [c for c in curve if c["precision"] is not None and c["precision"] >= PRECISION_MIN]
+    best = None
+    for tau in np.unique(p):
+        m = measure_set(p, gold, float(tau))
+        if (m["precision"]["rate"] or 0) >= PRECISION_MIN and (best is None or m["recall"]["k"] > best["recall"]["k"]):  # fmt: skip
+            best = {"tau": round(float(tau), 6), "precision": m["precision"], "recall": m["recall"], "listed": m["listed"]}  # fmt: skip
     return {
-        "best_at_precision_0_80": max(ok, key=lambda c: c["recall"]) if ok else None,
+        "best_at_precision_0_80": best,
         "curve": curve,
     }
 
@@ -238,6 +242,11 @@ def measure(tau_file: Path, out: Path) -> dict:
             extra["llm20_rows_missing"] = missing
             extra["llm20_alone"] = measure_set(yes20.astype(float), g, 0.5)
             extra["listed_and_llm20_yes"] = measure_set((yes20 & (q >= tau)).astype(float), g, 0.5)
+            # Added AFTER the result was seen: exploratory, never part of the verdict.
+            extra["exploratory_both_models"] = {
+                str(t): measure_set((yes20 & (q >= t)).astype(float), g, 0.5)
+                for t in (0.3, 0.5, 0.7)
+            }
         res["report_only"][key] = extra
     res["verdict"] = verdict(res["sets"]["overall_fresh17_A"], res["sets"]["stars_4_5_fresh18"])
     _write(out, res)

@@ -20,6 +20,14 @@ def test_measure_counts_no_consensus_in_list_size_but_not_in_precision() -> None
     assert m["list_per_1000"] == pytest.approx(666.7)
 
 
+def test_hindsight_searches_thresholds_between_grid_values() -> None:
+    # precision 0.80 is only reached between the grid values 0.90 and 0.91
+    p = np.array([0.905] * 4 + [0.905, 0.9049, 0.9049])
+    gold = ["yes"] * 4 + ["no"] * 3
+    best = D.hindsight(p, gold)["best_at_precision_0_80"]
+    assert (best["tau"], best["precision"]["k"], best["precision"]["n"]) == (0.905, 4, 5)
+
+
 def test_cell_weights_undo_oversampling() -> None:
     # "word" cell is 10 percent of the population but half of the sample
     w = D.cell_weights(["word"] * 2 + ["plain"] * 2, {"word": 0.1, "plain": 0.9})
