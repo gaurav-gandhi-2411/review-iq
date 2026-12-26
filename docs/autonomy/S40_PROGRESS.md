@@ -18,6 +18,21 @@ Standing rules: `docs/specs/s31-autonomous-run.md` sections 1-5 and 9. All VERIF
 | 2e | Research sprint | done | `docs/research/s39-feature-opportunities.md` |
 | 3 | Product proposal | done | `docs/plans/s40-product-proposal.md`; nothing built |
 
+## Part 2 (GG's decision: demo only)
+
+| ID | Task | Status | Evidence |
+|---|---|---|---|
+| P1 | Re-check the merged proposal | done, it FAILED | 10 statements corrected in the proposal, listed at its end |
+| P2 | Precision setting | done, **FAIL** | rule `baa96367`, tau `56f8e0d0`, result `3cd488dc`; report `docs/reports/s40-daily-list-precision-results.md`; recomputed by a verifier |
+| P3 | Baseline comparison | NOT STARTED | stopped by the P2 result, as instructed |
+| P4 | Demo | NOT STARTED | same |
+| P5a | Postgres fallback for three checks | done | #731; 2 of 3 first runs needed the second registry |
+| P5b | #725 | merged | `7d70b011`; the title was shortened so gate 3b can read it |
+| P5c | #726 | on hold | `docs/plans/typescript-7-upgrade.md`, comment on the PR |
+
+Deviations: tau was computed before the measurement but committed only after it (a hook refused the first commit). The scorer was re-run once to fix a
+report-only line; tau, counts and verdict did not change.
+
 ## Production, 2026-12-20 to 12-26
 
 | Check | Result |
@@ -56,11 +71,11 @@ Standing rules: `docs/specs/s31-autonomous-run.md` sections 1-5 and 9. All VERIF
 
 ## PARKED for GG
 
-1. **Decide on the proposal** (`docs/plans/s40-product-proposal.md`): demo only (recommended), demo plus pilot, or stop.
+1. **What next for the daily list** (demo only was chosen, then the precision gate failed): test the two-model rule on a new set, or stop.
 2. **#708**, then run its one command. It creates `probe-api-key`; the live CSV check can then run.
 3. **#685**, plus the Judge.me test store and `judgeme-test-token`.
 4. **Firebase console:** Project settings, Integrations, Cloud Logging, link Hosting.
-5. **#691** (jest-dom 8, tests green) and #725 (icon library minor).
+5. **#691** (jest-dom 8, tests green).
 
 ## Resources
 

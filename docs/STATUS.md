@@ -5,6 +5,22 @@ session or by a committed artifact (command and output exist); BELIEVED = inferr
 not observed. Synthetic = produced on generated data, never a statement about real customers.
 
 
+## Session 40, part 2 (2026-12-26 UTC): GG chose "demo only"; the precision gate failed, so no demo
+
+- **Daily problem list: FAIL on recall** (VERIFIED, `docs/reports/s40-daily-list-precision-results.md`; rule pushed before any number existed). At the
+  threshold chosen on validation (0.95), precision is 134/142 = 0.944 overall and 84/98 = 0.857 on 4-5 star reviews, but recall is only 134/260 = 0.515
+  and 84/301 = 0.279 (0.60 and 0.50 were required). Silver labels; secondary analysis of sets already used.
+- **It is not just the threshold:** on 4-5 star reviews no threshold gives 0.80 precision with recall above 0.342 (fresh18) or 0.383 (fresh17).
+- **As GG instructed, the baseline comparison and the demo were not started.**
+- **Lead, not a result:** requiring gpt-oss-20b to agree at a lower threshold (0.5) gives 187/226 = 0.827 precision and 0.621 recall on 4-5 star reviews. Found
+  after looking, so it needs a new set.
+- **Proposal corrected:** the independent check failed the merged version. The numbers held; several claims did not, mainly what the repo can do today
+  (new accounts do not store reviews, corrections has no "needs action" field, the repeat-problem detector would probably stay silent on the demo products).
+- **Postgres image fallback now covers every workflow** (#731). On its first runs ECR Public refused 2 of 3 pulls, including the required
+  `bypassrls-check`, and both passed through `mirror.gcr.io`.
+- #725 (lucide-react) merged. **#726 (TypeScript 7) on hold:** `typescript-eslint` accepts only versions below 6.1 (`docs/plans/typescript-7-upgrade.md`).
+- **Open gap:** `engine/labelling/leakage_ledger.py` does not list fresh18 as sealed, so its leakage check would miss fresh18 reviews. Fix it before the next draw.
+
 ## Session 40 (2026-12-26 UTC): six-day check, research sprint, product proposal
 
 Record: `docs/autonomy/S40_PROGRESS.md`.
@@ -13,9 +29,9 @@ Record: `docs/autonomy/S40_PROGRESS.md`.
   0 `db_timeout`, 0 ERROR logs, 0 5xx (control query returned its 14 expected rows). Both 12-19 drill incidents closed on 12-22; none open.
   Failover probe and staleness check succeeded every night, 12-20 to 12-26.
 - **One missed backup:** 12-24 failed because ECR Public refused the image pull ("Data limit exceeded"); 12-25 succeeded. #729 adds a second
-  registry; ECR refused again on 12-26 and both jobs passed through it. Schema-drift, pre-cutover and bypassrls still depend on ECR Public alone.
+  registry; ECR refused again on 12-26 and both jobs passed through it. The other three Postgres workflows followed in #731.
 - **Dependabot after #698 works:** the 12-21 run succeeded for all three ecosystems and opened #725, #726, #727. #727 merged and deployed as
-  `review-iq-00119-tdl`. #725 (lucide-react) fails gate 3b on its title wording; #726 (TypeScript 7, major) fails the web build. Both open.
+  `review-iq-00119-tdl`. #725 and #726: see part 2.
 - **Still waiting on GG:** #691, #708 and #685 are open; `probe-api-key` and `judgeme-test-token` do not exist; Firebase Hosting logs do not
   reach Cloud Logging. So the live CSV date check, the Judge.me checks and the edge-failure measurement did not run.
 - **Research sprint done** (it had never been started): `docs/research/s39-feature-opportunities.md`. 0 of 118 app reviews (108 low-star) ask for
