@@ -1,9 +1,29 @@
 # Samidha Reviews: status
 
-Updated at the end of every session. Last update: 2026-12-18 UTC (S38; S37 on 2026-12-17 UTC; S36 on 2026-12-17 IST; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
+Updated at the end of every session. Last update: 2026-12-26 UTC (S40; S38 on 2026-12-18 to 20 UTC; S37 on 2026-12-17 UTC; S36 on 2026-12-17 IST; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
 session or by a committed artifact (command and output exist); BELIEVED = inferred or stated by someone else,
 not observed. Synthetic = produced on generated data, never a statement about real customers.
 
+
+## Session 40 (2026-12-26 UTC): six-day check, research sprint, product proposal
+
+Record: `docs/autonomy/S40_PROGRESS.md`.
+
+- **Production healthy since 12-20** (VERIFIED). `/health` 200; web and API commits match main; 0 `llm.rate_limited`, 0 `llm.failover`,
+  0 `db_timeout`, 0 ERROR logs, 0 5xx (control query returned its 14 expected rows). Both 12-19 drill incidents closed on 12-22; none open.
+  Failover probe and staleness check succeeded every night, 12-20 to 12-26.
+- **One missed backup:** 12-24 failed because ECR Public refused the image pull ("Data limit exceeded"); 12-25 succeeded. #729 adds a second
+  registry; ECR refused again on 12-26 and both jobs passed through it. Schema-drift, pre-cutover and bypassrls still depend on ECR Public alone.
+- **Dependabot after #698 works:** the 12-21 run succeeded for all three ecosystems and opened #725, #726, #727. #727 merged and deployed as
+  `review-iq-00119-tdl`. #725 (lucide-react) fails gate 3b on its title wording; #726 (TypeScript 7, major) fails the web build. Both open.
+- **Still waiting on GG:** #691, #708 and #685 are open; `probe-api-key` and `judgeme-test-token` do not exist; Firebase Hosting logs do not
+  reach Cloud Logging. So the live CSV date check, the Judge.me checks and the edge-failure measurement did not run.
+- **Research sprint done** (it had never been started): `docs/research/s39-feature-opportunities.md`. 0 of 118 app reviews (108 low-star) ask for
+  review insight or defect alerts. OpenAI's product feed takes only a review count and star average; an AI claim audit is blocked by terms.
+- **Product proposal, not built:** `docs/plans/s40-product-proposal.md`. A daily problem list with a repeat-problem alert, demo first, then 5 brand
+  conversations with a stop rule. Demand evidence is weak, and the free plan (1,000 reviews a month) covers most small brands. Known weakness: in high-recall mode only 25.8 percent of flagged 4-5 star reviews are
+  real problems, so list precision must be measured first.
+- Router OFF, reply drafting OFF, nothing sent externally, no spend.
 
 ## Session 38 (2026-12-18 UTC): deploy freshness, Dependabot, cryptography 51, probe credential
 
