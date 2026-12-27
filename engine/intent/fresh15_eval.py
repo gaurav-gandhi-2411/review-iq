@@ -214,7 +214,9 @@ def render_md(res: dict) -> str:
             f"multiplier by open rate {ro['capacity_multiplier_by_open_rate']}; gold-yes share by stratum "
             + str({s: v["rate"] for s, v in ro["gold_yes_share_by_stratum"].items()}),
         )
-        + "\n\nCriteria met does NOT enable anything: it only removes C3 as the stated reason Amendment 14 says the router must not be enabled. "
+        + '\n\n**Recall only (note of 2026-12-27).** When it says "look at this", gpt-oss-20b is right more often than the router: '
+        "see `reports/intent/router_precision.json`. The router is a cheap high-recall filter, not a better detector."
+        "\n\nCriteria met does NOT enable anything: it only removes C3 as the stated reason Amendment 14 says the router must not be enabled. "
         "Persisting skipped reviews (a migration, gate 4) and the on-open extraction path do not exist.\n"
     )
 

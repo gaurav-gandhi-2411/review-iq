@@ -14,7 +14,9 @@ line is NOT detected (stated limit).
 
 `check` also fails when (e) a sealed item has no near-duplicate fingerprint, or (f) a manifest under reports/labelling holds an
 item this module does not know. Rule (f) finds the manifests itself, so a new sealed set cannot be committed and forgotten: that
-happened to fresh18, which went unregistered from S33 to S40 while every other check passed.
+happened to fresh18, which went unregistered from S33 to S40 while every other check passed. It fails too when (g) a known hash has no
+entry in text_keys.json, (h) a sealed review shares its `text_key` with a seen one and is not excluded, or (i) a validation review shares
+it with another seen one and is not listed. (h) and (i) are the S41 finding: hashes that keep punctuation missed those copies.
 """
 
 from __future__ import annotations
@@ -27,8 +29,7 @@ import sys
 from collections.abc import Iterator
 from pathlib import Path
 
-from engine.labelling.pilot_sample import clean
-from engine.labelling.scale_sample import text_sha
+from engine.labelling.textnorm import clean, load_keys, text_key, text_sha
 
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "reports" / "labelling" / "ledger.json"
@@ -41,6 +42,7 @@ FRESH17 = "reports/labelling/fresh17/manifest.json"  # Amendment 17: sealed bloc
 FRESH18 = "reports/labelling/fresh18/manifest.json"  # Amendment 18: sealed block S (every item is test-only)
 SEALED_MANIFESTS = (FRESH15, FRESH16, FRESH17, FRESH18)  # whole-set sealed: add every new one here
 TRAIN16 = "reports/labelling/train16/manifest.json"  # Amendment 16: training additions (splits train16 / val16), never sealed
+VALIDATION = ("scale-val", "safety-val", "train16-val16")
 MAX_BYTES = 5_000_000
 MIN_CHARS = 20  # shorter strings are not distinctive enough to be a meaningful hit
 SKIP_PARTS = ("reports/labelling/", "reports/intent/")  # id/label tables hold hashes, never text
@@ -80,6 +82,19 @@ def exclusions() -> set[str]:
     return set(json.loads(LEDGER.read_text(encoding="utf-8")).get("sealed_excluded", []))
 
 
+def sealed_copies(sealed: set[str], entries: dict[str, str], keys: dict[str, str]) -> set[str]:
+    """Sealed hashes with a copy among the seen items. `safety-dropped` items were removed from training for being copies: exempt."""
+    seen = {keys.get(s) for s, where in entries.items() if where != "safety-dropped"} - {None}
+    return {s for s in sealed if keys.get(s) in seen}
+
+
+def validation_copies(entries: dict[str, str], keys: dict[str, str]) -> set[str]:
+    """Validation hashes with a copy in training or a pilot: thresholds must not be tuned on them."""
+    val = {s for s, where in entries.items() if where in VALIDATION}
+    seen = {keys.get(s) for s, w in entries.items() if s not in val and w != "safety-dropped"}
+    return {s for s in val if keys.get(s) in seen - {None}}
+
+
 def digest(hashes: set[str]) -> str:
     return hashlib.sha256("\n".join(sorted(hashes)).encode()).hexdigest()
 
@@ -106,7 +121,10 @@ def build_ledger(excluded: set[str] | None = None) -> dict:
         "note": "content hashes of items used for anything but final evaluation (Amendment 2)",
         "sealed_digest": digest(sealed),
         "sealed_count": len(sealed),
-        "sealed_excluded": sorted(excluded or set()),
+        "sealed_excluded": sorted(
+            (excluded or set()) | sealed_copies(sealed, entries, load_keys())
+        ),
+        "validation_copies": sorted(validation_copies(entries, load_keys())),
         "entries": dict(sorted(entries.items())),
     }
 
@@ -151,12 +169,17 @@ def candidates(path: Path) -> Iterator[str]:
 
 
 def scan_repo(sealed: set[str]) -> list[tuple[str, str]]:
+    by_key: dict[str, set[str]] = {}
+    for s, k in load_keys().items():
+        if s in sealed:
+            by_key.setdefault(k, set()).add(s)
     hits = []
     for rel in tracked_files():
         for s in candidates(ROOT / rel):
             c = clean(s)
-            if len(c) >= MIN_CHARS and text_sha(c) in sealed:
-                hits.append((rel, text_sha(c)))
+            if len(c) >= MIN_CHARS:
+                found = by_key.get(text_key(c), set()) | ({text_sha(c)} & sealed)
+                hits += [(rel, h) for h in sorted(found)]
     return hits
 
 
@@ -228,6 +251,13 @@ def check() -> list[str]:
             "leakage_neardup build --set <name> --texts <private text file>"
         )
     problems += unregistered(sealed, set(ledger["entries"]))
+    keys = load_keys()
+    if unkeyed := (sealed | set(ledger["entries"])) - set(keys):
+        problems.append(f"(g) {len(unkeyed)} known hashes have no text key: run `textnorm build`")
+    if copies := sealed_copies(sealed, ledger["entries"], keys) - set(ledger["sealed_excluded"]):
+        problems.append(f"(h) {len(copies)} sealed reviews have a copy among the seen items")
+    if validation_copies(ledger["entries"], keys) != set(ledger["validation_copies"]):
+        problems.append("(i) the list of validation reviews with a training or pilot copy is stale")
     return problems
 
 

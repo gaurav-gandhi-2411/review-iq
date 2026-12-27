@@ -86,6 +86,32 @@ def test_load_banned_reads_manifests_and_ledger_and_rejects_bad_ledger(tmp_path)
 
 def test_the_committed_ledger_bans_its_own_entries() -> None:
     from engine.labelling.leakage_ledger import LEDGER
+    from engine.labelling.textnorm import load_keys
 
     entries = set(json.loads(LEDGER.read_text(encoding="utf-8"))["entries"])
-    assert entries and SS.load_banned([], str(LEDGER))[0] == entries
+    banned = SS.load_banned([], str(LEDGER))[0]
+    keys = load_keys()
+    assert entries and banned == entries | {keys[s] for s in entries}
+
+
+def test_the_exclusion_step_fails_when_a_non_empty_ledger_excludes_nothing(tmp_path) -> None:  # noqa: ANN001
+    """The defect of S28 to S40: the ledger was full, the draw read it, and nothing was excluded."""
+    frames = _frames(40)
+    pools, _ = SS.build_pools(frames, set())
+    seen = [sha for pool in pools.values() for _, _, sha in pool][:7]
+    lg = tmp_path / "ledger.json"
+
+    lg.write_text(json.dumps({"entries": dict.fromkeys(seen, "pilot1"), "sealed_count": 0}))
+    banned, info = SS.load_banned([], str(lg))
+    left, stats = SS.build_pools(frames, banned)
+    assert info["ledger"]["hashes"] == 7
+    assert sum(s["excluded_as_seen_before"] for s in stats.values()) == 7
+    assert not {sha for pool in left.values() for _, _, sha in pool} & set(seen)
+
+    # a full ledger whose hashes are not where the reader looks
+    lg.write_text(json.dumps({"entries": {}, "sealed_count": 19683, "items_v2": seen}))
+    with pytest.raises(ValueError, match="exclusion list is empty"):
+        SS.load_banned([], str(lg))
+    # hashes that are read but match nothing in the corpora (another hash function, another normalisation)
+    with pytest.raises(ValueError, match="removed 0 items"):
+        SS.build_pools(frames, {"0" * 16})

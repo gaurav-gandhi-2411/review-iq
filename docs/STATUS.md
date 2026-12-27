@@ -170,12 +170,13 @@ Handoff: `docs/HANDOFF_S34.md`. Records: `docs/autonomy/S33_PROGRESS.md`, `S34_P
 - **The S32 S4 check ran once in S33 and took branch D1, on a thin margin** (#635; VERIFIED, verifier 85/85).
   - It was INCOMPLETE: 147 of 259 120b rows, under a timing deviation logged before the run.
   - Pooled R1+ minus 120b: 0.000 [-0.048, +0.048].
-  - R1+ minus 20b: +0.112 [0.058, 0.166].
+  - R1+ minus 20b: +0.112 [0.058, 0.166] (recall only).
 - **Amendment 18 PASSED (P1)** (#648; VERIFIED, verifier 31/31). Amendment 18 is in `docs/specs/review-intent.md` (#638).
   - fresh18: 8,100 S4 items, 301 gold-yes.
-  - R1+ 0.944 vs gpt-oss-20b 0.861; paired delta **+0.083 [0.040, 0.126]** > -0.05; McNemar 35 vs 10.
+  - Recall: R1+ 0.944 vs gpt-oss-20b 0.861; paired delta **+0.083 [0.040, 0.126]** > -0.05; McNemar 35 vs 10.
+  - **Precision goes the other way: R1+ 0.258, gpt-oss-20b 0.609** (`reports/intent/router_precision.json`). The model is a cheap high-recall filter, not a better detector.
   - Results: `docs/reports/a18-fresh18-results.md`.
-  - It shows non-inferiority to the LLM path the product can run itself. It does **not** show parity with 120b: the registered 120b secondary is
+  - It shows non-inferior recall to the LLM path the product can run itself. It does **not** show parity with 120b: the registered 120b secondary is
     blocked by triage-iq's recording on the shared pool (deadline 2026-11-15).
   - **A17's F2 failure stands.**
 - **Router enable plan: PARKED for GG** (`docs/plans/router-enable-plan.md`, #649 draft). **The served path implements R1 only**; R1+ (the
@@ -236,7 +237,7 @@ Full record: `docs/autonomy/S31_PROGRESS.md`; handoff: `docs/HANDOFF_2026-10-27_
   (lower bound 0.841 < 0.85) and E5 sentiment F1 -0.021; E1, E3, E4, E6 met (`docs/reports/amendment16-results.md`, verifier recomputed: 0
   differences). The 256/512-token arms were dropped before training by the Cloud Run capacity probe (p95 1,107 / 2,137 ms > 1 s).
 - **Amendment 17 (served run 2 + a recall floor on the router, tau 0.07 chosen on validation) FAILED F2** on a fresh sealed set: recall on 4+
-  star reviews 119/133 = 0.895 (lower bound 0.831); F1 0.962, F3 share 0.297, F4 +0.058 over gpt-oss-20b met (`docs/reports/amendment17-results.md`).
+  star reviews 119/133 = 0.895 (lower bound 0.831); F1 0.962, F3 share 0.297, F4 recall +0.058 over gpt-oss-20b met, with precision 0.534 against 0.802 for the 20b (`docs/reports/amendment17-results.md`).
   The router stays OFF; the open problem is complaints inside positive-star reviews.
 - **Classifier redeployed on the pinned numerics** (revision 00002): live parity 5/3,028 (was 81). Exact parity not reached on Cloud Run: parked for GG.
 - **Reply prompt v2.2 (#298)**: invented contact details 3/20 -> 0/20 (VERIFIED, deterministic). "Not worse" could not be established: the 8B
@@ -452,7 +453,8 @@ All labels are the four-judge panel consensus (SILVER), never human gold. Pre-re
   needs_action=yes** (expected 270 to 360). **A (absolute) MET:** R1 routes 292 of 306 = 0.954, Wilson 95 [0.925, 0.973], lower bound >= 0.90.
   **B (non-inferior to the all-LLM path, margin 0.05) MET:** the stand-in for the all-LLM path (gpt-oss-20b zero-shot answering the same
   needs_action question, effort low, Ollama 0.40.6 pinned and digest-checked; 0 empty of 2,000 rows) catches 275 of 306 = 0.899 [0.860, 0.928];
-  delta recall_R minus recall_L = +0.056, paired bootstrap 95 [0.013, 0.098]. Router recall on 4-0 positives 0.966, on 3-1 positives 0.918;
+  delta recall_R minus recall_L = +0.056, paired bootstrap 95 [0.013, 0.098]. Precision goes the other way: 0.542 for the router, 0.747 for the 20b
+  (reviews without a judge consensus counted as wrong; `reports/intent/router_precision.json`). Router recall on 4-0 positives 0.966, on 3-1 positives 0.918;
   8 of the 14 misses are 4-0 yes and 6 are 3-1 (S29 CORRECTION: this text said 9; `result.json` always held 225/233 and 67/73). R1 routes 0.2695 of this set (multiplier 2.92 at an open rate of 0.1). `reports/intent/fresh15/`.
   Deviations and limits: the PANEL ran on an unpinned Ollama build (a queued earlier kernel version without the pin ran; the old kernel does
   not record the build), as the earlier panels did; the comparator is the 20b only (no 120b key) and the production extraction has no

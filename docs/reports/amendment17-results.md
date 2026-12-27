@@ -24,6 +24,15 @@ panel). Artifact: `reports/intent/fresh17/result.json` (ids and numbers only). N
 
 Wilson 95 percent for proportions; paired bootstrap (2,000 resamples, seed 42) for F4.
 
+**Correction, 2026-12-27: F4 compares recall only.** On Block A (natural mix) the router's extra recall comes with far more false alarms:
+
+| Block A, needs action | Recall | Precision | Flagged per 1,000 |
+|---|---|---|---|
+| Router R1+ | 250/260 = 0.962 | 250/468 = **0.534** [0.489, 0.579] | 297 |
+| gpt-oss-20b | 235/260 = 0.904 | 235/293 = **0.802** [0.753, 0.844] | 185 |
+
+The model is a cheap high-recall filter, not a better detector. Source: `reports/intent/router_precision.json`.
+
 ## Reading
 
 1. **Complaints hidden in four- and five-star reviews remain the weak stratum.** The floor recovered 4 of the 18 S4 positives R1 misses
@@ -31,7 +40,7 @@ Wilson 95 percent for proportions; paired bootstrap (2,000 resamples, seed 42) f
    remaining misses are confident "no" calls (p(yes) < 0.07 and no abstention). On validation, the next lower floor that caught more
    (0.055) already routed 0.311 of reviews, over the 0.30 cap; fresh17 is not used to look for one (it is spent).
 2. **F3 passed by 0.003**, as the pre-registration warned (about even odds).
-3. **F4 is better than non-inferior**: the encoder router with the floor catches more Block A complaints than gpt-oss-20b zero-shot (lower
+3. **F4 is better than non-inferior on recall** (and worse on precision, see the correction above): the encoder router with the floor catches more Block A complaints than gpt-oss-20b zero-shot (lower
    bound +0.019), at 0.297 of the extraction volume (capacity multiplier 2.73 at open rate 0.1).
 4. In Amendments 16 and 17 the router met every overall-recall and LLM-comparison criterion and failed on the positive-star stratum
    both times (A16 E2 with run 4, A17 F2 with run 2 + floor; Amendment 14's C3, a different sealed-set criterion, is also still unmet).

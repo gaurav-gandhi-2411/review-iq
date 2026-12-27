@@ -29,7 +29,7 @@ from pathlib import Path
 import pandas as pd
 from engine.labelling.leakage_ledger import LEDGER, exclusions, sealed_hashes
 from engine.labelling.pilot_sample import clean
-from engine.labelling.scale_sample import text_sha
+from engine.labelling.textnorm import is_known, text_sha, with_keys
 
 SEED = 42
 HEADER = [
@@ -69,7 +69,7 @@ MIN_LEN, MAX_LEN = 40, 900
 def blocked_hashes() -> set[str]:
     led = json.loads(LEDGER.read_text(encoding="utf-8"))
     entries = set(led.get("entries", {}))
-    return entries | sealed_hashes() | exclusions()
+    return with_keys(entries | sealed_hashes() | exclusions())
 
 
 def main() -> None:
@@ -85,7 +85,7 @@ def main() -> None:
     df = df[df["body"].str.len().between(MIN_LEN, MAX_LEN)]
     blocked = blocked_hashes()
     raw_hit = df["Review Text"].astype(str).map(text_sha).isin(blocked)
-    clean_hit = df["body"].map(text_sha).isin(blocked)
+    clean_hit = df["body"].map(lambda t: is_known(t, blocked))
     dropped = int((raw_hit | clean_hit).sum())
     df = df[~(raw_hit | clean_hit)].drop_duplicates("body")
 

@@ -38,5 +38,6 @@ The branch is applied as committed; the confirmatory test (Amendment 18) is what
 ## What it means
 
 On complaints inside 4-5 star reviews, the A17 router catches as many as gpt-oss-120b on the items both saw, and clearly more than
-gpt-oss-20b. A17's F2 failure (absolute 0.85 bar) stands as recorded; the open question is now whether non-inferiority to the LLM holds
+gpt-oss-20b. **That is recall only (note of 2026-12-27):** on fresh18 the router's precision is 0.258 against 0.609 for gpt-oss-20b
+(`reports/intent/router_precision.json`), so it is a filter, not a better detector. A17's F2 failure (absolute 0.85 bar) stands as recorded; the open question is now whether non-inferiority to the LLM holds
 on fresh data, which Amendment 18 tests.
