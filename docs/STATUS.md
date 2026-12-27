@@ -1,9 +1,20 @@
 # Samidha Reviews: status
 
-Updated at the end of every session. Last update: 2026-12-26 UTC (S40; S38 on 2026-12-18 to 20 UTC; S37 on 2026-12-17 UTC; S36 on 2026-12-17 IST; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
+Updated at the end of every session. Last update: 2026-12-27 UTC (S41; S40 on 2026-12-26 UTC; S38 on 2026-12-18 to 20 UTC; S37 on 2026-12-17 UTC; S36 on 2026-12-17 IST; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
 session or by a committed artifact (command and output exist); BELIEVED = inferred or stated by someone else,
 not observed. Synthetic = produced on generated data, never a statement about real customers.
 
+
+## Session 41 (2026-12-27 UTC): six copied reviews in the original sealed set, corrected scores, Amendment 19
+
+- **Twelve of the 763 original sealed reviews had a copy** in training or a pilot, because the first draws compared raw text (VERIFIED, #737). Six were already left
+  out of scoring; the other six (1 training, 5 pilot) were not. Every draw,
+  split and ledger check now uses one normaliser (#738).
+- **Corrected scores published** (VERIFIED, `docs/reports/s41-corrected-scores.md`): 37 published results were first reproduced exactly, then scored without the six.
+  Run 3 is still not promoted, and no verdict against gpt-oss-20b changes.
+- **One criterion changes, not the recorded verdict:** the Amendment 14 router's C3 passes on the laptop decisions it was judged on (103/107, lower bound 0.908), and still fails on
+  the live service's (101/107 = 0.944). The router stays OFF.
+- **Amendment 19 is registered** (#736): the one test of the two-model listing rule. The draw also drops reviews that quote, or are quoted by, an earlier one.
 
 ## Session 40, part 2 (2026-12-26 UTC): GG chose "demo only"; the precision gate failed, so no demo
 
@@ -443,7 +454,7 @@ All labels are the four-judge panel consensus (SILVER), never human gold. Pre-re
   = 0.275 [0.244, 0.308] to the LLM (expected 0.25 to 0.45). Quality criteria (silver labels): C1 urgent reviews, safety-stratum test (130
   independent gold urgency=high groups, ENRICHED not a base rate): R1 routing recall 1.0 [0.971, 1.0], MET. C4, the urgent items the
   gpt-oss-20b zero-shot path also caught (44 groups, 720 LLM rows, 0 empty): 1.0 [0.920, 1.0], MET. C3, gold needs_action=yes on the sealed
-  set: 106 of 111 = 0.955 [0.8989, 0.9806], the lower bound misses the 0.90 bar by 0.0011, MISSED. By the registered rule R1 must not be
+  set: 106 of 111 = 0.955 [0.8989, 0.9806], the lower bound misses the 0.90 bar by 0.0011, MISSED (S41: without six copied reviews 103 of 107, which meets it; see Session 41). By the registered rule R1 must not be
   enabled; no criterion was changed after the result. S28 error analysis of the 5 misses (`reports/intent/fresh15/c3_miss_votes.json`): the
   four-judge panel did NOT split on them (2 are 4-0 yes, 3 are 3-1 yes; across all 111 gold-yes items 90 are 4-0 and 21 = 18.9 percent are 3-1),
   the encoder was confident on all five (p(yes) 0.035 to 0.099), so they are not all ambiguous labels. Amendment 15 (S28, registered before any
