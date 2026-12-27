@@ -11,6 +11,7 @@ from engine.labelling import fresh16_sample as F
 from engine.labelling.fresh_sample import NearDupIndex
 from engine.labelling.pilot_sample import clean
 from engine.labelling.scale_sample import text_sha
+from engine.labelling.textnorm import text_key
 
 WORDS = [
     "alpha",
@@ -107,12 +108,14 @@ def test_prior_items_and_their_near_duplicates_are_never_drawn(small: dict) -> N
     assert victim not in drawn and small["beauty"][5]["text"] not in drawn
 
 
-def test_training_split_is_by_content_hash_about_one_in_five(small: dict) -> None:
+def test_training_split_is_by_text_key_about_one_in_five(small: dict) -> None:
     _, train = F.draw_all(small, NearDupIndex())
     val = [r for r in train if r["split"] == "val16"]
-    assert val and all(int(r["sha"][:8], 16) % F.VAL_TARGETED_SHARE == 0 for r in val)
+    assert val and all(int(text_key(r["text"])[:8], 16) % F.VAL_TARGETED_SHARE == 0 for r in val)
     assert all(
-        int(r["sha"][:8], 16) % F.VAL_TARGETED_SHARE != 0 for r in train if r["split"] == "train16"
+        int(text_key(r["text"])[:8], 16) % F.VAL_TARGETED_SHARE != 0
+        for r in train
+        if r["split"] == "train16"
     )
 
 

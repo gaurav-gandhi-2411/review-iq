@@ -22,7 +22,6 @@ import json
 import math
 import re
 import sys
-import unicodedata
 import zlib
 from collections import Counter
 from pathlib import Path
@@ -30,8 +29,7 @@ from pathlib import Path
 import numpy as np
 
 from engine.labelling.leakage_ledger import ROOT, _strings, sealed_hashes, tracked_files
-from engine.labelling.pilot_sample import clean
-from engine.labelling.scale_sample import text_sha
+from engine.labelling.textnorm import clean, norm, text_sha
 
 FP = ROOT / "reports" / "labelling" / "sealed_fingerprints.json"
 FP_DIR = ROOT / "reports" / "labelling" / "fingerprints"  # one <set>.npz per set after fresh17
@@ -40,10 +38,6 @@ CONTAIN = 0.9
 MIN_QUOTE_CHARS = 40
 MIN_CAND_CHARS = 20
 MAX_BYTES = 5_000_000
-
-
-def norm(t: str) -> str:
-    return "".join(c for c in unicodedata.normalize("NFKC", t).casefold() if c.isalnum())
 
 
 def shingles(s: str, k: int) -> set[int]:
