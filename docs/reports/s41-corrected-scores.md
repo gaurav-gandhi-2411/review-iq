@@ -16,7 +16,7 @@ Data: `reports/intent/s41_rescore/rescore.json`. Code: `python -m engine.intent.
 - **gpt-oss-20b comparisons:** no "separated / not separated" verdict changes. The matched comparisons on 300 reviews do not change at all: none of the six
   is among them (checked). The same holds for the paired few-shot and the Groq-against-Kaggle agreement results.
 - **Simple baselines** (majority class, TF-IDF, single judges) were recomputed too; the TF-IDF and majority rows are below.
-- **Amendment 14 router: one verdict changes, and it does not make the router ready.**
+- **Amendment 14 router: one criterion (C3) changes, and it does not make the router ready.**
   - On the numbers it was judged on (laptop arithmetic, S27), criterion C3 now **passes**: 103/107 = 0.963, lower bound 0.908. Before: 106/111, lower bound 0.8989,
     a miss by 0.0011. C1 and C4 use other reviews and still pass, so on those decisions all the criteria would now hold.
   - With the arithmetic the live service uses, C3 still **fails**: 101/107 = 0.944 (0.95 needed), lower bound 0.883.
