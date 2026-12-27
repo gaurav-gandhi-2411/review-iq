@@ -6,12 +6,15 @@ import json
 import random
 
 import numpy as np
+import pytest
 from engine.intent import s41_rescore as S
-from engine.intent import s41_validation as V
-from engine.metrics import macro_f1
 
 
 def test_no_removed_review_moves_macro_f1_outside_the_bound() -> None:
+    pytest.importorskip("sklearn")  # not in the CI environment: runs locally only
+    from engine.intent import s41_validation as V
+    from engine.metrics import macro_f1
+
     rng = np.random.default_rng(42)
     for _ in range(150):
         n = {
@@ -42,6 +45,9 @@ def _loop(scores: list[float], patience: int) -> tuple[int, bool]:
 
 
 def test_every_outcome_inside_the_bounds_is_listed() -> None:
+    pytest.importorskip("sklearn")  # not in the CI environment: runs locally only
+    from engine.intent import s41_validation as V
+
     rng = random.Random(42)
     for _ in range(300):
         old = [round(rng.uniform(0.5, 0.8), 4) for _ in range(8)]
