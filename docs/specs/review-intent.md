@@ -798,3 +798,44 @@ Why: Amendment 17 FAILED only F2 (R1+ recall on S4 gold-yes, lower bound 0.831 a
 **If P1 holds:** an enable plan (`docs/plans/router-enable-plan.md`) is written and parked; enabling stays GG's decision. **If it fails:** it is reported as a negative result; there is no Amendment 19, and the router follows the D2 path (options note, deferral).
 
 **Not changed:** Amendments 5 to 17 and their verdicts, the served model and its thresholds, R1 and R1+, the earlier sealed sets, the production service (router flag OFF).
+
+### Amendment 19 (2026-12-27, S41): one confirmatory test of the two-model listing rule for the daily problem list; registered before any item is drawn, labelled or scored
+
+Why: the daily problem list needs a rule that is mostly right and still finds a useful share of the problems. The served model alone could not do both (`docs/reports/s40-daily-list-precision-results.md`, FAIL on recall). After that result was seen, a rule that also asks gpt-oss-20b looked good on fresh17 and fresh18: 206/223 precision and 206/260 recall on the natural mix, 187/226 and 187/301 on 4-5 star reviews. A rule found by looking has to be tested on reviews nobody has looked at. **GG's decision: this is the only test. Pass or fail, there is no further amendment on this rule.**
+
+**Rule under test (fixed).** List a review if and only if BOTH hold:
+- the served model (run 2, static int8, x64 thresholds, pinned ORT numerics) gives calibrated `p(needs_action = yes)` >= 0.5;
+- gpt-oss-20b answers `needs_action = yes`, on Kaggle with the Amendment 15 settings: Ollama 0.40.6 (sha256 c164ab8b...c0e5e0), model digest f38aa0c5...56fdfe, zero-shot `engine.intent.llm_moat.PROMPT`, first 1,500 characters, temperature 0, seed 42, JSON mode, reasoning effort low, 1,500-token cap, one retry on an empty answer. A still-empty answer is not a yes.
+
+**Sealed set fresh19 (fixed now).** Drawn once by `engine/labelling/fresh19_sample.py`, seed 53, from the same cleared corpora. Every hash the leakage ledger knows is banned, and so is any near-duplicate (4-character shingle Jaccard >= 0.9) of any earlier item. English only.
+- *Block N, natural mix:* 700 per category (apparel, beauty, food), 2,100 in all. Expected gold-yes about 308 (14.7 percent on fresh16 and fresh17).
+- *Block S, 4-5 stars:* 2,900 per category, 8,700 in all. Expected gold-yes about 323 (3.7 percent on fresh18).
+- *Size rule, labels only:* if a block has fewer than 300 gold-yes, one top-up is drawn for that block (N: 300 more, seed 54; S: 1,200 more, seed 55). If it is still short, the result is reported with the honest n.
+- fresh19 is registered in the ledger straight after the draw. Items the ledger check then finds quoted in tracked files are left out of scoring and counted.
+
+**Labels.** The Amendment 16 four-judge panel (llama3.1:8b, qwen3:8b, gemma2:9b, mistral:7b; prompt `ri-judge-v3`; same pinned Ollama build), every judge on every item. No judge is from the gpt-oss family. The set is split into three equal parts, one Kaggle session each; `panel_pin` must accept every session and find the same model digests in all of them. Gold = at least 3 of 4 judges agree. SILVER labels, no human check. Labels are committed before anything is scored.
+
+**Pass marks (unchanged from S40), for the two-model rule, point estimates:**
+
+| | Precision | Recall |
+|---|---|---|
+| Overall (Block N) | >= 0.80 | >= 0.60 |
+| 4-5 stars (Block S) | >= 0.80 | >= 0.50 |
+
+- **PRIMARY:** all four hold, with reviews that have no judge consensus left out of precision. This decides PASS or FAIL.
+- **STRICT, always reported beside it:** the same four with no-consensus reviews counted as wrong. If only one of the two versions passes, the report's first paragraph says so.
+- "Firm" is added to a PASS if both primary precision lower bounds (Wilson 95) are >= 0.80.
+
+**Arms, side by side on the same items:** the two-model rule; gpt-oss-20b alone; the served model alone at 0.5; the served model alone at 0.95. For each: precision, strict precision, recall and listed reviews per 1,000, with Wilson 95 intervals, and the share of reviews sent to the LLM (the two-model rule asks the 20b only about reviews the served model flags; gpt-oss-20b alone reads every review). Two-model minus each other arm: paired differences with percentile 95 percent intervals (10,000 resamples of reviews, seed 42). **Only the two-model rule can pass.** If another arm meets the marks, that is reported and not acted on.
+
+**Decision rule.** PASS: go on to the baseline comparison and the demo as GG briefed them. FAIL: write the result, recommend maintenance only, stop.
+
+**Scoring.** Once, by `engine/intent/fresh19_eval.py`, committed with this text. It refuses to run if a result file exists, if the labels are not committed, or if a model or build is not the pinned one. An independent verifier recomputes every number with its own code before the result merges.
+
+**Expected values (BELIEVED, written before the draw).** The S40 numbers were picked after looking, so some shrinkage is likely. Block N: precision 0.88 to 0.94, recall 0.74 to 0.82. Block S: precision 0.77 to 0.86, recall 0.55 to 0.67. **Precision on 4-5 star reviews is the mark most likely to fail; the chance of a primary PASS is about 75 percent.** The strict version probably fails on 4-5 stars (it was 0.757 in S40).
+
+**What a pass would not show.** The blocks are balanced by category, so a real brand's precision will differ. The 20b may share mistakes with the four judges, which would flatter it. Nothing here measures whether a merchant agrees.
+
+**Cost (BELIEVED, from fresh18):** about 20 Kaggle GPU-hours for the panel and 5 for the 20b, inside one free weekly quota. No paid spend, no Groq.
+
+**Not changed:** Amendments 5 to 18 and their verdicts, the served model, the router (flag OFF), the production service.
