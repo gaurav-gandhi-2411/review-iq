@@ -1,5 +1,8 @@
 # Encoder-first routing: capacity multiplier and urgent-review recall (spec Amendment 14, S27)
 
+> **S41 correction (2026-12-27):** the original sealed set used here had six reviews with a training or pilot copy. Without them criterion C3 still fails on these decisions. Corrected numbers, old and new side by side:
+> `docs/reports/s41-corrected-scores.md`. The numbers below are as first published.
+
 Registered in `docs/specs/review-intent.md` Amendment 14 (commit ed74662) before any router output or safety-stratum LLM row existed. Served-model decisions only (static-int8 ONNX, committed thresholds, sha256 `4cf745db3af84846...`). Labels are SILVER (four-judge panel). The safety stratum is ENRICHED and keyword-mined: it is never a base rate and is never pooled with the Amendment 5 sealed set. Feature flag `ENABLE_ENCODER_FIRST` stays OFF.
 
 ## Current capacity against the pricing quotas (`eval/results/capacity_model.json`, committed)

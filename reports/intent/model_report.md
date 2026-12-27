@@ -1,5 +1,8 @@
 # Review-intent model: sealed-set evaluation
 
+> **S41 correction (2026-12-27):** the original sealed set used here had six reviews with a training or pilot copy. Corrected numbers, old and new side by side:
+> `docs/reports/s41-corrected-scores.md`. The numbers below are as first published.
+
 Method and rules: `docs/specs/review-intent.md`, Amendments 2, 4 and 5. Every figure below is rendered from
 `reports/intent/eval_run2.json` by `engine/intent/report.py`. All metrics are **against panel consensus (silver)**; agreement with a human
 audit is not measured. Every interval is a 95 percent bootstrap. Each is written as "item" (resample reviews) and,
