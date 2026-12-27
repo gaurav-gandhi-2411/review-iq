@@ -42,6 +42,38 @@ def test_an_earlier_text_is_never_drawn(small: dict) -> None:
     assert not victims & {r["text"] for r in F.draw_sealed(small, index)}
 
 
+LONG = (
+    "The zip broke after two washes and the seller never answered my three messages about a refund"
+)
+
+
+@pytest.mark.parametrize("known,new", [(LONG, f"Update from May. {LONG}! Still waiting, {'very ' * 40}sad."), (f"My sister wrote: {LONG}. {'I agree. ' * 30}", LONG)])  # fmt: skip
+def test_a_quoted_review_is_dropped_in_both_directions(known: str, new: str) -> None:
+    plain, index = NearDupIndex(), F.CopyIndex()
+    plain.add(known)
+    index.add(known)
+    assert not plain.hit(new) and index.hit(new)  # the old index missed it
+    assert not index.hit("A lovely soft jumper, true to size, and it washes well at forty degrees")
+
+
+def test_short_phrases_and_punctuation() -> None:
+    index = F.CopyIndex()
+    index.add("Very good product")  # under 40 characters: being contained is not a quote
+    assert not index.hit(
+        "Very good product, I bought it for my mother and she wears it every single day"
+    )
+    assert index.hit("very good product!!")
+
+
+def test_the_draw_drops_quotes_of_kept_items(small: dict) -> None:
+    pools = {
+        c: [{"text": f"{LONG} {c}", "stars": 5.0, "sha": f"{c}0"}, *v] for c, v in small.items()
+    }
+    index = F.CopyIndex()
+    index.add(LONG)
+    assert not any(r["text"].startswith(LONG) for r in F.draw_sealed(pools, index))
+
+
 def test_topups_use_their_own_seed_and_block(small: dict) -> None:
     for kind in ("N", "S"):
         top = F.draw_sealed(small, NearDupIndex(), kind)
@@ -69,6 +101,8 @@ def test_an_unregistered_manifest_stops_the_draw(monkeypatch: pytest.MonkeyPatch
 def test_every_item_of_every_manifest_is_banned(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(F, "text_sha", lambda t: t)
     monkeypatch.setattr(F, "clean", lambda t: t)
+    keys = F.LL.load_keys()
+    monkeypatch.setattr(F, "text_key", lambda t: keys.get(t, t))
     every = {i["sha"] for _, items in F.LL.manifests() for i in items}
     entries = json.loads(F.LL.LEDGER.read_text(encoding="utf-8"))["entries"]
     banned, info = F.banned_and_checked(list(every | set(entries)), str(F.LL.LEDGER))
