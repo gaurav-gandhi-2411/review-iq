@@ -8,6 +8,16 @@ Rule: `docs/specs/review-intent.md` Amendment 18 (registered in #638 `86675ad` b
 `reports/intent/fresh18/result.json`. Labels: `reports/intent/labels_fresh18/` (committed `69fe727`, before any scoring).
 Labels are SILVER (four-judge LLM panel consensus).
 
+**Correction, 2026-12-27: this report gave recall without precision, so it read as "the router is better". It is not a better detector.** Both on fresh18:
+
+| Flags a 4-5 star review as a problem | Recall | Precision | Flagged per 1,000 |
+|---|---|---|---|
+| Router R1+ (the loose setting) | 284/301 = 0.944 | 284/1,102 = **0.258** [0.233, 0.284] | 149 |
+| gpt-oss-20b | 259/301 = 0.861 | 259/425 = **0.609** [0.562, 0.655] | 59 |
+
+The router catches 25 more complaints and raises 652 more false alarms. It is a **cheap high-recall filter** that decides which reviews get a closer look.
+P1 asked only about recall, and its verdict stands. Source: `reports/intent/router_precision.json`. Reviews the judges could not agree on are left out of precision.
+
 ## Numbers
 
 | Quantity | Value |
@@ -32,8 +42,8 @@ By category, gold-yes counts are apparel 170, beauty 49 and food 82.
 
 ## What this does and does not show
 
-- It shows that R1+ is **no worse than the LLM path the product can run on its own hardware** (gpt-oss-20b on a T4). Here R1+ is clearly
-  better: 25 more complaints caught out of 301.
+- It shows that R1+ is **no worse than the LLM path the product can run on its own hardware** (gpt-oss-20b on a T4). Here R1+ has
+  higher recall: 25 more complaints caught out of 301, at less than half the precision (table above).
 - It does **not** show that R1+ matches the strongest LLM. The registered 120b comparison is secondary and finished only 45 of its 200
   items (INCOMPLETE; section below): too few to say anything beyond "no sign that 120b catches what R1+ misses". In S32's exploratory
   data, R1+ and 120b tied on S4 (138/147 each, CI [-0.048, +0.048]).
