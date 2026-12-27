@@ -1,5 +1,8 @@
 # Amendment 16 results: run 4 does not meet the registered criteria (E2 and E5 fail)
 
+> **S41 correction (2026-12-27):** one of the 8 "high" urgency reviews used to set run 4's threshold was a copy of a training or pilot review. Without the copies, run 4's urgency
+> macro-F1 is 0.731, not 0.807, so its lead over run 2 is +0.009, not +0.085. The verdict does not change. See `docs/reports/s41-validation-copies.md`. The numbers below are as first published.
+
 Registered in `docs/specs/review-intent.md` Amendment 16 at `03084fc37c3c756b52f0d1ccbfc4eab151af0836`, before any draw.
 Evaluated once, S31 (2026-10-24 UTC). Labels are SILVER (four-judge panel consensus, not human gold). Artifact:
 `reports/intent/fresh16/result.json` (ids and numbers only). Nothing is enabled or deployed; the router stays OFF and
