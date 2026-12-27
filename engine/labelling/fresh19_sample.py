@@ -28,10 +28,8 @@ from engine.labelling.scale_sample import build_pools, load_banned
 from engine.labelling.textnorm import clean, norm, text_key, text_sha
 
 SEEDS = {"main": 53, "N": 54, "S": 55}  # fresh18 used 51 / 52
-PER_CATEGORY = {
-    "N": 700,
-    "S": 2900,
-}  # expected gold-yes: N about 308 (14.7 percent), S about 323 (3.7 percent)
+# expected gold-yes: N about 308 (14.7 percent), S about 323 (3.7 percent)
+PER_CATEGORY = {"N": 700, "S": 2900}
 TOPUP_PER_CATEGORY = {"N": 100, "S": 400}
 PANEL_PARTS = 3  # equal interleaved files, one per Kaggle panel session
 PRIVATE_KEYS = ("id", "text", "stars", "category", "stratum", "block", "split", "ntok", "sha")
@@ -93,11 +91,9 @@ def draw_sealed(
     """pools[category] = [{text, stars, sha}] -> sealed rows with ids. topup='N' or 'S' draws that block's registered top-up."""
     taken: set[str] = set()
     rng = random.Random(SEEDS[topup or "main"])
-    plan = (
-        [(topup, f"{topup}2", TOPUP_PER_CATEGORY[topup])]
-        if topup
-        else [(b, b, n) for b, n in PER_CATEGORY.items()]
-    )
+    plan = [(b, b, n) for b, n in PER_CATEGORY.items()]
+    if topup:
+        plan = [(topup, f"{topup}2", TOPUP_PER_CATEGORY[topup])]
     rows: list[dict] = []
     for kind, block, n in plan:
         for cat in CATEGORIES:
@@ -153,9 +149,8 @@ def main() -> None:
     lines = [json.dumps({k: r[k] for k in PRIVATE_KEYS}, ensure_ascii=False) + "\n" for r in rows]
     (a.out_dir / f"{name}.jsonl").write_text("".join(lines), encoding="utf-8")
     for p in range(PANEL_PARTS):
-        (a.out_dir / f"{name}_part{p + 1}.jsonl").write_text(
-            "".join(lines[p::PANEL_PARTS]), encoding="utf-8"
-        )
+        part = a.out_dir / f"{name}_part{p + 1}.jsonl"
+        part.write_text("".join(lines[p::PANEL_PARTS]), encoding="utf-8")
     counts: dict[str, int] = {}
     for r in rows:
         key = f"{r['block']}/{r['category']}"
