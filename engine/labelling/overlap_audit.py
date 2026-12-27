@@ -37,9 +37,10 @@ SOURCES = {
     "train16": ("train16/manifest.json", "s30/fresh16/train16.jsonl"),
     "fresh17": ("fresh17/manifest.json", "s31/fresh17/fresh17.jsonl"),
     "fresh18": ("fresh18/manifest.json", "s33/fresh18/fresh18.jsonl"),
+    "fresh19": ("fresh19/manifest.json", "s41/fresh19/fresh19.jsonl"),
 }
 SPLIT_SETS = {"scale", "safety", "train16"}
-SEALED = ("scale-test", "safety-test", "fresh15", "fresh16", "fresh17", "fresh18")
+SEALED = ("scale-test", "safety-test", "fresh15", "fresh16", "fresh17", "fresh18", "fresh19")
 FEWSHOT_FILES = [
     "engine/labelling/prompts.py", "engine/labelling/prompts_v2.py", "engine/labelling/prompts_v3.py", "engine/intent/llm_moat.py",
     "app/core/prompts/en.py", "app/core/prompts/hi.py", "app/core/prompts/hi_en.py", "app/core/prompts/reply.py",

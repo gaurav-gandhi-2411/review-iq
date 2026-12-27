@@ -40,7 +40,9 @@ FRESH15 = "reports/labelling/fresh15/manifest.json"  # Amendment 15: every item 
 FRESH16 = "reports/labelling/fresh16/manifest.json"  # Amendment 16: sealed blocks A, B, C (every item is test-only)
 FRESH17 = "reports/labelling/fresh17/manifest.json"  # Amendment 17: sealed blocks A, B (every item is test-only)
 FRESH18 = "reports/labelling/fresh18/manifest.json"  # Amendment 18: sealed block S (every item is test-only)
-SEALED_MANIFESTS = (FRESH15, FRESH16, FRESH17, FRESH18)  # whole-set sealed: add every new one here
+FRESH19 = "reports/labelling/fresh19/manifest.json"  # Amendment 19: sealed blocks N, S (every item is test-only)
+# whole-set sealed: add every new one here
+SEALED_MANIFESTS = (FRESH15, FRESH16, FRESH17, FRESH18, FRESH19)
 TRAIN16 = "reports/labelling/train16/manifest.json"  # Amendment 16: training additions (splits train16 / val16), never sealed
 VALIDATION = ("scale-val", "safety-val", "train16-val16")
 MAX_BYTES = 5_000_000
