@@ -25,6 +25,7 @@ from pathlib import Path
 from engine.labelling.fresh_sample import NearDupIndex, load_prior_texts
 from engine.labelling.pilot_sample import clean, load_all
 from engine.labelling.scale_sample import build_pools, load_banned, text_sha
+from engine.labelling.textnorm import text_key
 
 SEED_SEALED = 46
 SEED_TRAIN = 47
@@ -140,7 +141,11 @@ def draw_all(pools: dict[str, list[dict]], index: NearDupIndex) -> tuple[list[di
                 f"train16 {tag} {cat}",
             )
             for k, it in enumerate(got):
-                split = "val16" if int(it["sha"][:8], 16) % VAL_TARGETED_SHARE == 0 else "train16"
+                split = (
+                    "val16"
+                    if int(text_key(it["text"])[:8], 16) % VAL_TARGETED_SHARE == 0
+                    else "train16"
+                )
                 train.append(
                     {
                         **it,

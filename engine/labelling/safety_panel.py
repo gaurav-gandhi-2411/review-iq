@@ -25,13 +25,14 @@ from collections import Counter
 from pathlib import Path
 
 from engine.labelling import agreement as A
-from engine.labelling.leakage_neardup import CONTAIN, FP, JACCARD, MIN_QUOTE_CHARS, norm, shingles
+from engine.labelling.leakage_neardup import CONTAIN, FP, JACCARD, MIN_QUOTE_CHARS, shingles
 from engine.labelling.mine_safety import KEYWORDS, MIN_CHARS, hits_for
-from engine.labelling.pilot_sample import clean, load_all
+from engine.labelling.pilot_sample import load_all
 from engine.labelling.repilot2_report import wilson
 from engine.labelling.repilot_report import consensus_label
 from engine.labelling.scale_report import PANEL, _nan_to_none, gwet_ac1
-from engine.labelling.scale_sample import split_of, text_sha
+from engine.labelling.scale_sample import split_of
+from engine.labelling.textnorm import clean, is_known, norm, text_key, text_sha, with_keys
 
 SEED = 45  # draws of the non-Flipkart sources (Flipkart is taken whole); fixed before any label
 OTHER_CAP = 150  # per non-Flipkart source: keeps the panel run inside one Kaggle session
@@ -124,9 +125,9 @@ def mine_other(
             if not kw:
                 continue
             sha = text_sha(t)
-            if sha in banned or sha in seen:
+            if is_known(t, banned) or text_key(t) in seen:
                 continue
-            seen.add(sha)
+            seen.add(text_key(t))
             rows.append({"sha": sha, "src": src, "kw": kw, "text": t})
         out[src] = rows
     return out
@@ -134,21 +135,21 @@ def mine_other(
 
 def build_items(a: argparse.Namespace) -> None:
     led = json.loads(Path(a.ledger).read_text(encoding="utf-8"))
-    banned = set(led["entries"]) | set(led["sealed_excluded"])
+    banned = with_keys(set(led["entries"]) | set(led["sealed_excluded"]))
     index = SealedIndex(json.loads(FP.read_text(encoding="utf-8")))
     seen: set[str] = set()
     pools: dict[str, list[dict]] = {"flipkart": []}
     dropped = Counter()
     for ln in Path(a.hits).read_text(encoding="utf-8").splitlines():
         h = json.loads(ln)
-        if h["sha"] in banned:
+        if is_known(h["text"], banned):
             dropped["flipkart_ledger"] += 1
-        elif h["sha"] in seen:
+        elif text_key(h["text"]) in seen:
             dropped["flipkart_dup"] += 1
         elif index.leaks(h["text"]):
             dropped["flipkart_sealed_neardup"] += 1
         else:
-            seen.add(h["sha"])
+            seen.add(text_key(h["text"]))
             pools["flipkart"].append({k: h[k] for k in ("sha", "src", "kw", "text")})
     if not a.skip_other:
         other = mine_other(Path(a.corpus), Path(a.flipkart), banned, seen)
@@ -162,7 +163,7 @@ def build_items(a: argparse.Namespace) -> None:
     for src, rows in pools.items():
         for n, r in enumerate(rows):
             iid = f"safety-{src}-{n:04d}"
-            sp = split_of(r["sha"])
+            sp = split_of(text_key(r["text"]))
             hing = is_hinglish(r["text"])
             items.append({"id": iid, "stratum": "safety", "category": CATEGORY[src], "text": r["text"],
                           "sha": r["sha"], "split": sp})  # fmt: skip

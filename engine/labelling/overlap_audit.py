@@ -21,9 +21,8 @@ from collections import Counter, defaultdict
 from itertools import combinations_with_replacement
 from pathlib import Path
 
-from engine.labelling.leakage_neardup import CONTAIN, JACCARD, MIN_QUOTE_CHARS, norm, shingles
-from engine.labelling.pilot_sample import clean
-from engine.labelling.scale_sample import text_sha
+from engine.labelling.leakage_neardup import CONTAIN, JACCARD, MIN_QUOTE_CHARS, shingles
+from engine.labelling.textnorm import clean, norm, text_sha
 
 LOOSE = 0.8
 # manifest folder (or split file) -> private text file under the cache

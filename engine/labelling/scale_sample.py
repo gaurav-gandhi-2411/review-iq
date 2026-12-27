@@ -22,6 +22,7 @@ import random
 from pathlib import Path
 
 from engine.labelling.pilot_sample import LIMITS, SOURCES, clean, load_all
+from engine.labelling.textnorm import is_known, text_key, text_sha, with_keys
 
 TAG = "scale"
 SEED = 44
@@ -31,19 +32,16 @@ VAL_SHARE_OF_REST = 0.10  # validation share of the non-test items (fixed here: 
 SPLIT_SALT = "review-intent-scale-split-v1"
 
 
-def split_of(sha: str) -> str:
-    """Deterministic split from the content hash: test < 0.15, val the next 8.5 percent, else train."""
-    h = hashlib.sha256(f"{SPLIT_SALT}:{sha}".encode()).hexdigest()
+def split_of(key: str) -> str:
+    """Deterministic split from `text_key`: test < 0.15, val the next 8.5 percent, else train. (The committed scale manifest was
+    split on `text_sha` before S41; it is frozen, and the ledger excludes the sealed reviews that this let through.)"""
+    h = hashlib.sha256(f"{SPLIT_SALT}:{key}".encode()).hexdigest()
     u = int(h[:12], 16) / 16**12
     if u < TEST_SHARE:
         return "test"
     if u < TEST_SHARE + (1 - TEST_SHARE) * VAL_SHARE_OF_REST:
         return "val"
     return "train"
-
-
-def text_sha(t: str) -> str:
-    return hashlib.sha256(t.lower().encode()).hexdigest()[:16]
 
 
 def allocate(pool_sizes: dict[str, int], total: int) -> dict[str, int]:
@@ -81,7 +79,7 @@ def load_banned(manifests: list[str], ledger: str | None) -> tuple[set[str], dic
             raise ValueError(f"{ledger}: the exclusion list is empty")
         info["ledger"] = {"path": ledger, "hashes": len(shas)}
         banned |= shas
-    return banned, info
+    return with_keys(banned), info
 
 
 def build_pools(
@@ -100,11 +98,11 @@ def build_pools(
             if not isinstance(text, str):
                 continue
             t = clean(text)
-            sha = text_sha(t)
-            if not lo <= len(t) <= hi or sha in seen or sha in seen_global:
+            sha, key = text_sha(t), text_key(t)
+            if not lo <= len(t) <= hi or key in seen or key in seen_global:
                 continue
-            seen.add(sha)
-            if sha in banned:
+            seen.add(key)
+            if is_known(t, banned):
                 n_banned += 1
                 continue
             pool.append((t, float(stars), sha))
@@ -127,7 +125,7 @@ def draw(
         for n, (t, stars, sha) in enumerate(rng.sample(pools[stratum], alloc[stratum])):
             rows.append({
                 "id": f"{TAG}-{stratum}-{n:04d}", "stratum": stratum, "category": stratum,
-                "text": t, "stars": stars, "sha": sha, "split": split_of(sha),
+                "text": t, "stars": stars, "sha": sha, "split": split_of(text_key(t)),
             })  # fmt: skip
     return rows
 
