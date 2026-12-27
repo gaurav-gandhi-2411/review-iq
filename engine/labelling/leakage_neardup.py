@@ -7,8 +7,9 @@ longer text. Both texts are normalised (NFKC, casefold, keep letters and digits 
   * quoted substring: >= 90 percent of a sealed item's 12-character shingles occur in the candidate string, for
     sealed items of at least 40 normalised characters.
 
-The committed fingerprint file holds only CRC32 shingle hashes per sealed item (no text); build it locally from
-the private text file: `python -m engine.labelling.leakage_neardup build --texts <scale.jsonl>`.
+The committed fingerprints hold only CRC32 shingle hashes per sealed item (no text). `sealed_fingerprints.json` covers every set up
+to fresh17 and is frozen (58 MB; GitHub refuses files over 100 MB). Each later set has its own compact file, built locally from its
+private text: `python -m engine.labelling.leakage_neardup build --set fresh18 --texts <fresh18.jsonl>`.
 Candidates are every line, JSON string value and blank-line-separated paragraph of every tracked text file.
 Limits: a sealed review split across two non-adjacent lines, or paraphrased beyond 0.9 Jaccard, is not caught;
 translations are not caught.
@@ -23,13 +24,17 @@ import re
 import sys
 import unicodedata
 import zlib
+from collections import Counter
 from pathlib import Path
+
+import numpy as np
 
 from engine.labelling.leakage_ledger import ROOT, _strings, sealed_hashes, tracked_files
 from engine.labelling.pilot_sample import clean
 from engine.labelling.scale_sample import text_sha
 
 FP = ROOT / "reports" / "labelling" / "sealed_fingerprints.json"
+FP_DIR = ROOT / "reports" / "labelling" / "fingerprints"  # one <set>.npz per set after fresh17
 JACCARD = 0.9
 CONTAIN = 0.9
 MIN_QUOTE_CHARS = 40
@@ -45,9 +50,40 @@ def shingles(s: str, k: int) -> set[int]:
     return {zlib.crc32(s[i : i + k].encode("utf-8")) for i in range(len(s) - k + 1)}
 
 
-def build_fingerprints(texts: list[Path]) -> dict:
-    """Fingerprints of every sealed item found in the given private text files (scale sample AND safety items)."""
-    sealed = sealed_hashes()
+def save_npz(path: Path, items: dict[str, dict]) -> None:
+    """{hash: {n, gj, g12}} as flat uint32 arrays with per-item lengths."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = [items[h] for h in items]
+    np.savez_compressed(
+        path,
+        sha=np.array(list(items)),
+        n=np.array([r["n"] for r in rows], dtype=np.uint32),
+        **{f"{k}_len": np.array([len(r[k]) for r in rows], dtype=np.uint32) for k in ("gj", "g12")},
+        **{k: np.array([g for r in rows for g in r[k]], dtype=np.uint32) for k in ("gj", "g12")},
+    )
+
+
+def load_npz(path: Path) -> dict[str, dict]:
+    with np.load(path, allow_pickle=False) as z:
+        parts = {
+            k: np.split(z[k], np.cumsum(z[f"{k}_len"])[:-1].astype(np.int64)) for k in ("gj", "g12")
+        }
+        return {
+            str(h): {"n": int(n), "gj": gj.tolist(), "g12": g12.tolist()}
+            for h, n, gj, g12 in zip(z["sha"], z["n"], parts["gj"], parts["g12"], strict=True)
+        }
+
+
+def load_fingerprints() -> dict:
+    """Every committed fingerprint: the frozen file plus one file per later sealed set."""
+    fp = json.loads(FP.read_text(encoding="utf-8"))
+    for p in sorted(FP_DIR.glob("*.npz")):
+        fp["items"].update(load_npz(p))
+    return fp
+
+
+def build_fingerprints(sealed: set[str], texts: list[Path]) -> dict[str, dict]:
+    """Fingerprints of the given sealed hashes, from the private text files that hold them."""
     items = {}
     for path in texts:
         for ln in path.open(encoding="utf-8"):
@@ -63,7 +99,7 @@ def build_fingerprints(texts: list[Path]) -> dict:
             }
     if missing := sealed - set(items):
         raise SystemExit(f"{len(missing)} sealed hashes have no text in the given files")
-    return {"jaccard": JACCARD, "contain": CONTAIN, "items": items}
+    return items
 
 
 def candidates(path: Path):
@@ -123,15 +159,19 @@ def scan(fp: dict, files: list[str] | None = None, root: Path = ROOT) -> list[tu
             # the rarest that many. Containment >= CONTAIN of a non-empty 12-gram set implies a shared 12-gram.
             k = len(gj) - math.ceil(JACCARD * len(gj)) + 1
             prefix = sorted(gj, key=lambda g: len(indexj.get(g, ())))[:k]
-            near = {h for g in prefix for h in indexj.get(g, ())}
-            near |= {h for g in g12 for h in index12.get(g, ())}
-            if not near:
-                continue
-            for h in near:
-                sj, s12, ln = items[h]
+            dup: set[str] = set()
+            for h in {h for g in prefix for h in indexj.get(g, ())}:
+                sj = items[h][0]
+                if not JACCARD * len(gj) <= len(sj) <= len(gj) / JACCARD:
+                    continue  # sizes this far apart cannot reach the Jaccard bound
                 if len(sj & gj) / max(1, len(sj | gj)) >= JACCARD:
+                    dup.add(h)
                     hits.add((rel, h, "near-duplicate"))
-                elif ln >= MIN_QUOTE_CHARS and s12 and len(s12 & g12) / len(s12) >= CONTAIN:
+            # S41: walking the posting lists counts |item 12-grams & candidate 12-grams| exactly, so no set is intersected.
+            shared = Counter(h for g in g12 for h in index12.get(g, ()))
+            for h, c in shared.items():
+                _, s12, ln = items[h]
+                if h not in dup and ln >= MIN_QUOTE_CHARS and c / len(s12) >= CONTAIN:
                     hits.add((rel, h, "quoted-substring"))
     return sorted(hits)
 
@@ -139,14 +179,21 @@ def scan(fp: dict, files: list[str] | None = None, root: Path = ROOT) -> list[tu
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["build", "scan"])
+    ap.add_argument("--set", help="build: the sealed set's folder under reports/labelling")
     ap.add_argument("--texts", type=Path, nargs="+")
     a = ap.parse_args()
     if a.cmd == "build":
-        fp = build_fingerprints(a.texts)
-        FP.write_text(json.dumps(fp, separators=(",", ":")) + "\n", encoding="utf-8")
-        print(f"fingerprinted {len(fp['items'])} sealed items")
+        if not (a.set and a.texts):
+            ap.error("build needs --set and --texts")
+        man = json.loads((FP.parent / a.set / "manifest.json").read_text(encoding="utf-8"))
+        want = {i["sha"] for i in man["items"]}
+        if want - sealed_hashes():
+            raise SystemExit(f"{a.set} is not registered in leakage_ledger.SEALED_MANIFESTS")
+        items = build_fingerprints(want, a.texts)
+        save_npz(FP_DIR / f"{a.set}.npz", items)
+        print(f"fingerprinted {len(items)} sealed items")
         return 0
-    fp = json.loads(FP.read_text(encoding="utf-8"))
+    fp = load_fingerprints()
     hits = scan(fp)
     for rel, h, kind in hits:
         print(f"{kind}: {rel} (sealed hash {h})")

@@ -11,6 +11,10 @@ file (prompts, few-shots, fixtures, demo data, docs) hashes to a sealed hash. Ha
 enters the repository. Scope of (d): every tracked file under the size cap that decodes as UTF-8, whole lines
 and every JSON string value, normalised with `pilot_sample.clean`; a sealed review quoted as part of a longer
 line is NOT detected (stated limit).
+
+`check` also fails when (e) a sealed item has no near-duplicate fingerprint, or (f) a manifest under reports/labelling holds an
+item this module does not know. Rule (f) finds the manifests itself, so a new sealed set cannot be committed and forgotten: that
+happened to fresh18, which went unregistered from S33 to S40 while every other check passed.
 """
 
 from __future__ import annotations
@@ -34,6 +38,8 @@ SAFETY = "reports/labelling/safety/split.json"
 FRESH15 = "reports/labelling/fresh15/manifest.json"  # Amendment 15: every item is test-only
 FRESH16 = "reports/labelling/fresh16/manifest.json"  # Amendment 16: sealed blocks A, B, C (every item is test-only)
 FRESH17 = "reports/labelling/fresh17/manifest.json"  # Amendment 17: sealed blocks A, B (every item is test-only)
+FRESH18 = "reports/labelling/fresh18/manifest.json"  # Amendment 18: sealed block S (every item is test-only)
+SEALED_MANIFESTS = (FRESH15, FRESH16, FRESH17, FRESH18)  # whole-set sealed: add every new one here
 TRAIN16 = "reports/labelling/train16/manifest.json"  # Amendment 16: training additions (splits train16 / val16), never sealed
 MAX_BYTES = 5_000_000
 MIN_CHARS = 20  # shorter strings are not distinctive enough to be a meaningful hit
@@ -49,13 +55,8 @@ def safety_items() -> list[dict]:
 
 
 def fresh_items() -> list[dict]:
-    """Every fresh sealed item (Amendments 15 and 16), all test-only."""
-    return [
-        i
-        for rel in (FRESH15, FRESH16, FRESH17)
-        if (ROOT / rel).exists()
-        for i in _load(rel)["items"]
-    ]
+    """Every fresh sealed item (Amendments 15 to 18), all test-only."""
+    return [i for rel in SEALED_MANIFESTS if (ROOT / rel).exists() for i in _load(rel)["items"]]
 
 
 def train16_items() -> list[dict]:
@@ -159,11 +160,38 @@ def scan_repo(sealed: set[str]) -> list[tuple[str, str]]:
     return hits
 
 
+def manifests() -> list[tuple[str, list[dict]]]:
+    """Every JSON file under reports/labelling that lists items by content hash, found by looking, not from a list."""
+    out = []
+    for p in sorted((ROOT / "reports" / "labelling").rglob("*.json")):
+        if p == LEDGER:
+            continue
+        d = json.loads(p.read_text(encoding="utf-8"))
+        items = d.get("items") if isinstance(d, dict) else None
+        if isinstance(items, list) and any(isinstance(i, dict) and "sha" in i for i in items):
+            out.append((p.relative_to(ROOT).as_posix(), items))
+    return out
+
+
+def unregistered(sealed: set[str], seen: set[str]) -> list[str]:
+    """Rule (f). An all-test manifest must be entirely sealed; every item of any other must be sealed or listed as seen."""
+    problems = []
+    for rel, items in manifests():
+        all_test = all(i.get("split") == "test" for i in items)
+        shas = {i.get("sha") for i in items}
+        if missing := shas - (sealed if all_test else sealed | seen):
+            problems.append(
+                f"(f) {rel}: {len(missing)} of {len(shas)} items are not registered "
+                f"({'sealed set: add it to SEALED_MANIFESTS' if all_test else 'neither sealed nor in the ledger'})"
+            )
+    return problems
+
+
 def near_hits() -> set[str]:
     """Sealed hashes with a near-duplicate or quoted copy in a tracked file (engine.labelling.leakage_neardup)."""
     from engine.labelling import leakage_neardup as nd
 
-    return {h for _, h, _ in nd.scan(json.loads(nd.FP.read_text(encoding="utf-8")))}
+    return {h for _, h, _ in nd.scan(nd.load_fingerprints())}
 
 
 def check() -> list[str]:
@@ -193,12 +221,13 @@ def check() -> list[str]:
     # rebuilding the fingerprint file, and every check above still passed: a sealed set the scan cannot see must fail loudly.
     from engine.labelling import leakage_neardup as nd
 
-    fingerprinted = set(json.loads(nd.FP.read_text(encoding="utf-8"))["items"])
+    fingerprinted = set(nd.load_fingerprints()["items"])
     if uncovered := sealed - fingerprinted:
         problems.append(
-            f"(e) {len(uncovered)} sealed hashes have no near-duplicate fingerprint: rebuild "
-            "reports/labelling/sealed_fingerprints.json (leakage_neardup build)"
+            f"(e) {len(uncovered)} sealed hashes have no near-duplicate fingerprint: run "
+            "leakage_neardup build --set <name> --texts <private text file>"
         )
+    problems += unregistered(sealed, set(ledger["entries"]))
     return problems
 
 

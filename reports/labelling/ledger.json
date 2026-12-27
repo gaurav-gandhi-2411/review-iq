@@ -1,17 +1,22 @@
 {
  "note": "content hashes of items used for anything but final evaluation (Amendment 2)",
- "sealed_digest": "2d25bc73c6e4be5a092fc598fee0d9084c29c381f7c0bbc1879f4972655d535f",
- "sealed_count": 11583,
+ "sealed_digest": "fbc8747a506fcb3d1f3f8177999be4bdc8c8907f6fe9b0748d9a845b45648cc8",
+ "sealed_count": 19683,
  "sealed_excluded": [
+  "03e567e7c062546c",
   "09c92e4dcaeec3af",
+  "26d5f7175776b1cc",
   "36250455344bc889",
   "3ab888b92c0c3506",
   "7cee8d2259d2f66f",
+  "8713d7de594a7429",
   "95f6216eda1e99b6",
   "9f13e667904ad59a",
   "a4441949cbd5c465",
   "b39503113f696a59",
   "bc57357bde6225bb",
+  "d1b97b1ce640f5ed",
+  "e7200b99d89d8b8a",
   "f500a2ecdc2529ff"
  ],
  "entries": {

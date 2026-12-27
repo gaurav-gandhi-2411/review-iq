@@ -77,3 +77,15 @@ def test_load_banned_reads_manifests_and_ledger_and_rejects_bad_ledger(tmp_path)
     lg.write_text(json.dumps([{"nope": 1}]))
     with pytest.raises(ValueError):
         SS.load_banned([], str(lg))
+    lg.write_text(json.dumps({"entries": {"dd": "pilot1"}}))  # the real ledger's shape
+    assert SS.load_banned([], str(lg))[0] == {"dd"}
+    lg.write_text(json.dumps({"note": "x"}))
+    with pytest.raises(ValueError):
+        SS.load_banned([], str(lg))
+
+
+def test_the_committed_ledger_bans_its_own_entries() -> None:
+    from engine.labelling.leakage_ledger import LEDGER
+
+    entries = set(json.loads(LEDGER.read_text(encoding="utf-8"))["entries"])
+    assert entries and SS.load_banned([], str(LEDGER))[0] == entries
