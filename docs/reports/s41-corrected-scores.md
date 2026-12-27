@@ -1,10 +1,11 @@
 # S41: corrected scores of the original sealed set, without the six copied reviews
 
-**What was wrong.** Six of the 763 reviews in the original sealed test set (`scale-vernacular-0021, 0024, 0028, 0031, 0087, 0101`) are the same text as a
-training review (1) or a pilot review (5) once case and punctuation are ignored. The first draws compared the raw text, so "Pesa vasool, good item" and
+**What was wrong.** Twelve of the 763 reviews in the original sealed test set are the same text as a training or pilot review once case and punctuation are ignored.
+Six were already left out, so results used 757. The other six (`scale-vernacular-0021, 0024, 0028, 0031, 0087, 0101`; 1 training copy, 5 pilot copies) were still scored. The first draws compared the raw text, so "Pesa vasool, good item" and
 "pesa vasool good item" counted as two different reviews. #738 fixes the cause.
 
-**What this is.** Every published result that used this set, computed again without the six by the code that produced it. No model was run. With the old exclusions
+**What this is.** The 37 published model, comparison, router and seed results on this set, computed again without the six by the code that produced them. The serving
+benchmarks (`reports/serving/v2_classify_*.md`) also used the set; their latency and parity checks were not recomputed. No model was run. With the old exclusions
 **all 37 results match the published files exactly**, so every difference below comes from removing the six reviews.
 Data: `reports/intent/s41_rescore/rescore.json`. Code: `python -m engine.intent.s41_rescore`.
 
@@ -17,9 +18,10 @@ Data: `reports/intent/s41_rescore/rescore.json`. Code: `python -m engine.intent.
 - **Simple baselines** (majority class, TF-IDF, single judges) were recomputed too; the TF-IDF and majority rows are below.
 - **Amendment 14 router: one verdict changes, and it does not make the router ready.**
   - On the numbers it was judged on (laptop arithmetic, S27), criterion C3 now **passes**: 103/107 = 0.963, lower bound 0.908. Before: 106/111, lower bound 0.8989,
-    a miss by 0.0011. C1 and C4 use other reviews and still pass, so the registered rule would now read "may be enabled behind its flag".
+    a miss by 0.0011. C1 and C4 use other reviews and still pass, so on those decisions all the criteria would now hold.
   - With the arithmetic the live service uses, C3 still **fails**: 101/107 = 0.944 (0.95 needed), lower bound 0.883.
-  - This correction was made after seeing the result, and the live service does not use the laptop arithmetic. The router stays OFF. Amendment 17, on a fresh set, also
+  - **The recorded verdict does not change.** The correction was made after seeing the result, and on the decisions served today the rule still reads "must not be enabled".
+    The router stays OFF. Amendment 17, on a fresh set, also
     failed one of its criteria (4-5 star recall).
 
 ## Router, Amendment 14 (sealed-set part)
@@ -47,7 +49,7 @@ Five seeds, mean macro-F1 difference (needs_action, broad_intent, sentiment, urg
 ## gpt-oss-20b beside our model (accuracy)
 
 All sealed reviews, zero-shot, first registered prompt settings (`moat_compare_20b`). "Separated" means the interval of the paired difference excludes zero at both
-operating points.
+operating points. Reviews the 20b gave no usable answer for count as wrong (5 to 9 per task).
 
 | Task | Our model, old | new | 20b, old | new | Verdict, old | new |
 |---|---|---|---|---|---|---|
@@ -72,6 +74,8 @@ All 18 model variants, task by task: `reports/intent/s41_rescore/variants.md`.
 
 ## Limits
 
+- An independent verifier recomputed the accuracy and macro-F1 of all 18 variants, the router, run 3 and 20b numbers with its own code. It did not recompute the
+  TF-IDF baselines, the coverage and precision columns or the five-seed means.
 - Labels are SILVER (a panel of four LLM judges), as before.
 - The original files keep their published numbers and point here. The verdict texts in the spec are not edited.
-- Two validation reviews are also copies. Their effect on thresholds and early stopping is a separate report.
+- 24 validation reviews are also copies (2 main, 22 safety). Their effect on thresholds and early stopping is a separate report.

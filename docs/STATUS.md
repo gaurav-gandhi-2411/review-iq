@@ -7,11 +7,12 @@ not observed. Synthetic = produced on generated data, never a statement about re
 
 ## Session 41 (2026-12-27 UTC): six copied reviews in the original sealed set, corrected scores, Amendment 19
 
-- **Six of the 763 original sealed reviews had a copy** in training (1) or a pilot (5), because the first draws compared raw text (VERIFIED, #737). Every draw,
+- **Twelve of the 763 original sealed reviews had a copy** in training or a pilot, because the first draws compared raw text (VERIFIED, #737). Six were already left
+  out of scoring; the other six (1 training, 5 pilot) were not. Every draw,
   split and ledger check now uses one normaliser (#738).
-- **Corrected scores published** (VERIFIED, `docs/reports/s41-corrected-scores.md`): every published result was first reproduced exactly, then scored without the six.
+- **Corrected scores published** (VERIFIED, `docs/reports/s41-corrected-scores.md`): 37 published results were first reproduced exactly, then scored without the six.
   Run 3 is still not promoted, and no verdict against gpt-oss-20b changes.
-- **One verdict changes:** the Amendment 14 router's criterion C3 passes on the laptop decisions it was judged on (103/107, lower bound 0.908), and still fails on
+- **One criterion changes, not the recorded verdict:** the Amendment 14 router's C3 passes on the laptop decisions it was judged on (103/107, lower bound 0.908), and still fails on
   the live service's (101/107 = 0.944). The router stays OFF.
 - **Amendment 19 is registered** (#736): the one test of the two-model listing rule. The draw also drops reviews that quote, or are quoted by, an earlier one.
 
