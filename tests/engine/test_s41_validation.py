@@ -61,4 +61,6 @@ def test_committed_results_reproduce_the_published_choices() -> None:
     v = json.loads((S.R / "s41_rescore/validation.json").read_text(encoding="utf-8"))
     assert v["served"]["reproduces"] and v["run4_a16"]["selection_reproduces"]
     assert v["safety_operating_point"]["reproduces"]
+    t = json.loads((S.R / "s41_rescore/validation_sets.json").read_text(encoding="utf-8"))
+    assert t["amendment16"]["reproduces"] and t["s40_list"]["reproduces"]
     assert (len(v["removed"]["scale_val"]), len(v["removed"]["safety_val"])) == (2, 22)

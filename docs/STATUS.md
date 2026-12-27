@@ -14,7 +14,11 @@ not observed. Synthetic = produced on generated data, never a statement about re
   Run 3 is still not promoted, and no verdict against gpt-oss-20b changes.
 - **One criterion changes, not the recorded verdict:** the Amendment 14 router's C3 passes on the laptop decisions it was judged on (103/107, lower bound 0.908), and still fails on
   the live service's (101/107 = 0.944). The router stays OFF.
+- **Validation copies removed, report only** (`docs/reports/s41-validation-copies.md`): 22 of 87 safety-validation and 2 of 460 main validation reviews were copies. The served
+  thresholds move by at most 0.0006 and no reported verdict changes. Run 4's urgency macro-F1 on fresh16 falls from 0.807 to 0.731 (it had already failed). The kept epoch of 13 of
+  15 training runs, none served, cannot be settled from what was stored.
 - **Amendment 19 is registered** (#736): the one test of the two-model listing rule. The draw also drops reviews that quote, or are quoted by, an earlier one.
+- **fresh19 is drawn and sealed** (#740): 10,800 reviews, no copy shared with any earlier set; seven quoted in a seed file are left out of scoring. Labelling is running; not scored.
 
 ## Session 40, part 2 (2026-12-26 UTC): GG chose "demo only"; the precision gate failed, so no demo
 
