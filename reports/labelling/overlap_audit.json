@@ -16,6 +16,7 @@
   "train16-val16": 460,
   "fresh17": 4200,
   "fresh18": 8100,
+  "fresh19": 10800,
   "few-shot text": 618
  },
  "sealed_sets": [
@@ -24,7 +25,8 @@
   "fresh15",
   "fresh16",
   "fresh17",
-  "fresh18"
+  "fresh18",
+  "fresh19"
  ],
  "pairs": [
   {
@@ -142,6 +144,14 @@
   {
    "a": "pilot1",
    "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "fresh19",
    "exact": 0,
    "near": 0,
    "quoted": 0,
@@ -269,6 +279,14 @@
   },
   {
    "a": "pilot2",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -381,6 +399,14 @@
   },
   {
    "a": "pilot3",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -485,6 +511,14 @@
   },
   {
    "a": "scale-train",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -581,6 +615,14 @@
   },
   {
    "a": "scale-test",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -669,6 +711,14 @@
   },
   {
    "a": "scale-val",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -749,6 +799,14 @@
   },
   {
    "a": "safety-val",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -821,6 +879,14 @@
   },
   {
    "a": "safety-test",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-test",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -885,6 +951,14 @@
   },
   {
    "a": "safety-train",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-train",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -941,6 +1015,14 @@
   },
   {
    "a": "safety-dropped",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-dropped",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -989,6 +1071,14 @@
   },
   {
    "a": "fresh15",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh15",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -1029,6 +1119,14 @@
   },
   {
    "a": "fresh16",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh16",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -1061,6 +1159,14 @@
   },
   {
    "a": "train16-train16",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "train16-train16",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -1085,6 +1191,14 @@
   },
   {
    "a": "train16-val16",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "train16-val16",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -1101,6 +1215,14 @@
   },
   {
    "a": "fresh17",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh17",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -1109,6 +1231,22 @@
   },
   {
    "a": "fresh18",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh18",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh19",
    "b": "few-shot text",
    "exact": 0,
    "near": 0,
@@ -1224,6 +1362,13 @@
   },
   {
    "set": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "fresh19",
    "exact": 0,
    "near": 0,
    "quoted": 0,
