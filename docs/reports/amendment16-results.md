@@ -40,7 +40,7 @@ Intervals: Wilson 95 percent for proportions; paired bootstrap (1,000 resamples,
 2. **E5 fails by the registered point rule on sentiment (-0.021 against a 0.02 limit)** with an interval that spans zero
    widely; sentiment is also the one task whose fresh16 labels FAIL the label-quality gate (alpha 0.660, AC1 0.868,
    prevalence skew from Block B). Recorded as a failure, with that caveat, not explained away.
-3. **E6 holds**: the encoder router is non-inferior to the all-LLM path on Block A recall at a quarter of the extractions
+3. **E6 holds** (recall only; on the A15, A17 and A18 sets the router's precision is well below gpt-oss-20b's, `reports/intent/router_precision.json`): the encoder router is non-inferior to the all-LLM path on Block A recall at a quarter of the extractions
    (capacity multiplier at open rate 0.1: 3.33 for run 4).
 4. Run 2's numbers above are report-only; they are not a pass for run 2 under this amendment.
 
