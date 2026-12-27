@@ -77,6 +77,8 @@ def load_banned(manifests: list[str], ledger: str | None) -> tuple[set[str], dic
         shas = {r if isinstance(r, str) else r.get("sha", r.get("hash")) for r in rows}
         if None in shas:
             raise ValueError("ledger row without a sha/hash")
+        if not shas:  # S41: a ledger that bans nothing is a broken read, not a clean start (pass ledger=None for that)
+            raise ValueError(f"{ledger}: the exclusion list is empty")
         info["ledger"] = {"path": ledger, "hashes": len(shas)}
         banned |= shas
     return banned, info
@@ -109,6 +111,8 @@ def build_pools(
         seen_global |= seen
         pools[stratum] = pool
         stats[stratum] = {"pool_after_exclusions": len(pool), "excluded_as_seen_before": n_banned}
+    if banned and not any(s["excluded_as_seen_before"] for s in stats.values()):
+        raise ValueError(f"exclusion removed 0 items although {len(banned)} hashes are banned")
     return pools, stats
 
 
