@@ -9,8 +9,8 @@ Standing rules: `docs/specs/s31-autonomous-run.md` sections 1, 2, 3, 4, 5 and 9.
 | Corrected scores, validation copies | done | #739, #741, #742 |
 | 3 Amendment 19 | **primary PASS, strict FAIL** | #736, #740, #746, #747; `docs/reports/amendment19-results.md` |
 | 4a Star-baseline rules | registered | #748, `docs/specs/s41-baseline-comparison.md` |
-| 4b Our model on 66,357 reviews | running since 2026-12-28 07:16 UTC | Kaggle CPU `review-intent-star19-score`, about 4.5 h |
-| 4c gpt-oss-20b on reviews we flag | waits for GPU quota | after 2027-01-02 00:00 UTC (2.68 h left before that) |
+| 4b Our model on 66,357 reviews | done 2026-12-28, complete and in order | `reports/intent/star_baseline/run2_flags.json`; 10,590 flagged at p >= 0.5 |
+| 4c gpt-oss-20b on the 10,590 flagged reviews | list ready, waits for GPU quota | about 4.1 GPU-hours, 2.68 h left; resets 2027-01-02 00:00 UTC. Input: `D:/ml-cache/s41/ds_star19_llm/items.jsonl` |
 | 4d Alerts, candidate months, panel labels, result, verifier | not started | needs 4b and 4c |
 | 4e Demo (draft PR, preview only) and real-brand gap list | only if 4d is "supported" | |
 
