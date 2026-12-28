@@ -48,7 +48,7 @@ mistakes we worry about. If gpt-oss-20b scored higher than a judge does, the gap
 | Natural mix | -0.022 [-0.046, 0.002] | No inflation seen; at most about 0.2 points |
 | 4-5 stars | -0.043 [-0.078, -0.009] | None: gpt-oss-20b scores lower than a judge would |
 
-It varies by judge: gpt-oss-20b scores a little higher than mistral (by 0.040 on the natural mix and 0.022 on 4-5 stars), about the same as llama3.1 or lower, and clearly lower than qwen3 and gemma2, which are stricter.
+It varies by judge: gpt-oss-20b scores a little higher than mistral (by 0.039 on the natural mix and 0.022 on 4-5 stars), about the same as llama3.1 or lower, and clearly lower than qwen3 and gemma2, which are stricter.
 
 **What it would take to lose the pass.** Precision falls below 0.80 only if this many confirmed reviews are really mistakes:
 
