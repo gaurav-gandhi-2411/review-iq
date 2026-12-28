@@ -1,0 +1,112 @@
+{
+ "n_problem_examples_4_5_stars": {
+  "run2_training": {
+   "apparel": {
+    "problem": 79,
+    "fine": 860
+   },
+   "beauty": {
+    "problem": 25,
+    "fine": 1013
+   },
+   "food": {
+    "problem": 28,
+    "fine": 938
+   }
+  },
+  "run4_additions_before_80_20_split": {
+   "apparel": {
+    "problem": 94,
+    "fine": 565
+   },
+   "beauty": {
+    "problem": 33,
+    "fine": 691
+   },
+   "food": {
+    "problem": 53,
+    "fine": 619
+   }
+  },
+  "keyword_mined_part": {
+   "apparel": {
+    "problem": 67,
+    "fine": 307
+   },
+   "beauty": {
+    "problem": 23,
+    "fine": 370
+   },
+   "food": {
+    "problem": 42,
+    "fine": 345
+   }
+  }
+ },
+ "fresh16_4_5_stars": {
+  "apparel": {
+   "run2": {
+    "found": 59,
+    "of": 81,
+    "listed": 80,
+    "listed_incl_split": 88
+   },
+   "run4": {
+    "found": 54,
+    "of": 81,
+    "listed": 64,
+    "listed_incl_split": 72
+   },
+   "found_only_by_run4": 5,
+   "found_only_by_run2": 10
+  },
+  "beauty": {
+   "run2": {
+    "found": 13,
+    "of": 17,
+    "listed": 18,
+    "listed_incl_split": 19
+   },
+   "run4": {
+    "found": 11,
+    "of": 17,
+    "listed": 12,
+    "listed_incl_split": 14
+   },
+   "found_only_by_run4": 0,
+   "found_only_by_run2": 2
+  },
+  "food": {
+   "run2": {
+    "found": 19,
+    "of": 28,
+    "listed": 43,
+    "listed_incl_split": 44
+   },
+   "run4": {
+    "found": 22,
+    "of": 28,
+    "listed": 38,
+    "listed_incl_split": 40
+   },
+   "found_only_by_run4": 5,
+   "found_only_by_run2": 2
+  },
+  "all": {
+   "run2": {
+    "found": 91,
+    "of": 126,
+    "listed": 141,
+    "listed_incl_split": 151
+   },
+   "run4": {
+    "found": 87,
+    "of": 126,
+    "listed": 114,
+    "listed_incl_split": 126
+   },
+   "found_only_by_run4": 10,
+   "found_only_by_run2": 14
+  }
+ }
+}
