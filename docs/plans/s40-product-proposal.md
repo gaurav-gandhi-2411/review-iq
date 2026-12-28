@@ -51,15 +51,15 @@ One page and one email.
 | Measured strength | Number | What it means here |
 |---|---|---|
 | Spots reviews that need action | F1 0.877 [0.824, 0.917]; 111 positives in 717 sealed reviews | A balanced score on a category-balanced test set that has been scored several times. It is not the list's precision (`reports/intent/eval_run2_onnx_static_int8_x64.json`) |
-| Catches complaints in 4-5 star reviews | 94.4 percent [91.1, 96.4], against 86.1 for gpt-oss-20b (paired +8.3 points [4.0, 12.6]). **Loose setting only, and 25.8 percent precision against 60.9 for gpt-oss-20b** | Feeds the "maybe" fold. Not shown against gpt-oss-120b (test incomplete, n = 45) |
+| Catches complaints in 4-5 star reviews | 94.4 percent [91.1, 96.4], against 86.1 for gpt-oss-20b (paired +8.3 points [4.0, 12.6]). **Loose setting only, and 25.8 percent precision (strict 23.5) against 60.9 (strict 54.4) for gpt-oss-20b** | Feeds the "maybe" fold. Not shown against gpt-oss-120b (test incomplete, n = 45) |
 | Can say "not sure" | abstention is built in | Unsure items go under a "maybe" fold |
 | Cost | $0.000534 per full analysis (measured on 106 Hindi and Hinglish reviews); $2.67 a month for a full Starter plan (model cost only) | 9.2 percent of the $29 price, 17 percent of INR 1,499 |
 
 ### The weakness to fix first
 
-**In its high-recall setting, only about 1 in 4 flagged 4-5 star reviews is a real problem** (284 of 1,102, 25.8 percent). A list that is
+**In its high-recall setting, only about 1 in 4 flagged 4-5 star reviews is a real problem** (284 of 1,102, 25.8 percent; strict 23.5). A list that is
 75 percent false alarms will not be opened twice. Adding a gpt-oss-20b second check lifts that to 60 percent or better (249 real out of at most 415) but lowers the
-catch rate to 82.7 percent. **gpt-oss-20b alone does as well: 60.9 percent precision and an 86.1 percent catch rate.** So the main list must use the stricter setting, and its precision must be measured before any brand
+catch rate to 82.7 percent. **gpt-oss-20b alone does as well: 60.9 percent precision (strict 54.4) and an 86.1 percent catch rate.** So the main list must use the stricter setting, and its precision must be measured before any brand
 sees it. **That was measured on 2026-12-26 and failed on the catch rate.** These combined figures are derived from the committed Amendment 18 counts, not from a new run, and leave out
 the reviews the label panel could not agree on (126 in all, 104 of them flagged).
 

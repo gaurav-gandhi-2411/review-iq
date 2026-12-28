@@ -12,7 +12,9 @@ Standing rules: `docs/specs/s31-autonomous-run.md` sections 1, 2, 3, 4, 5 and 9.
 | 4b Our model on 66,357 reviews | done 2026-12-28, complete and in order | `reports/intent/star_baseline/run2_flags.json`; 10,590 flagged at p >= 0.5 |
 | 4c gpt-oss-20b on the 10,590 flagged reviews | list ready, waits for GPU quota | about 4.1 GPU-hours, 2.68 h left; resets 2027-01-02 00:00 UTC. Input: `D:/ml-cache/s41/ds_star19_llm/items.jsonl` |
 | 4d Alerts, candidate months, panel labels, result, verifier | not started | needs 4b and 4c |
-| 4e Demo (draft PR, preview only) and real-brand gap list | only if 4d is "supported" | |
+| 4e Demo (draft PR, preview only) | only if 4d is "supported" | wording rule: `CLAUDE.md` and the baseline spec |
+| Real-brand gap list, wording rule | done | #750, `docs/plans/s41-real-brand-gaps.md` |
+| Shared-error check | done, report only | #751, `docs/reports/s41-shared-errors.md` |
 
 ## To resume
 - Private files: `D:/ml-cache/s41/` (`ds_star19/items.jsonl` = the 66,357 texts). Kaggle quota: `kaggle quota` exists from CLI 2.2.6.

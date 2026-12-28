@@ -55,7 +55,7 @@ sections 1-5 and 9. Records: `docs/autonomy/S32_PROGRESS.md` (branch `autonomy/s
 | S32 check (exploratory, INCOMPLETE n = 147) | R1+ minus 120b 0.000 [-0.048, +0.048]; R1+ minus 20b +0.112 [0.058, 0.166] |
 
 What it shows: R1+ **recall** is no worse than, and here higher than, the LLM path the product can run on its own hardware. Its precision is much lower
-(0.258 against 0.609 on fresh18; `reports/intent/router_precision.json`): it is a filter, not a better detector. **What it does not show:**
+(0.258 against 0.609 on fresh18, or 0.235 against 0.544 with judge disagreements counted as wrong; `reports/intent/router_precision.json`): it is a filter, not a better detector. **What it does not show:**
 parity with the strongest LLM (120b). That is the secondary arm, still pending. **A17's F2 failure stands.**
 
 ## 4. Incidents and findings

@@ -55,6 +55,12 @@ Supported: build the demo (draft PR, preview only). Not supported: report it, bu
 - The random quiet months only estimate how many spikes all three alerts miss.
 - Old, American, food only. Large products only. Nothing here shows that a merchant would act on an alert.
 
+## Wording of the report and the demo (added 2026-12-28 on GG's instruction, before any alert was computed; changes no rule above)
+
+- Consensus and strict precision always appear together: on 4-5 star reviews 87 percent / 74 percent.
+- Recall stands beside precision: 55 percent on 4-5 star reviews, 42 percent for beauty and 48 percent for food.
+- Never say the list beats the LLM. It is a cleaner, cheaper list that finds fewer problems.
+
 ## Running it
 
 Free compute only. Our model scores all 66,357 reviews on Kaggle CPU (about 4.5 hours). gpt-oss-20b reads only the reviews our model flags. The panel (at most 5,850 reviews, about 13 GPU-hours) runs after the free GPU quota

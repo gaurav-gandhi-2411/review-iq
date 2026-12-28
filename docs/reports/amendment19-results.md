@@ -34,7 +34,7 @@ Rule: list a review only if the served model gives p(needs action) >= 0.5 AND gp
 
 <!-- /METRICS:HISTORICAL -->
 
-gpt-oss-20b alone and our model at 0.5 also meet the marks on the natural mix, but both miss precision on 4-5 stars. Our model at 0.95 misses recall on both.
+gpt-oss-20b alone and our model at 0.5 also meet the marks on the natural mix on the primary scoring (both miss them on the strict one), but both miss precision on 4-5 stars. Our model at 0.95 misses recall on both.
 
 ## Two-model rule minus each other rule (paired, 95 percent interval)
 
@@ -47,20 +47,20 @@ gpt-oss-20b alone and our model at 0.5 also meet the marks on the natural mix, b
 | | Our model, 0.5 | +0.274 [0.227, 0.323] | -0.098 [-0.131, -0.067] |
 | | Our model, 0.95 | -0.016 [-0.089, 0.058] | +0.329 [0.273, 0.389] |
 
-The rule buys precision by giving up recall. It is not a better detector than gpt-oss-20b on every measure; it is a cleaner and cheaper list that misses more.
+The rule buys precision by giving up recall. It is not a better detector than gpt-oss-20b; it is a cleaner, cheaper list that finds fewer problems.
 
 ## By category
 
-| Reviews | Category | Precision | Recall |
-|---|---|---|---|
-| Natural mix | Apparel | 154/166 = 0.928 | 154/175 = 0.880 |
-| | Beauty | 62/64 = 0.969 | 62/76 = 0.816 |
-| | Food | 65/75 = 0.867 | 65/81 = 0.802 |
-| 4-5 stars | Apparel | 112/130 = 0.862 | 112/180 = 0.622 |
-| | Beauty | 24/26 = 0.923 | 24/57 = **0.421** |
-| | Food | 38/44 = 0.864 | 38/79 = **0.481** |
+| Reviews | Category | Precision | Strict precision | Recall |
+|---|---|---|---|---|
+| Natural mix | Apparel | 154/166 = 0.928 | 154/183 = 0.842 | 154/175 = 0.880 |
+| | Beauty | 62/64 = 0.969 | 62/72 = 0.861 | 62/76 = 0.816 |
+| | Food | 65/75 = 0.867 | 65/81 = 0.802 | 65/81 = 0.802 |
+| 4-5 stars | Apparel | 112/130 = 0.862 | 112/158 = 0.709 | 112/180 = 0.622 |
+| | Beauty | 24/26 = 0.923 | 24/28 = 0.857 | 24/57 = **0.421** |
+| | Food | 38/44 = 0.864 | 38/49 = 0.776 | 38/79 = **0.481** |
 
-**On 4-5 star beauty and food reviews the rule finds fewer than half of the problems.** Apparel carries the overall 0.551. The marks were registered for the total, not per category.
+**On 4-5 star beauty and food reviews the rule finds fewer than half of the problems.** Apparel carries the overall 0.551, and also causes most of the strict miss: 28 of the 35 disputed reviews are apparel. The marks were registered for the total, not per category.
 
 ## Expected before the draw, and found
 

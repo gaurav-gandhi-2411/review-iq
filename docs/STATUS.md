@@ -19,19 +19,22 @@ not observed. Synthetic = produced on generated data, never a statement about re
   15 training runs, none served, cannot be settled from what was stored.
 - **Amendment 19 is registered** (#736): the one test of the two-model listing rule. The draw also drops reviews that quote, or are quoted by, an earlier one.
 - **fresh19 is drawn, sealed (#740) and labelled (#746):** 10,800 reviews, no copy shared with any earlier set; seven quoted in a seed file are left out of scoring.
-- **Amendment 19: PASS (firm) on the primary scoring, FAIL on the strict one** (VERIFIED, `docs/reports/amendment19-results.md`). Two-model rule, natural mix: precision 281/305 = 0.921,
-  recall 281/332 = 0.846. 4-5 stars: precision 174/200 = 0.870, recall 174/316 = 0.551. With judge disagreements counted as wrong, 4-5 star precision is 174/235 = 0.740 (0.80 needed).
+- **Amendment 19: PASS (firm) on the primary scoring, FAIL on the strict one** (VERIFIED, `docs/reports/amendment19-results.md`). Two-model rule, consensus / strict precision (strict
+  counts judge disagreements as wrong; 0.80 needed). Natural mix: 281/305 = 0.921 / 281/336 = 0.836, recall 281/332 = 0.846. 4-5 stars: 174/200 = 0.870 / 174/235 = 0.740 (missed), recall 174/316 = 0.551.
   On 4-5 star beauty (24/57) and food (38/79) reviews it finds fewer than half of the problems. Silver labels, no human check. Nothing is enabled.
-- **Next, as registered:** the baseline comparison, then a draft-only demo if that supports it.
+- **Shared mistakes, report only** (VERIFIED, `docs/reports/s41-shared-errors.md`, #751): gpt-oss-20b agrees with the four judges about as much as they agree with each other on the natural mix, and less on
+  4-5 stars. Against the judge closest in strictness no inflation shows; against the least strict one it is 3.9 points on the natural mix and 2.2 on 4-5 stars. Mistakes that all models share stay invisible.
+- **Wording rule and brand needs** (#750): strict precision and recall always beside consensus precision, checked by a test; `docs/plans/s41-real-brand-gaps.md` adds the weak beauty and food recall and a "worth a look" tier.
+- **Next, as registered:** the baseline comparison (GPU steps after 2027-01-02 00:00 UTC), then a draft-only demo if that supports it.
 
 ## Session 40, part 2 (2026-12-26 UTC): GG chose "demo only"; the precision gate failed, so no demo
 
 - **Daily problem list: FAIL on recall** (VERIFIED, `docs/reports/s40-daily-list-precision-results.md`; rule pushed before any number existed). At the
-  threshold chosen on validation (0.95), precision is 134/142 = 0.944 overall and 84/98 = 0.857 on 4-5 star reviews, but recall is only 134/260 = 0.515
+  threshold chosen on validation (0.95), consensus / strict precision is 134/142 = 0.944 / 134/148 = 0.905 overall and 84/98 = 0.857 / 84/106 = 0.792 on 4-5 star reviews, but recall is only 134/260 = 0.515
   and 84/301 = 0.279 (0.60 and 0.50 were required). Silver labels; secondary analysis of sets already used.
 - **It is not just the threshold:** on 4-5 star reviews no threshold gives 0.80 precision with recall above 0.342 (fresh18) or 0.383 (fresh17).
 - **As GG instructed, the baseline comparison and the demo were not started.**
-- **Lead, not a result:** requiring gpt-oss-20b to agree at a lower threshold (0.5) gives 187/226 = 0.827 precision and 0.621 recall on 4-5 star reviews. Found
+- **Lead, not a result:** requiring gpt-oss-20b to agree at a lower threshold (0.5) gives 187/226 = 0.827 precision (strict 187/247 = 0.757) and 0.621 recall on 4-5 star reviews. Found
   after looking, so it needs a new set.
 - **Proposal corrected:** the independent check failed the merged version. The numbers held; several claims did not, mainly what the repo can do today
   (new accounts do not store reviews, corrections has no "needs action" field, the repeat-problem detector would probably stay silent on the demo products).
@@ -193,7 +196,7 @@ Handoff: `docs/HANDOFF_S34.md`. Records: `docs/autonomy/S33_PROGRESS.md`, `S34_P
 - **Amendment 18 PASSED (P1)** (#648; VERIFIED, verifier 31/31). Amendment 18 is in `docs/specs/review-intent.md` (#638).
   - fresh18: 8,100 S4 items, 301 gold-yes.
   - Recall: R1+ 0.944 vs gpt-oss-20b 0.861; paired delta **+0.083 [0.040, 0.126]** > -0.05; McNemar 35 vs 10.
-  - **Precision goes the other way: R1+ 0.258, gpt-oss-20b 0.609** (`reports/intent/router_precision.json`). The model is a cheap high-recall filter, not a better detector.
+  - **Precision goes the other way: R1+ 0.258 (strict 0.235), gpt-oss-20b 0.609 (strict 0.544)** (`reports/intent/router_precision.json`). The model is a cheap high-recall filter, not a better detector.
   - Results: `docs/reports/a18-fresh18-results.md`.
   - It shows non-inferior recall to the LLM path the product can run itself. It does **not** show parity with 120b: the registered 120b secondary is
     blocked by triage-iq's recording on the shared pool (deadline 2026-11-15).

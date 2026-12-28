@@ -12,8 +12,8 @@ Labels are SILVER (four-judge LLM panel consensus).
 
 | Flags a 4-5 star review as a problem | Recall | Precision | Flagged per 1,000 |
 |---|---|---|---|
-| Router R1+ (the loose setting) | 284/301 = 0.944 | 284/1,102 = **0.258** [0.233, 0.284] | 149 |
-| gpt-oss-20b | 259/301 = 0.861 | 259/425 = **0.609** [0.562, 0.655] | 59 |
+| Router R1+ (the loose setting) | 284/301 = 0.944 | 284/1,102 = **0.258** [0.233, 0.284]; strict 0.235 | 149 |
+| gpt-oss-20b | 259/301 = 0.861 | 259/425 = **0.609** [0.562, 0.655]; strict 0.544 | 59 |
 
 The router catches 25 more complaints and raises 652 more false alarms. It is a **cheap high-recall filter** that decides which reviews get a closer look.
 P1 asked only about recall, and its verdict stands. Source: `reports/intent/router_precision.json`. Reviews the judges could not agree on are left out of precision.
