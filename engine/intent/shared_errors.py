@@ -4,7 +4,7 @@
 
 Fixed before any agreement figure was looked at (the Amendment 19 precision and recall were already known):
 
-1. Agreement of each pair of raters, on reviews both answered: raw share, Cohen's kappa, and agreement on "yes" (2 x both yes / all yes
+1. Agreement of each pair of raters, on reviews both answered: raw share, Cohen's kappa, and agreement on "yes" (Dice: 2 x both yes / all yes
    answers). Kappa and yes-agreement decide the reading, because almost all reviews are "no" and raw agreement is then high for anyone.
 2. "Closer than the judges are" = mean over the four 20b-judge pairs minus mean over the six judge-judge pairs, with a 95 percent interval.
 3. Like-for-like swap, for the size of any inflation. For each judge j the truth is the majority of the OTHER three. Among reviews our model
@@ -111,6 +111,8 @@ def analyse(votes: np.ndarray) -> dict:
         swap[j] = {"with_20b": {m: summary(x) for m, x in a.items()}, "with_judge": {m: summary(x) for m, x in b.items()}}  # fmt: skip
         for m in parts:
             parts[m].append(a[m] - b[m])
+        # Added after the first run, on the verifier's advice: the mean hides that the judges differ in strictness.
+        swap[j]["difference"] = {m: summary(a[m] - b[m]) for m in parts}
     swap["mean_20b_minus_judge"] = {m: summary(np.mean(v, axis=0)) for m, v in parts.items()}
     res["swap"] = swap
     gold = majority(pat, [ix[j] for j in JUDGES], 3)
