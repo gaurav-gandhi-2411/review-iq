@@ -18,7 +18,11 @@ not observed. Synthetic = produced on generated data, never a statement about re
   thresholds move by at most 0.0006 and no reported verdict changes. Run 4's urgency macro-F1 on fresh16 falls from 0.807 to 0.731 (it had already failed). The kept epoch of 13 of
   15 training runs, none served, cannot be settled from what was stored.
 - **Amendment 19 is registered** (#736): the one test of the two-model listing rule. The draw also drops reviews that quote, or are quoted by, an earlier one.
-- **fresh19 is drawn and sealed** (#740): 10,800 reviews, no copy shared with any earlier set; seven quoted in a seed file are left out of scoring. Labelling is running; not scored.
+- **fresh19 is drawn, sealed (#740) and labelled (#746):** 10,800 reviews, no copy shared with any earlier set; seven quoted in a seed file are left out of scoring.
+- **Amendment 19: PASS (firm) on the primary scoring, FAIL on the strict one** (VERIFIED, `docs/reports/amendment19-results.md`). Two-model rule, natural mix: precision 281/305 = 0.921,
+  recall 281/332 = 0.846. 4-5 stars: precision 174/200 = 0.870, recall 174/316 = 0.551. With judge disagreements counted as wrong, 4-5 star precision is 174/235 = 0.740 (0.80 needed).
+  On 4-5 star beauty (24/57) and food (38/79) reviews it finds fewer than half of the problems. Silver labels, no human check. Nothing is enabled.
+- **Next, as registered:** the baseline comparison, then a draft-only demo if that supports it.
 
 ## Session 40, part 2 (2026-12-26 UTC): GG chose "demo only"; the precision gate failed, so no demo
 
