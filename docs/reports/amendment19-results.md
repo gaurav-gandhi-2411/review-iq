@@ -13,11 +13,13 @@ Rule: list a review only if the served model gives p(needs action) >= 0.5 AND gp
 | Natural mix (2,099) | Precision | 0.80 | 281/305 = 0.921 | 0.886 to 0.947 | met | 281/336 = 0.836 | met |
 | | Recall | 0.60 | 281/332 = 0.846 | 0.804 to 0.881 | met | same | met |
 | 4-5 stars (8,694) | Precision | 0.80 | 174/200 = 0.870 | 0.816 to 0.910 | met | 174/235 = 0.740 | **missed** |
-| | Recall | 0.50 | 174/316 = 0.551 | 0.496 to 0.605 | met | same | met |
+| | Recall | 0.50 | 174/316 = 0.551 | 0.4955 to 0.6045 | met | same | met |
 
-"Firm" means both primary precision lower bounds are at least 0.80. It says nothing about recall: the lower bound for 4-5 star recall is 0.496, just under its 0.50 mark.
+"Firm" means both primary precision lower bounds are at least 0.80. It says nothing about recall: the lower bound for 4-5 star recall is 0.4955, just under its 0.50 mark.
 
 ## All four ways of listing, on the same reviews
+
+<!-- METRICS:HISTORICAL -->
 
 | Reviews | Rule | Precision | Strict precision | Recall | Listed per 1,000 | Sent to the LLM |
 |---|---|---|---|---|---|---|
@@ -29,6 +31,8 @@ Rule: list a review only if the served model gives p(needs action) >= 0.5 AND gp
 | | gpt-oss-20b alone | 251/422 = 0.595 | 0.511 | 251/316 = 0.794 | 56 | 100% |
 | | Our model, 0.5 | 205/344 = 0.596 | 0.523 | 205/316 = 0.649 | 45 | 0% |
 | | Our model, 0.95 | 70/79 = 0.886 | 0.795 | 70/316 = 0.222 | 10 | 0% |
+
+<!-- /METRICS:HISTORICAL -->
 
 gpt-oss-20b alone and our model at 0.5 also meet the marks on the natural mix, but both miss precision on 4-5 stars. Our model at 0.95 misses recall on both.
 
