@@ -22,7 +22,10 @@ not observed. Synthetic = produced on generated data, never a statement about re
 - **Amendment 19: PASS (firm) on the primary scoring, FAIL on the strict one** (VERIFIED, `docs/reports/amendment19-results.md`). Two-model rule, consensus / strict precision (strict
   counts judge disagreements as wrong; 0.80 needed). Natural mix: 281/305 = 0.921 / 281/336 = 0.836, recall 281/332 = 0.846. 4-5 stars: 174/200 = 0.870 / 174/235 = 0.740 (missed), recall 174/316 = 0.551.
   On 4-5 star beauty (24/57) and food (38/79) reviews it finds fewer than half of the problems. Silver labels, no human check. Nothing is enabled.
-- **Next, as registered:** the baseline comparison, then a draft-only demo if that supports it.
+- **Shared mistakes, report only** (VERIFIED, `docs/reports/s41-shared-errors.md`, #751): gpt-oss-20b agrees with the four judges about as much as they agree with each other on the natural mix, and less on
+  4-5 stars. Against the judge closest in strictness no inflation shows; against the least strict one it is 3.9 points on the natural mix and 2.2 on 4-5 stars. Mistakes that all models share stay invisible.
+- **Wording rule and brand needs** (#750): strict precision and recall always beside consensus precision, checked by a test; `docs/plans/s41-real-brand-gaps.md` adds the weak beauty and food recall and a "worth a look" tier.
+- **Next, as registered:** the baseline comparison (GPU steps after 2027-01-02 00:00 UTC), then a draft-only demo if that supports it.
 
 ## Session 40, part 2 (2026-12-26 UTC): GG chose "demo only"; the precision gate failed, so no demo
 
