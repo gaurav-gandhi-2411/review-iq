@@ -12,6 +12,10 @@ terraform {
   }
 }
 
+locals {
+  other_target_projects = toset([for p in var.target_project_ids : p if p != var.project_id])
+}
+
 provider "google" {
   project               = var.project_id
   region                = var.region
@@ -87,6 +91,7 @@ resource "google_service_account" "killswitch" {
   description  = "Disables billing when monthly spend exceeds the hard cap."
 }
 
+# Predates the account-wide change and was left as is for the home project.
 # Project-level billing.projectManager (NOT account-level billing.admin) on this one
 # project only -- lets the SA call updateProjectBillingInfo to unlink THIS project's billing,
 # via resourcemanager.projects.deleteBillingAssignment (confirmed included in this role's
@@ -100,6 +105,25 @@ resource "google_project_iam_member" "killswitch_billing_project_manager" {
   project = var.project_id
   role    = "roles/billing.projectManager"
   member  = "serviceAccount:${google_service_account.killswitch.email}"
+}
+
+# Other target projects get a custom role with ONLY deleteBillingAssignment. It is narrower than
+# roles/billing.projectManager: no createBillingAssignment, so the SA can only remove billing
+# from these projects, never attach it.
+resource "google_project_iam_custom_role" "killswitch_billing_detach" {
+  for_each    = local.other_target_projects
+  project     = each.value
+  role_id     = "killswitchBillingDetach"
+  title       = "Kill-switch billing detach"
+  description = "Remove a project's billing link only (no attach)."
+  permissions = ["resourcemanager.projects.deleteBillingAssignment"]
+}
+
+resource "google_project_iam_member" "killswitch_billing_detach" {
+  for_each = local.other_target_projects
+  project  = each.value
+  role     = google_project_iam_custom_role.killswitch_billing_detach[each.value].id
+  member   = "serviceAccount:${google_service_account.killswitch.email}"
 }
 
 # ---------------------------------------------------------------------------
@@ -162,8 +186,9 @@ resource "google_cloudfunctions_function" "killswitch" {
   }
 
   environment_variables = {
-    GCP_PROJECT_ID = var.project_id
-    DRY_RUN        = var.dry_run
+    GCP_PROJECT_ID     = var.project_id
+    TARGET_PROJECT_IDS = join(",", var.target_project_ids)
+    DRY_RUN            = var.dry_run
   }
 
   depends_on = [
@@ -176,15 +201,17 @@ resource "google_cloudfunctions_function" "killswitch" {
 }
 
 # ---------------------------------------------------------------------------
-# Billing budget — $10/mo cap, alerts at 5 / 10 / 50 / 100 %
+# Billing budget — account-wide INR 200/mo, email alerts at 25 / 50 %
+# The function compares costAmount to budgetAmount itself, so no 100% threshold is needed
+# (alertThresholdExceeded never reaches 1.0 with these rules).
 # ---------------------------------------------------------------------------
 
 resource "google_billing_budget" "monthly_cap" {
   billing_account = var.billing_account_id
-  display_name    = "reviewiq-prod-260813-monthly-cap"
+  display_name    = "account-wide-monthly-cap"
 
+  # No `projects` filter: the budget covers the whole billing account.
   budget_filter {
-    projects               = ["projects/${var.project_number}"]
     credit_types_treatment = "INCLUDE_ALL_CREDITS"  # billing account currency is INR
   }
 
@@ -197,20 +224,11 @@ resource "google_billing_budget" "monthly_cap" {
 
   # Alert thresholds — email to billing account admins at each level
   threshold_rules {
-    threshold_percent = 0.05
-    spend_basis       = "CURRENT_SPEND"
-  }
-  threshold_rules {
-    threshold_percent = 0.10
+    threshold_percent = 0.25
     spend_basis       = "CURRENT_SPEND"
   }
   threshold_rules {
     threshold_percent = 0.50
-    spend_basis       = "CURRENT_SPEND"
-  }
-  # 100% — also triggers the kill-switch via Pub/Sub
-  threshold_rules {
-    threshold_percent = 1.0
     spend_basis       = "CURRENT_SPEND"
   }
 
