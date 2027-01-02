@@ -9,6 +9,9 @@ from a private items file (`{id, text}` lines, in `sealed_ids()` order) and neve
 
 Runtime errors (connection, timeout, 5xx, any non-200) are retried and then raise InfraError: they are never recorded as answers.
 An empty or unparseable completion is an answer: ans=None, which `llm_moat.llm_arrays` scores as wrong at confidence 0.
+With `--empty-retries K` (S42, opt-in; default 0 keeps every registered run byte-identical) such a completion is asked again
+up to K times with seed 43, 44, ...: at temperature 0 the same seed would return the same empty answer. The row then records
+`retry` (how many re-asks were used); an answer still empty after K re-asks is recorded as ans=None, as before.
 """
 
 from __future__ import annotations
@@ -41,16 +44,21 @@ def render_prompt(text: str, shots: str = "") -> str:
 
 # Generation settings. The defaults are Amendments 9 and 10; spec Amendment 12 overrides them from the CLI because a reasoning
 # model can spend the whole 600-token cap before it answers (empty content). Module-level so the plumbing stays unchanged.
-GEN: dict = {"max_tokens": 600, "reasoning_effort": None}
+GEN: dict = {"max_tokens": 600, "reasoning_effort": None, "empty_retries": 0}
 
 
-def build_body(model: str, text: str, json_mode: bool = True, shots: str = "") -> dict:
-    """Identical to the request body of `llm_moat.ask` (zero-shot) apart from the model name (and `GEN`, spec Amendment 12)."""
+def build_body(
+    model: str, text: str, json_mode: bool = True, shots: str = "", seed: int = 42
+) -> dict:
+    """Identical to the request body of `llm_moat.ask` (zero-shot) apart from the model name (and `GEN`, spec Amendment 12).
+
+    `seed` differs from 42 only on an empty-answer re-ask (`GEN["empty_retries"]`).
+    """
     body = {
         "model": model,
         "messages": [{"role": "user", "content": render_prompt(text, shots)}],
         "temperature": 0,
-        "seed": 42,
+        "seed": seed,
         "max_tokens": GEN["max_tokens"],
     }
     if GEN["reasoning_effort"]:
@@ -83,10 +91,33 @@ def ask_local(
     shots: str = "",
     meta: dict | None = None,
 ) -> tuple[dict | None, int]:
-    """One call. `meta`, if given, receives `prompt_tokens` (the server's prompt token count) of the successful call."""
+    """One answer. `meta`, if given, receives `prompt_tokens` and `finish` of the last successful call, and `retry`.
+
+    An empty or unparseable answer is asked again up to `GEN["empty_retries"]` times with a new seed; the tokens of every
+    call are summed. Runtime errors are retried inside each call and raise InfraError, as before.
+    """
+    used_total = 0
+    ans: dict | None = None
+    for k in range(int(GEN["empty_retries"]) + 1):
+        ans, used = _call_once(
+            base_url, model, text, json_mode, retries, sleep, shots, meta, seed=42 + k
+        )
+        used_total += used
+        if meta is not None:
+            meta["retry"] = k
+        if ans is not None:
+            break
+    return ans, used_total
+
+
+def _call_once(
+    base_url: str, model: str, text: str, json_mode: bool, retries: int, sleep: float,
+    shots: str, meta: dict | None, seed: int = 42,
+) -> tuple[dict | None, int]:  # fmt: skip
+    """One completion; runtime errors are retried with backoff, then raised as InfraError."""
     import httpx
 
-    body = build_body(model, text, json_mode, shots)
+    body = build_body(model, text, json_mode, shots, seed)
     last = "no attempt"
     for attempt in range(retries):
         try:
@@ -200,6 +231,8 @@ def _work(
                 GEN["max_tokens"] != 600 or GEN["reasoning_effort"]
             ):  # Amendment 12: why an answer is empty
                 row["fin"] = meta.get("finish")
+            if GEN["empty_retries"]:  # S42: how many re-asks this answer needed
+                row["retry"] = meta.get("retry", 0)
             if shots:  # few-shot only: lets the smoke check the context budget; `merge` drops it
                 row["ptoks"] = meta.get("prompt_tokens", 0)
                 st["max_prompt_tokens"] = max(st.get("max_prompt_tokens", 0), row["ptoks"])
@@ -292,7 +325,12 @@ def main() -> int:
         choices=["low", "medium", "high"],
         help="Amendment 12; default: none sent",
     )
+    ap.add_argument(
+        "--empty-retries", type=int, default=0,
+        help="re-ask an empty or unparseable answer up to K times with a new seed (S42); default 0",
+    )  # fmt: skip
     a = ap.parse_args()
+    GEN["empty_retries"] = a.empty_retries
     GEN["max_tokens"] = a.max_tokens
     GEN["reasoning_effort"] = a.reasoning_effort
     if a.cmd == "merge":
