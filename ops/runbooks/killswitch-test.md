@@ -114,6 +114,11 @@ of truth; the deployed function and IAM were created outside this Terraform stat
 
 **WARNING: this disables billing on the project. All paid services stop immediately. Re-enable manually after verification (step 4).**
 
+**Since PR #760 a real breach on `projects/reviewiq-prod-260813/topics/billing-alerts` detaches all four prod
+projects (reviewiq, dealhunter, stylemaitri, triageiq), not one. The commands below are the historical
+single-project test against the old `review-iq-prod`; do not adapt them to the new topic. Use Step 2b (dry run),
+and get GG's sign-off before any live breach.**
+
 ```bash
 gcloud pubsub topics publish billing-alerts \
   --project review-iq-prod \

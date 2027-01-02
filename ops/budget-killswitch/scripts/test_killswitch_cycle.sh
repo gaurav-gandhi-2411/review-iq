@@ -34,6 +34,13 @@
 
 set -uo pipefail
 
+# RETIRED (PR #760). The function now detaches billing from all four prod projects on one
+# breach, but this script relinks only reviewiq-prod-260813, and to the closed account
+# 01285B-91E4CB-70AD7E. Running it would leave three products down. Use the dry-run test in
+# ops/runbooks/killswitch-test.md instead; a four-project live cycle needs a rewrite first.
+echo "test_killswitch_cycle.sh is retired: it would detach all four prod projects and relink one." >&2
+exit 1
+
 ACCT="gaurav.gandhi1129@gmail.com"
 PROJECT="reviewiq-prod-260813"
 BILLING_ACCT="01285B-91E4CB-70AD7E"
