@@ -1,9 +1,21 @@
 # Samidha Reviews: status
 
-Updated at the end of every session. Last update: 2026-12-27 UTC (S41; S40 on 2026-12-26 UTC; S38 on 2026-12-18 to 20 UTC; S37 on 2026-12-17 UTC; S36 on 2026-12-17 IST; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
+Updated at the end of every session. Last update: 2027-01-02 UTC (S42; S41 on 2026-12-27 UTC; S40 on 2026-12-26 UTC; S38 on 2026-12-18 to 20 UTC; S37 on 2026-12-17 UTC; S36 on 2026-12-17 IST; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
 session or by a committed artifact (command and output exist); BELIEVED = inferred or stated by someone else,
 not observed. Synthetic = produced on generated data, never a statement about real customers.
 
+
+## Session 42 (2027-01-02 UTC, autonomous): the star-baseline comparison has no result yet; production API down since 12-31
+
+Record: `docs/autonomy/S42_PROGRESS.md`; handoff `docs/HANDOFF_S42.md`.
+
+- **gpt-oss-20b ran on all 10,590 flagged reviews** (VERIFIED: 0 empty, 0 unparseable, 4.78 GPU-hours). Alerts and candidate months were committed before the panel was submitted (#758).
+- **The panel stopped at its 8-hour budget, partial** (VERIFIED, `status.json`): 2,800 to 3,200 of 3,610 reviews per judge; build and model digests pinned and correct. The brief allowed two
+  kernels, both used, so **nothing was scored, no demo was built, and no PASS or FAIL is claimed.** The top-up (about 2.3 GPU-hours) is staged and checked; it needs a third kernel.
+- **Added before any label, report only:** a strict 4-of-4 score and bootstrap intervals (#761). Also an opt-in re-ask of empty answers in the local runner (#762; nothing re-run).
+- **Production API 503 since 2026-12-31 09:47 UTC** (VERIFIED): the billing account the four prod projects use is closed. Tier C, parked for GG; a concurrent session works on billing (#760).
+  Web app up; nightly Supabase backups ran. #759 fixed an alert check that reported the outage as a retired model.
+- Dependabot: #744 merged; #745 held until billing is back; #743 parked (deploy config). 0 conflicted PRs. GPU-hours this week: 12.85 of 30.
 
 ## Session 41 (2026-12-27 UTC): six copied reviews in the original sealed set, corrected scores, Amendment 19
 
