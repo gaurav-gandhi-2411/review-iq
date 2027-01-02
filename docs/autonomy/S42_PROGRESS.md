@@ -28,6 +28,7 @@ in one call). Router OFF, reply drafting OFF, nothing sent externally, no paid c
 | 3 Panel -> votes -> score -> verifier | kernel RUNNING since ~07:14 UTC | expected out ~15:30 UTC |
 | 3a Pre-score checks | done | Judge output format: `text.needs_action` is the string "yes" (fresh19 files), file names `<judge>.jsonl` match `votes`. Leakage (independent script, shared normaliser): 0 of 66,357 star19 texts match any of 39,340 ledger keys or 30,483 sealed hashes; 0 sealed hashes lack a key (fresh15 to fresh19 all covered); panel texts = star19 texts for all 3,610. Note: `clean()` is not idempotent for 1 text (`star19-169284`, not in the panel, manifest sha matches the stored text). Licence verbatim `CC0-1.0` (spec); event rule fixed in spec and code |
 | 3b Strict + intervals, report only | PR #761, before any label | 4-of-4 strict score and bootstrap intervals (2,000, seed 65); decision unchanged |
+| 3c Retry on empty answers (D-1 follow-up) | merged #762 (`2c2f1aee`), all gates eligible | `--empty-retries K`, opt-in, seed 43, 44, ...; default 0 is byte-identical. Not wired into the kernel (new placeholder belongs to the next registered run). Nothing re-run |
 | 4 Branch | waiting on 3 | |
 | 5a Dependabot | #744 merged (web, Vercel). #745 HELD (see Decisions). #743 PARKED (gate 4). #726, #691 unchanged | merge gate output |
 | 5b Parked PRs clean | done: 0 conflicted. #288 and #472 had conflicts, resolved by merging main (`0a9d49a3`, `0679f6f7`). 21 others are BEHIND (no conflict), not updated, to avoid 21 CI runs | `gh pr view --json mergeable` per PR |
@@ -84,6 +85,14 @@ in one call). Router OFF, reply drafting OFF, nothing sent externally, no paid c
 - Alerts worked: #752, #753 (09:53-09:55 UTC), #754 "prod /health is DOWN" (10:03 UTC), #755, #756. All five have this one cause.
 - **#756 was misdiagnosed by its own check:** the Secret Manager refusal left the Groq key empty, the model list call failed, and the issue says "model no longer available". Fixed in a PR (S42 below).
 - Rollback would not help (Tier B rollback is for a bad deploy). Nothing in this spec can reopen billing. **Web app is up** (Vercel, `version.json` = `2cd4b2b0`) but every API call fails.
+
+## Session 2 (resumed 2027-01-02 10:29 UTC)
+
+- Panel kernel RUNNING at 10:29 UTC (VERIFIED, `kaggle kernels status`). Not touched.
+- Health recheck 10:40 UTC: `/health` and `/version` still 503; web `version.json` 200 at `32f66ebf` (#744; #761 and #762 are engine-only, the Vercel ignore step skips them).
+  Prod still linked to closed `01285B...` (VERIFIED, `gcloud billing projects describe`). I1 unchanged, still PARKED for GG; billing not touched.
+- Parked PRs: 32 open, **0 conflicted** (22 BEHIND, 8 CLEAN, 2 BLOCKED on pending checks), VERIFIED per PR with `gh pr view --json mergeable,mergeStateStatus`.
+- No new Dependabot PRs since session 1.
 
 ## To resume
 - **This session may close while the panel runs** (~07:14 to ~15:30 UTC). Its checks at 11:37 and 15:43 UTC are session-only. A new session: reconstruct from this file, then the step below.
