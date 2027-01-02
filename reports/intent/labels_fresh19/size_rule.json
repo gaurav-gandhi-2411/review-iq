@@ -1,0 +1,37 @@
+{
+ "rule": {
+  "gold_yes_min_per_block": 300,
+  "top_up": "one per short block (N: 300 more, seed 54; S: 1,200 more, seed 55)",
+  "counted_on": "items left after the leakage ledger's exclusions"
+ },
+ "blocks": {
+  "N": {
+   "items": 2100,
+   "excluded_by_ledger": 1,
+   "gold_yes": 332,
+   "gold_no": 1669,
+   "no_consensus": 98,
+   "gold_yes_before_exclusions": 333,
+   "gold_yes_by_category": {
+    "apparel": 175,
+    "beauty": 76,
+    "food": 81
+   },
+   "met": true
+  },
+  "S": {
+   "items": 8700,
+   "excluded_by_ledger": 6,
+   "gold_yes": 316,
+   "gold_no": 8243,
+   "no_consensus": 135,
+   "gold_yes_before_exclusions": 316,
+   "gold_yes_by_category": {
+    "apparel": 180,
+    "beauty": 57,
+    "food": 79
+   },
+   "met": true
+  }
+ }
+}

@@ -35,30 +35,30 @@ The hidden complaints are what a star filter cannot find, so they are the reason
 
 ## By category, at tau = 0.95
 
-| | Overall: precision | recall | 4-5 stars: precision | recall |
+| | Overall: precision (strict) | recall | 4-5 stars: precision (strict) | recall |
 |---|---|---|---|---|
-| Apparel | 68/74 = 0.919 | 68/109 = 0.624 | 59/68 = 0.868 | 59/170 = 0.347 |
-| Beauty | 28/28 = 1.000 | 28/68 = 0.412 | 6/8 = 0.750 | 6/49 = 0.122 |
-| Food | 38/40 = 0.950 | 38/83 = 0.458 | 19/22 = 0.864 | 19/82 = 0.232 |
+| Apparel | 68/74 = 0.919 (0.872) | 68/109 = 0.624 | 59/68 = 0.868 (0.797) | 59/170 = 0.347 |
+| Beauty | 28/28 = 1.000 (0.966) | 28/68 = 0.412 | 6/8 = 0.750 (0.667) | 6/49 = 0.122 |
+| Food | 38/40 = 0.950 (0.927) | 38/83 = 0.458 | 19/22 = 0.864 (0.826) | 19/82 = 0.232 |
 
 ## gpt-oss-20b, from stored rows
 
-| | Precision | Recall |
-|---|---|---|
-| gpt-oss-20b alone, overall | 235/293 = 0.802 [0.753, 0.844] | 235/260 = 0.904 |
-| gpt-oss-20b alone, 4-5 stars | 259/425 = 0.609 [0.562, 0.655] | 259/301 = 0.860 |
-| tau 0.95 and gpt-oss-20b yes, overall | 127/130 = 0.977 [0.934, 0.992] | 127/260 = 0.488 |
-| tau 0.95 and gpt-oss-20b yes, 4-5 stars | 82/85 = 0.965 [0.901, 0.988] | 82/301 = 0.272 |
+| | Precision | Strict precision | Recall |
+|---|---|---|---|
+| gpt-oss-20b alone, overall | 235/293 = 0.802 [0.753, 0.844] | 0.706 | 235/260 = 0.904 |
+| gpt-oss-20b alone, 4-5 stars | 259/425 = 0.609 [0.562, 0.655] | 0.544 | 259/301 = 0.860 |
+| tau 0.95 and gpt-oss-20b yes, overall | 127/130 = 0.977 [0.934, 0.992] | 0.948 | 127/260 = 0.488 |
+| tau 0.95 and gpt-oss-20b yes, 4-5 stars | 82/85 = 0.965 [0.901, 0.988] | 0.901 | 82/301 = 0.272 |
 
 ## Exploratory, found after the result: both models must agree, at a lower threshold
 
 **Not registered, and seen on sets that are now used up. It does not change the verdict.**
 
-| Model p >= and gpt-oss-20b yes | 4-5 stars: precision | recall | per 1,000 | Overall: precision | recall |
+| Model p >= and gpt-oss-20b yes | 4-5 stars: precision (strict) | recall | per 1,000 | Overall: precision (strict) | recall |
 |---|---|---|---|---|---|
-| 0.3 | 211/263 = 0.802 [0.750, 0.846] | 0.701 | 35.7 | 216/241 = 0.896 | 0.831 |
-| 0.5 | 187/226 = 0.827 [0.773, 0.871] | 0.621 | 30.5 | 206/223 = 0.924 | 0.792 |
-| 0.7 | 162/184 = 0.880 [0.826, 0.920] | 0.538 | 24.9 | 193/206 = 0.937 | 0.742 |
+| 0.3 | 211/263 = 0.802 [0.750, 0.846] (0.730) | 0.701 | 35.7 | 216/241 = 0.896 (0.797) | 0.831 |
+| 0.5 | 187/226 = 0.827 [0.773, 0.871] (0.757) | 0.621 | 30.5 | 206/223 = 0.924 (0.827) | 0.792 |
+| 0.7 | 162/184 = 0.880 [0.826, 0.920] (0.802) | 0.538 | 24.9 | 193/206 = 0.937 (0.862) | 0.742 |
 
 Neither model clears both bars alone. Together they do here, **on point estimates only**. Reasons for caution:
 
