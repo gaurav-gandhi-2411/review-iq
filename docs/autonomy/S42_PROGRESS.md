@@ -22,11 +22,14 @@ in one call). Router OFF, reply drafting OFF, nothing sent externally, no paid c
 | Step | State | Evidence |
 |---|---|---|
 | 0 Reconstruct | done | above |
-| 1 Health | in progress | |
+| 1 Health | done: **API DOWN (I1)**, rest healthy | table below |
+| 1b Fix: model check misread | merged #759 (`19a9dd39`), main CI green | 3 tests; the old line fails the new rule |
 | 2 Decision rule | fixed by #749 spec, unchanged | `docs/specs/s41-baseline-comparison.md` |
-| 3 Panel -> votes -> score -> verifier | waiting on kernel | |
+| 3 Panel -> votes -> score -> verifier | kernel RUNNING since ~07:14 UTC | expected out ~15:30 UTC |
 | 4 Branch | waiting on 3 | |
-| 5 While kernels run | pending | |
+| 5a Dependabot | #744 merged (web, Vercel). #745 HELD (see Decisions). #743 PARKED (gate 4). #726, #691 unchanged | merge gate output |
+| 5b Parked PRs clean | done: 0 conflicted. #288 and #472 had conflicts, resolved by merging main (`0a9d49a3`, `0679f6f7`). 21 others are BEHIND (no conflict), not updated, to avoid 21 CI runs | `gh pr view --json mergeable` per PR |
+| 5c Guards still fail when broken | done | M1 cassette replay miss falls through: 2 of 25 fail. M2 ledger `check()` returns []: 1 of 9 fail. M3 `sealed_hashes()` returns set(): 5 of 9 fail. Files restored, tree clean |
 | 6 Close-out | pending | |
 
 ## Resource ledger (Kaggle GPU, week from 2027-01-02 00:00 UTC, 30 h BELIEVED)
@@ -36,9 +39,33 @@ in one call). Router OFF, reply drafting OFF, nothing sent externally, no paid c
 | review-intent-star19-llm-run | 4.78 (wall, T4 x2) | COMPLETE |
 | review-intent-star19-panel | <= 8.3 expected | QUEUED |
 
+## Health, 2026-12-28 to 2027-01-02 07:00 UTC
+
+| Check | Result |
+|---|---|
+| `/health`, `/version` | **503** (I1) |
+| `/version.json` (web) | 200, `2cd4b2b0` = main at the time |
+| Prod logs since 12-28 (until shutdown) | 0 `llm.rate_limited`, 0 `llm.failover`, 0 `db_timeout`, 0 severity>=ERROR, 0 status>=500; control query returned 1,000+ entries. After 12-31 09:47 there are no logs at all: the 503s are served by Google's front end, not the app, so "0 5xx" after that says nothing |
+| Cloud Monitoring incidents, failover probe, staleness check, Scheduler | **Unreadable**: the APIs refuse while billing is off |
+| DB Backup (GitHub Actions to Supabase) | success every night 12-28 to 01-01 |
+| DB Restore Test | 1 run since 12-28, success |
+| Main CI | green at `2cd4b2b0`, then at `19a9dd39` (#759) |
+| Open alert issues | #752 to #756 (one cause, I1) plus canary #190 |
+
 ## Decisions
+- D1 (Tier A): #745 (uv.lock: fastapi, python-multipart, anthropic, resend, kaggle, playwright; no classify-stack pin) is **held, not merged**: `uv.lock` triggers the Cloud Run deploy,
+  which cannot succeed while billing is off, and a failed deploy would leave prod behind main when billing returns. Merge it after billing is back.
+- D2: #743 (google-github-actions/auth 3.0.0 -> 3.1.0) touches `deploy-cloud-run.yml`: gate 4, parked for GG.
+- D3: The brief's default decision rule (matched false-alert budget) is not used: the #749 spec already fixes one, and the brief says to use it unchanged.
+
 ## Deviations
+- D-1: The gpt-oss-20b run (S41) had no retry on empty answers, which the S42 brief asked for. 0 of 10,590 answers were empty, so a retry would have changed nothing. Not re-run.
+
 ## PARKED
+- **P1 (I1): reopen billing.** GG: (1) open the Cloud Billing console for account `01285B-91E4CB-70AD7E` as gaurav.gandhi1129@, see why it closed (payment, trial end, or closed by hand);
+  (2) reopen it or link the four projects to an open account; (3) `curl https://api.samidhareviews.xyz/health` should give 200 within minutes, and Scheduler jobs `ingest-tick` and `digest-daily` should resume.
+  Then merge #745 (D1). No data was lost: the database is Supabase, backed up nightly.
+- P2: #743, gate 4 (deploy config).
 ## Incidents
 
 ### I1 — Production API down since 2026-12-31 09:47:21 UTC: billing account closed (Tier C, PARKED for GG)
