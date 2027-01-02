@@ -93,6 +93,9 @@ in one call). Router OFF, reply drafting OFF, nothing sent externally, no paid c
   Prod still linked to closed `01285B...` (VERIFIED, `gcloud billing projects describe`). I1 unchanged, still PARKED for GG; billing not touched.
 - Parked PRs: 32 open, **0 conflicted** (22 BEHIND, 8 CLEAN, 2 BLOCKED on pending checks), VERIFIED per PR with `gh pr view --json mergeable,mergeStateStatus`.
 - No new Dependabot PRs since session 1.
+- Disk 10:45 UTC: C: 219.7 GB free (start of session 2: 201.3 GB), D: 1,198.6 GB free; `D:/ml-cache/s41` 1.35 GB; scratch `%TEMP%/claude/review-iq/20270102` 0.41 GB (kernel push dirs, kept
+  until close-out). Three empty scratch folders from 2026-10/11 deleted (0 files each, checked first). Worktrees: primary + `review-iq-wt-work` only.
+- Waiting: one-time checks at 13:07 and 15:43 UTC (session-only). No background waiter.
 
 ## To resume
 - **This session may close while the panel runs** (~07:14 to ~15:30 UTC). Its checks at 11:37 and 15:43 UTC are session-only. A new session: reconstruct from this file, then the step below.
