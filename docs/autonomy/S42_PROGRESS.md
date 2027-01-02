@@ -41,6 +41,17 @@ in one call). Router OFF, reply drafting OFF, nothing sent externally, no paid c
 ## PARKED
 ## Incidents
 
+### I1 — Production API down since 2026-12-31 09:47:21 UTC: billing account closed (Tier C, PARKED for GG)
+- `api.samidhareviews.xyz/health`, `/version` and the direct `review-iq-vd6nfefddq-el.a.run.app/health`: **503** (VERIFIED 2027-01-02 ~06:50 UTC, twice, 35 s apart).
+- Last Cloud Run log line: `2026-12-31T09:47:21Z INFO Billing disabled. Shutting down instance.` Nothing after it (VERIFIED).
+- `gcloud billing accounts describe 01285B-91E4CB-70AD7E`: **`open: false`** (VERIFIED). The project is still linked to it (`billingEnabled: true` on the project record).
+  Cloud Scheduler, Cloud Monitoring and Secret Manager all refuse: "This API method requires billing to be enabled" (VERIFIED).
+- Same account carries `triageiq-prod-260812`, `stylemaitri-prod-260813`, `dealhunter-prod-260812` (VERIFIED by `gcloud billing projects list`); those products are BELIEVED down too (not probed).
+- Why the account closed: **unknown** (no billing audit entry readable). Not a code or deploy problem: revision `review-iq-00119-tdl` (2026-12-26) served 200s up to 09:47:11 UTC.
+- Alerts worked: #752, #753 (09:53-09:55 UTC), #754 "prod /health is DOWN" (10:03 UTC), #755, #756. All five have this one cause.
+- **#756 was misdiagnosed by its own check:** the Secret Manager refusal left the Groq key empty, the model list call failed, and the issue says "model no longer available". Fixed in a PR (S42 below).
+- Rollback would not help (Tier B rollback is for a bad deploy). Nothing in this spec can reopen billing. **Web app is up** (Vercel, `version.json` = `2cd4b2b0`) but every API call fails.
+
 ## To resume
 - Check `kaggle kernels status gauravgandhi2411/review-intent-star19-panel`. COMPLETE -> `kaggle kernels output ... -p D:/ml-cache/s41/panel_star19_out`, check the pin with
   `engine/labelling/panel_pin.py`, then `engine/intent/star_compare.py votes` and `score` (once). Never re-launch it while it is queued or running.
