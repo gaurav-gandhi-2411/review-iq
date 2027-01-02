@@ -80,9 +80,17 @@ jobs:
 
       - name: Fetch provider API keys from Secret Manager
         id: keys
+        # S42: a failing command inside `echo "$(...)"` does not fail the step, so on 2026-12-31 a
+        # Secret Manager refusal (billing disabled) passed an EMPTY key on and the next step reported
+        # "model no longer available" (#756). An assignment fails the step under bash -e (rule 98a).
         run: |
-          echo "::add-mask::$(gcloud secrets versions access latest --secret=groq-api-key)"
-          echo "groq_key=$(gcloud secrets versions access latest --secret=groq-api-key)" >> "$GITHUB_OUTPUT"
+          KEY=$(gcloud secrets versions access latest --secret=groq-api-key)
+          if [ -z "$KEY" ]; then
+            echo "::error::groq-api-key read from Secret Manager is empty"
+            exit 1
+          fi
+          echo "::add-mask::$KEY"
+          echo "groq_key=$KEY" >> "$GITHUB_OUTPUT"
 
       - name: Confirm Groq models are still live
         env:
@@ -119,10 +127,15 @@ jobs:
             const { data: issues } = await github.rest.issues.listForRepo({
               owner: context.repo.owner, repo: context.repo.repo, labels: label, state: 'open',
             });
+            // S42: say which step failed, so a key-fetch failure is not read as a retired model.
+            const keysFailed = '${{ steps.keys.outcome }}' === 'failure';
+            const cause = keysFailed
+              ? 'The check could not read the Groq key from Secret Manager (GCP side: auth, IAM or billing). This is NOT evidence that a model was retired.'
+              : 'A configured LLM model is no longer available on its provider.';
             if (issues.length === 0) {
               await github.rest.issues.create({
                 owner: context.repo.owner, repo: context.repo.repo, title, labels: [label],
-                body: `A configured LLM model is no longer available on its provider. See the failed run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+                body: `${cause} See the failed run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
               });
             }
 
