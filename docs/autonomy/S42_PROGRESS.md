@@ -26,6 +26,8 @@ in one call). Router OFF, reply drafting OFF, nothing sent externally, no paid c
 | 1b Fix: model check misread | merged #759 (`19a9dd39`), main CI green | 3 tests; the old line fails the new rule |
 | 2 Decision rule | fixed by #749 spec, unchanged | `docs/specs/s41-baseline-comparison.md` |
 | 3 Panel -> votes -> score -> verifier | kernel RUNNING since ~07:14 UTC | expected out ~15:30 UTC |
+| 3a Pre-score checks | done | Judge output format: `text.needs_action` is the string "yes" (fresh19 files), file names `<judge>.jsonl` match `votes`. Leakage (independent script, shared normaliser): 0 of 66,357 star19 texts match any of 39,340 ledger keys or 30,483 sealed hashes; 0 sealed hashes lack a key (fresh15 to fresh19 all covered); panel texts = star19 texts for all 3,610. Note: `clean()` is not idempotent for 1 text (`star19-169284`, not in the panel, manifest sha matches the stored text). Licence verbatim `CC0-1.0` (spec); event rule fixed in spec and code |
+| 3b Strict + intervals, report only | PR #761, before any label | 4-of-4 strict score and bootstrap intervals (2,000, seed 65); decision unchanged |
 | 4 Branch | waiting on 3 | |
 | 5a Dependabot | #744 merged (web, Vercel). #745 HELD (see Decisions). #743 PARKED (gate 4). #726, #691 unchanged | merge gate output |
 | 5b Parked PRs clean | done: 0 conflicted. #288 and #472 had conflicts, resolved by merging main (`0a9d49a3`, `0679f6f7`). 21 others are BEHIND (no conflict), not updated, to avoid 21 CI runs | `gh pr view --json mergeable` per PR |
@@ -62,6 +64,10 @@ in one call). Router OFF, reply drafting OFF, nothing sent externally, no paid c
 - D-1: The gpt-oss-20b run (S41) had no retry on empty answers, which the S42 brief asked for. 0 of 10,590 answers were empty, so a retry would have changed nothing. Not re-run.
 
 ## PARKED
+- **I1 update, 07:35 UTC: a concurrent session is working on billing.** Draft #760 (opened 07:05 UTC, "one budget alert detaches billing from all four prod projects") names a
+  *new* billing account; `gcloud billing accounts list` now shows `012406-9630DD-634BEC` OPEN (VERIFIED). The four projects are still linked to the closed `01285B...`, and
+  `/health` is still 503. The primary checkout is on `fix/killswitch-account-wide`: this session stays in `review-iq-wt-work`, does not touch billing or #760.
+  BELIEVED: the 12-31 shutdown was either the account closing or the old kill-switch; not determinable from here.
 - **P1 (I1): reopen billing.** GG: (1) open the Cloud Billing console for account `01285B-91E4CB-70AD7E` as gaurav.gandhi1129@, see why it closed (payment, trial end, or closed by hand);
   (2) reopen it or link the four projects to an open account; (3) `curl https://api.samidhareviews.xyz/health` should give 200 within minutes, and Scheduler jobs `ingest-tick` and `digest-daily` should resume.
   Then merge #745 (D1). No data was lost: the database is Supabase, backed up nightly.
