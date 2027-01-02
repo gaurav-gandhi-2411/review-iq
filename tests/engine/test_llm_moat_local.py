@@ -113,6 +113,40 @@ def test_unparseable_is_an_answer_and_scores_wrong_at_zero():
     assert not c[0] and k[0] == 0.0
 
 
+def test_empty_retry_off_by_default_asks_once():
+    f = _Fake(lambda n, b: (200, ""))
+    try:
+        ans, used = L.ask_local(f.url, "m", "x")
+    finally:
+        f.close()
+    assert ans is None and f.calls == 1 and used == 7
+    assert f.bodies[0]["seed"] == 42
+
+
+def test_empty_answer_reasked_with_new_seed_until_it_parses(monkeypatch):
+    monkeypatch.setitem(L.GEN, "empty_retries", 3)
+    f = _Fake(lambda n, b: (200, "") if n < 2 else (200, json.dumps(GOOD)))
+    meta: dict = {}
+    try:
+        ans, used = L.ask_local(f.url, "m", "x", meta=meta)
+    finally:
+        f.close()
+    assert ans == GOOD and f.calls == 3 and used == 21 and meta["retry"] == 2
+    assert [b["seed"] for b in f.bodies] == [42, 43, 44]
+
+
+def test_empty_after_all_retries_is_still_an_answer_and_row_records_retry(tmp_path, monkeypatch):
+    monkeypatch.setitem(L.GEN, "empty_retries", 2)
+    f = _Fake(lambda n, b: (200, "oops"))
+    try:
+        L.run_local([{"id": "a", "text": "t"}], [f.url], tmp_path, limit=1)
+    finally:
+        f.close()
+    assert f.calls == 3
+    row = json.loads((tmp_path / "shards" / f"{L.STEM}__shard0.jsonl").read_text().strip())
+    assert row["ans"] is None and row["retry"] == 2 and row["tokens"] == 21
+
+
 def test_5xx_retried_then_succeeds():
     f = _Fake(lambda n, b: (503, "") if n < 2 else (200, json.dumps(GOOD)))
     try:
