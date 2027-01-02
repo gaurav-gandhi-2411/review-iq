@@ -7,6 +7,13 @@ is redacted BEFORE the file is written, so the fixture is safe to commit after a
 
     $env:JUDGEME_API_TOKEN="..."; $env:JUDGEME_SHOP_DOMAIN="x.myshopify.com"
     python scripts/record_judgeme_fixture.py --pages 4 --per-page 100 --out tests/fixtures/judgeme/recorded_day1.json
+
+Preferred since S36: keep the token out of every terminal and chat. Store it in Secret Manager (Console) as
+``judgeme-test-token``; ``--secret judgeme-test-token`` reads it into memory through gcloud (output captured,
+never printed). The shop domain is not secret and goes on the command line:
+
+    python scripts/record_judgeme_fixture.py --secret judgeme-test-token --shop x.myshopify.com \
+        --out tests/fixtures/judgeme/recorded_day1.json
 """
 
 from __future__ import annotations
@@ -16,6 +23,7 @@ import asyncio
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -70,16 +78,42 @@ async def record(shop: str, token: str, pages: int, per_page: int) -> dict[str, 
     return {"shop_domain": "REDACTED", "requests": entries}
 
 
+GCP_PROJECT = "reviewiq-prod-260813"
+GCP_ACCOUNT = "gaurav.gandhi1129@gmail.com"
+
+
+def token_from_secret(name: str) -> str:
+    """Read the latest version of a Secret Manager secret into memory. Never printed; a failure reports
+    gcloud's exit code only, because its stderr could echo request details."""
+    cmd = [
+        "gcloud", "secrets", "versions", "access", "latest", f"--secret={name}",
+        f"--project={GCP_PROJECT}", f"--account={GCP_ACCOUNT}",
+    ]  # fmt: skip
+    r = subprocess.run(
+        cmd, capture_output=True, text=True, shell=sys.platform == "win32", check=False
+    )
+    if r.returncode != 0:
+        raise RuntimeError(f"could not read secret {name!r} (gcloud exit {r.returncode})")
+    return r.stdout.strip()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pages", type=int, default=4)
     ap.add_argument("--per-page", type=int, default=100)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--secret", help="Secret Manager secret holding the private token")
+    ap.add_argument("--shop", help="shop domain, e.g. x.myshopify.com (not secret)")
     args = ap.parse_args()
-    token = os.environ.get("JUDGEME_API_TOKEN", "")
-    shop = os.environ.get("JUDGEME_SHOP_DOMAIN", "")
+    token = (
+        token_from_secret(args.secret) if args.secret else os.environ.get("JUDGEME_API_TOKEN", "")
+    )
+    shop = args.shop or os.environ.get("JUDGEME_SHOP_DOMAIN", "")
     if not token or not shop:
-        print("Set JUDGEME_API_TOKEN and JUDGEME_SHOP_DOMAIN in the environment.", file=sys.stderr)
+        print(
+            "Give --secret and --shop (or set JUDGEME_API_TOKEN and JUDGEME_SHOP_DOMAIN).",
+            file=sys.stderr,
+        )
         return 2
     data = asyncio.run(record(validate_shop_domain(shop), token, args.pages, args.per_page))
     args.out.parent.mkdir(parents=True, exist_ok=True)
