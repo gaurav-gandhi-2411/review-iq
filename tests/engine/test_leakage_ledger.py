@@ -43,3 +43,49 @@ def test_a_train16_item_that_is_also_sealed_is_a_violation(monkeypatch) -> None:
     monkeypatch.setattr(ll, "scan_repo", lambda sealed: [])
     monkeypatch.setattr(ll, "near_hits", lambda: set())
     assert any("train16 items share a sealed hash" in p for p in ll.check())
+
+
+def _tree(tmp_path, monkeypatch, name: str, items: list[dict]) -> None:
+    import json
+
+    d = tmp_path / "reports" / "labelling" / name
+    d.mkdir(parents=True)
+    (d / "manifest.json").write_text(json.dumps({"items": items}), encoding="utf-8")
+    monkeypatch.setattr(ll, "ROOT", tmp_path)
+
+
+def test_every_committed_manifest_is_registered() -> None:
+    import json
+
+    seen = set(json.loads(ll.LEDGER.read_text(encoding="utf-8"))["entries"])
+    found = [rel for rel, _ in ll.manifests()]
+    assert (
+        set(ll.SEALED_MANIFESTS) <= set(found) and len(found) >= 11
+    )  # the search really finds them
+    assert ll.unregistered(ll.sealed_hashes(), seen) == []
+
+
+def test_dropping_a_sealed_set_from_the_registry_fails(monkeypatch) -> None:
+    # The S33 to S40 gap: fresh18 was committed, never registered, and every other check passed.
+    import json
+
+    seen = set(json.loads(ll.LEDGER.read_text(encoding="utf-8"))["entries"])
+    for dropped in ll.SEALED_MANIFESTS:
+        kept = tuple(m for m in ll.SEALED_MANIFESTS if m != dropped)
+        with monkeypatch.context() as m:
+            m.setattr(ll, "SEALED_MANIFESTS", kept)
+            problems = ll.unregistered(ll.sealed_hashes(), seen)
+        assert len(problems) == 1 and dropped in problems[0]
+
+
+def test_a_new_sealed_manifest_nobody_registered_fails(tmp_path, monkeypatch) -> None:
+    _tree(tmp_path, monkeypatch, "fresh99", [{"sha": "e" * 16, "split": "test"}])
+    assert "fresh99" in ll.unregistered(set(), set())[0]
+    # calling a sealed set "seen" is not registration either
+    assert ll.unregistered(set(), {"e" * 16})
+    assert ll.unregistered({"e" * 16}, set()) == []
+
+
+def test_a_training_manifest_item_must_be_known(tmp_path, monkeypatch) -> None:
+    _tree(tmp_path, monkeypatch, "train99", [{"sha": "f" * 16, "split": "train"}])
+    assert ll.unregistered(set(), set()) and ll.unregistered(set(), {"f" * 16}) == []

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
+import os
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 
@@ -20,6 +23,40 @@ _SENDER_TEST_MODULES = frozenset(
         "test_weekly_digest",
     }
 )
+
+
+_REAL_CASSETTES = Path(__file__).resolve().parents[2] / "eval" / "cassettes" / "cassettes.json"
+
+
+def _digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else "missing"
+
+
+@pytest.fixture(autouse=True)
+def _restore_cassette_mode() -> Iterator[None]:
+    """Undo any EVAL_CASSETTE_MODE change a test (or a module it imports) made directly.
+
+    Some eval scripts set os.environ["EVAL_CASSETTE_MODE"] at import time; monkeypatch cannot
+    undo a write it did not make. A leaked "record" makes later provider tests write cassettes.
+    """
+    before = os.environ.get("EVAL_CASSETTE_MODE")
+    yield
+    if before is None:
+        os.environ.pop("EVAL_CASSETTE_MODE", None)
+    else:
+        os.environ["EVAL_CASSETTE_MODE"] = before
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _real_cassettes_untouched() -> Iterator[None]:
+    """Fail the run if any unit test wrote the committed CI cassette store."""
+    before = _digest(_REAL_CASSETTES)
+    yield
+    after = _digest(_REAL_CASSETTES)
+    assert after == before, (
+        f"a unit test modified {_REAL_CASSETTES}; tests must patch "
+        "app.core.providers.cassette.CASSETTES_PATH to a tmp path"
+    )
 
 
 @pytest.fixture(autouse=True)

@@ -1,5 +1,8 @@
 # Amendment 16 results: run 4 does not meet the registered criteria (E2 and E5 fail)
 
+> **S41 correction (2026-12-27):** one of the 8 "high" urgency reviews used to set run 4's threshold was a copy of a training or pilot review. Without the copies, run 4's urgency
+> macro-F1 is 0.731, not 0.807, so its lead over run 2 is +0.009, not +0.085. The verdict does not change. See `docs/reports/s41-validation-copies.md`. The numbers below are as first published.
+
 Registered in `docs/specs/review-intent.md` Amendment 16 at `03084fc37c3c756b52f0d1ccbfc4eab151af0836`, before any draw.
 Evaluated once, S31 (2026-10-24 UTC). Labels are SILVER (four-judge panel consensus, not human gold). Artifact:
 `reports/intent/fresh16/result.json` (ids and numbers only). Nothing is enabled or deployed; the router stays OFF and
@@ -40,7 +43,7 @@ Intervals: Wilson 95 percent for proportions; paired bootstrap (1,000 resamples,
 2. **E5 fails by the registered point rule on sentiment (-0.021 against a 0.02 limit)** with an interval that spans zero
    widely; sentiment is also the one task whose fresh16 labels FAIL the label-quality gate (alpha 0.660, AC1 0.868,
    prevalence skew from Block B). Recorded as a failure, with that caveat, not explained away.
-3. **E6 holds**: the encoder router is non-inferior to the all-LLM path on Block A recall at a quarter of the extractions
+3. **E6 holds** (recall only; on the A15, A17 and A18 sets the router's precision is well below gpt-oss-20b's, `reports/intent/router_precision.json`): the encoder router is non-inferior to the all-LLM path on Block A recall at a quarter of the extractions
    (capacity multiplier at open rate 0.1: 3.33 for run 4).
 4. Run 2's numbers above are report-only; they are not a pass for run 2 under this amendment.
 

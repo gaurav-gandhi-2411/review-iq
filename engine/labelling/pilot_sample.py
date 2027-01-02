@@ -12,14 +12,13 @@ from __future__ import annotations
 
 import argparse
 import glob
-import hashlib
-import html
 import json
 import random
-import re
 from pathlib import Path
 
 import pandas as pd
+
+from engine.labelling.textnorm import clean, is_known, text_key, text_sha, with_keys
 
 PER_STRATUM = 75
 LIMITS = {"apparel": (40, 1000), "food": (40, 1000), "beauty": (40, 1000), "vernacular": (15, 1000)}
@@ -29,11 +28,6 @@ SOURCES = {
     "beauty": ("Sephora Skincare Reviews (Kaggle melissamonfared)", "CC BY 4.0"),
     "vernacular": ("Flipkart reviews, ADR 0004 corpus (ODbL-1.0 / DbCL-1.0 Kaggle releases)", "ODbL-1.0/DbCL-1.0"),
 }  # fmt: skip
-
-
-def clean(t: str) -> str:
-    t = html.unescape(re.sub(r"<br\s*/?>", " ", str(t)))
-    return re.sub(r"\s+", " ", t).strip()
 
 
 def load_all(corpus: Path, flipkart: Path) -> dict[str, pd.DataFrame]:
@@ -77,6 +71,7 @@ def main() -> None:
     if a.exclude:
         for m in a.exclude.split(","):
             banned |= {r["sha"] for r in json.loads(Path(m).read_text(encoding="utf-8"))["items"]}
+    banned = with_keys(banned)
     rng = random.Random(a.seed)
     rows, manifest = [], []
     pools: dict[str, list] = {}
@@ -89,10 +84,10 @@ def main() -> None:
             if not isinstance(text, str):
                 continue
             t = clean(text)
-            sha = hashlib.sha256(t.lower().encode()).hexdigest()[:16]
-            if not lo <= len(t) <= hi or sha in seen or sha in banned:
+            sha, key = text_sha(t), text_key(t)
+            if not lo <= len(t) <= hi or key in seen or is_known(t, banned):
                 continue
-            seen.add(sha)
+            seen.add(key)
             pool.append((t, float(stars), sha))
         pools[stratum] = pool
         for n, (t, stars, sha) in enumerate(rng.sample(pool, PER_STRATUM)):

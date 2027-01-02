@@ -20,9 +20,10 @@ import json
 import random
 from pathlib import Path
 
-from engine.labelling.leakage_neardup import norm, shingles
+from engine.labelling.leakage_neardup import shingles
 from engine.labelling.pilot_sample import clean, load_all
 from engine.labelling.scale_sample import allocate, build_pools, load_banned, text_sha
+from engine.labelling.textnorm import norm, text_key
 
 TAG = "fresh15"
 SEED = 45
@@ -33,13 +34,15 @@ JACCARD = 0.9
 
 
 class NearDupIndex:
-    """Inverted index of 4-shingles: `hit(text)` is True iff some indexed item has Jaccard >= 0.9 with it."""
+    """Inverted index of 4-shingles: `hit(text)` is True iff some indexed item has the same `text_key` or Jaccard >= 0.9 with it."""
 
     def __init__(self) -> None:
         self.inv: dict[int, list[int]] = {}
         self.sizes: list[int] = []
+        self.keys: set[str] = set()
 
     def add(self, text: str) -> None:
+        self.keys.add(text_key(text))
         sh = shingles(norm(text), K)
         i = len(self.sizes)
         self.sizes.append(len(sh))
@@ -47,6 +50,8 @@ class NearDupIndex:
             self.inv.setdefault(s, []).append(i)
 
     def hit(self, text: str) -> bool:
+        if text_key(text) in self.keys:
+            return True
         sh = shingles(norm(text), K)
         if not sh:
             return False

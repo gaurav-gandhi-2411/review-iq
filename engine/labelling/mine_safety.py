@@ -15,8 +15,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from engine.labelling.pilot_sample import clean
-from engine.labelling.scale_sample import text_sha
+from engine.labelling.textnorm import clean, is_known, text_key, text_sha, with_keys
 
 # Word-boundary stems; negation is NOT filtered (the panel decides "no burn marks" is not urgent).
 KEYWORDS: dict[str, str] = {
@@ -51,7 +50,7 @@ def main() -> int:
     ap.add_argument("--ledger", default="reports/labelling/ledger.json")
     ap.add_argument("--source-tag", default="flipkart")
     a = ap.parse_args()
-    ledger = set(json.loads(Path(a.ledger).read_text(encoding="utf-8"))["entries"])
+    ledger = with_keys(json.loads(Path(a.ledger).read_text(encoding="utf-8"))["entries"])
     seen: set[str] = set()
     per_kw: Counter[str] = Counter()
     n = excluded = kept = 0
@@ -66,10 +65,10 @@ def main() -> int:
             if not h:
                 continue
             sha = text_sha(t)
-            if sha in ledger or sha in seen:
+            if is_known(t, ledger) or text_key(t) in seen:
                 excluded += 1
                 continue
-            seen.add(sha)
+            seen.add(text_key(t))
             kept += 1
             per_kw.update(h)
             out.write(

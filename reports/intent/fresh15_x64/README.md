@@ -36,4 +36,6 @@ BOTH criteria met: True
 R1 routes 553 of 2000 = 0.2765; multiplier by open rate {'0.0': 3.617, '0.1': 2.867, '0.3': 2.026}; gold-yes share by stratum {'apparel': 0.1956, 'beauty': 0.1159, 'food': 0.1661}
 <!-- METRICS:END -->
 
+**Recall only (note of 2026-12-27).** When it says "look at this", gpt-oss-20b is right more often than the router: see `reports/intent/router_precision.json`. The router is a cheap high-recall filter, not a better detector.
+
 Criteria met does NOT enable anything: it only removes C3 as the stated reason Amendment 14 says the router must not be enabled. Persisting skipped reviews (a migration, gate 4) and the on-open extraction path do not exist.

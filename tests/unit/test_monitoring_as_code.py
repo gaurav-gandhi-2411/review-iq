@@ -52,6 +52,38 @@ def test_rate_policy_fires_at_three_failed_checks_not_two() -> None:
     assert 1 - 3 * 6 / 540 < c["thresholdValue"] < 1 - 2 * 6 / 540
 
 
+def test_app_check_bypasses_firebase_and_keeps_ssl_and_content_match() -> None:
+    http = apply_mod.check_body(
+        apply_mod.CHECK_APP_NAME, "/health", '"status":"ok"', ssl=True, host=apply_mod.APP_HOST
+    )
+    assert http["monitoredResource"]["labels"]["host"].endswith(".run.app")
+    assert http["monitoredResource"]["labels"]["host"] != apply_mod.HOST
+    assert http["httpCheck"]["validateSsl"] is True
+    assert http["contentMatchers"][0]["content"] == '"status":"ok"'
+
+
+def test_alert_names_say_edge_or_app() -> None:
+    for kind in ("avail", "rate"):
+        edge = apply_mod.policy_body(kind, "chk-1", CHAN)
+        app = apply_mod.policy_body(kind, "chk-2", CHAN, route="app")
+        assert "EDGE" in edge["displayName"] and "Firebase" in edge["displayName"]
+        assert "APP" in app["displayName"] and "Cloud Run direct" in app["displayName"]
+        assert edge["displayName"] != app["displayName"]
+        assert "Firebase edge" in edge["documentation"]["content"]
+        # Same thresholds on both routes: only the path differs.
+        assert (
+            edge["conditions"][0]["conditionThreshold"]["thresholdValue"]
+            == (app["conditions"][0]["conditionThreshold"]["thresholdValue"])
+        )
+        assert "chk-2" in app["conditions"][0]["conditionThreshold"]["filter"]
+
+
+def test_renamed_edge_policies_map_from_their_live_names() -> None:
+    # The live policies carry the pre-S37 names; apply must rename them, not create duplicates.
+    assert apply_mod.LEGACY_NAMES[apply_mod.POLICY_AVAIL] == "Uptime failure - Samidha Reviews"
+    assert apply_mod.LEGACY_NAMES[apply_mod.POLICY_RATE] == "Uptime failure rate - Samidha Reviews"
+
+
 def test_cert_policy_alerts_under_14_days() -> None:
     c = _cond("cert")
     assert "time_until_ssl_cert_expires" in c["filter"]

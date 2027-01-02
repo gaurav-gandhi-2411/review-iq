@@ -1,0 +1,27 @@
+{
+ "n_scored": 66357,
+ "n_flagged": 10590,
+ "p_min": 0.5,
+ "model_sha256": "33158169d014fb424b1284dd32474863a62503530b618e4bf3db39210044b414",
+ "thresholds_sha256": "4cf745db3af848464cbd7961c536919dee3be7a78691a5c4aca8a356ab724ec2",
+ "logits_sha256": "e26e4e79e11bdc22481c76cb2d13f515cb61633d9165ab4bd9e645dfcf5138a9",
+ "llm_items_sha256": "bc0e62f2804b1bd7406aaa1f9671bde4ee623094c9dc381f83ba816d383bd67a",
+ "run": {
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "n_logical_cpus": 4,
+  "flags_of_interest": {
+   "avx2": true,
+   "avx512f": false,
+   "avx512_vnni": false,
+   "avx_vnni": false,
+   "amx_int8": false,
+   "amx_tile": false
+  },
+  "onnxruntime": "1.31.0",
+  "python": "3.13.18",
+  "model_sha256": "33158169d014fb424b1284dd32474863a62503530b618e4bf3db39210044b414",
+  "n_items": 66357,
+  "seconds": 16533.9,
+  "max_abs_logit_diff_pinned_vs_unpinned_on_this_cpu": 6.973024368286133
+ }
+}

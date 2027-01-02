@@ -1,6 +1,8 @@
 steps:
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['build', '-t', '${_IMAGE_TAG}', '.']
+    # IMAGE_TAG (`<repo>:sha-<git sha>`) becomes APP_IMAGE_TAG inside the image, which GET
+    # /version reads (S38 freshness check).
+    args: ['build', '--build-arg', 'IMAGE_TAG=${_IMAGE_TAG}', '-t', '${_IMAGE_TAG}', '.']
   - name: 'gcr.io/cloud-builders/docker'
     args: ['push', '${_IMAGE_TAG}']
 images:

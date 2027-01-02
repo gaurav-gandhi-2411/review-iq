@@ -185,11 +185,15 @@ def test_record_hien_stops_on_first_tpd_429_without_sleeping(tmp_path, monkeypat
     import importlib
     import json as _json
 
+    import app.core.providers.cassette as cassette_module
     import eval.quota_guard as qg
 
-    monkeypatch.delenv(
-        "EVAL_CASSETTE_MODE", raising=False
-    )  # module import sets it; monkeypatch undoes
+    # Importing record_hien sets os.environ["EVAL_CASSETTE_MODE"] = "record" at module level.
+    # setenv (not delenv) is what registers the undo: delenv on an unset variable with
+    # raising=False records nothing, so "record" leaked into every later test, and the next Groq
+    # provider test wrote a fake cassette into the real eval/cassettes/cassettes.json (S38).
+    monkeypatch.setenv("EVAL_CASSETTE_MODE", "replay")
+    monkeypatch.setattr(cassette_module, "CASSETTES_PATH", tmp_path / "cassettes.json")
     monkeypatch.setattr(qg, "OBSERVATION_PATH", tmp_path / "obs.json")
     rh = importlib.import_module("eval.reply.record_hien")
     obs_path = tmp_path / "obs.json"

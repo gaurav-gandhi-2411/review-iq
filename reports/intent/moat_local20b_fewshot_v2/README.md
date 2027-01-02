@@ -1,5 +1,8 @@
 # gpt-oss-20b local arms re-run without truncation (spec Amendment 12)
 
+> **S41 correction (2026-12-27):** the original sealed set used here had six reviews with a training or pilot copy. Corrected numbers, old and new side by side:
+> `docs/reports/s41-corrected-scores.md`. The numbers below are as first published.
+
 Aggregates only; no review text. Rows live outside git in `D:\ml-cache\s25\llm_local_v2\` (few-shot 757 rows, zero-shot 300 rows, sealed order).
 Labels are the four-judge panel consensus (SILVER), not human gold. Registered before any v2 row existed (commit `fb29e890a2c92e4e928d15099ebf1c1d00ffb108`).
 

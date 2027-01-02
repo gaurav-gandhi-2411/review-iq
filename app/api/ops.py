@@ -9,6 +9,8 @@ cap).  A REAL provider reachability probe is available behind ?deep=1.
 from __future__ import annotations
 
 import asyncio
+import os
+import re
 import time
 from typing import Any
 
@@ -247,3 +249,25 @@ async def health(
 
     http_status = status.HTTP_200_OK if db_status == "ok" else status.HTTP_503_SERVICE_UNAVAILABLE
     return JSONResponse(content=body, status_code=http_status)
+
+
+# ---------------------------------------------------------------------------
+# /version endpoint
+# ---------------------------------------------------------------------------
+
+# The deploy workflow tags every image `<repo>:sha-<40-hex git SHA>` and cloudbuild.yaml passes
+# that tag into the image as APP_IMAGE_TAG. Only the full-SHA form is trusted: anything else
+# (local run, manual build, a renamed tag) reports "unknown", which the scheduled freshness
+# check (scripts/check_live_freshness.py) counts as a failure rather than a pass.
+_IMAGE_TAG_SHA = re.compile(r":sha-([0-9a-f]{40})$")
+
+
+def build_sha(image_tag: str | None) -> str:
+    match = _IMAGE_TAG_SHA.search((image_tag or "").strip())
+    return match.group(1) if match else "unknown"
+
+
+@router.get("/version")
+async def version() -> dict[str, str]:
+    """The git commit this running image was built from, or "unknown". No DB or network call."""
+    return {"sha": build_sha(os.environ.get("APP_IMAGE_TAG"))}

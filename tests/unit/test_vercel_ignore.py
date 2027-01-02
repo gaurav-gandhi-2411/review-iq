@@ -245,3 +245,60 @@ def test_production_deploy_never_skips_on_the_shallow_window_guess(tmp_path: Pat
         tmp_path, depth=3, keep_origin=False, feature_files=["docs/a.md", "docs/b.md"]
     )
     assert run(clone, VERCEL_ENV="production") == 1
+
+
+# --- Production pushes to main (S37): merge-base(HEAD, main) is HEAD, so it is never a base ---
+
+
+def main_push_clone(tmp_path: Path, *, web_since_deploy: bool, depth: int = 2) -> tuple[Path, str]:
+    """The clone Vercel makes for a production deploy: shallow, of main itself. Returns the clone
+    and the last deployed commit, which is older than the clone's window (as in production)."""
+    remote = tmp_path / "remote.git"
+    git(tmp_path, "init", "-q", "--bare", "-b", "main", str(remote))
+    seed = tmp_path / "seed"
+    git(tmp_path, "clone", "-q", str(remote), str(seed))
+    git(seed, "checkout", "-q", "-b", "main")
+    commit(seed, "web/src/App.tsx", "v1")
+    deployed = commit(seed, "README.md", "the commit production was last built from")
+    for i in range(depth + 1):
+        commit(seed, f"docs/n{i}.md", "docs-only commits push the deployed one out of the window")
+    if web_since_deploy:
+        commit(seed, "web/src/App.tsx", "v2: the change that never shipped")
+    commit(seed, "docs/tip.md", "tip")
+    git(seed, "push", "-q", "origin", "main")
+    clone = tmp_path / "vercel"
+    git(
+        tmp_path, "clone", "-q", f"--depth={depth}", "--branch", "main", remote.as_uri(), str(clone)
+    )
+    assert git(clone, "rev-parse", "--is-shallow-repository") == "true"
+    missing = subprocess.run(["git", "cat-file", "-e", f"{deployed}^{{commit}}"], cwd=clone)
+    assert missing.returncode != 0  # the deployed commit is outside the clone, as on Vercel
+    (clone / "web" / "scripts").mkdir(parents=True, exist_ok=True)
+    shutil.copy(SCRIPT, clone / "web" / "scripts" / "vercel-ignore.sh")
+    return clone, deployed
+
+
+def test_production_push_with_origin_main_and_no_previous_sha_builds(tmp_path: Path) -> None:
+    # The S37 incident: base = merge-base with main = HEAD, "web/ unchanged", production skipped.
+    clone, _ = main_push_clone(tmp_path, web_since_deploy=True)
+    assert git(clone, "rev-parse", "origin/main") == git(clone, "rev-parse", "HEAD")
+    assert run(clone, VERCEL_ENV="production") == 1
+
+
+def test_production_push_via_public_url_base_builds(tmp_path: Path) -> None:
+    clone, _ = main_push_clone(tmp_path, web_since_deploy=True)
+    git(clone, "remote", "remove", "origin")
+    remote = tmp_path / "remote.git"
+    assert run(clone, VERCEL_ENV="production", VERCEL_IGNORE_PUBLIC_URL=remote.as_uri()) == 1
+
+
+def test_production_push_fetches_previous_sha_outside_window_and_builds_web_change(
+    tmp_path: Path,
+) -> None:
+    clone, deployed = main_push_clone(tmp_path, web_since_deploy=True)
+    assert run(clone, VERCEL_ENV="production", VERCEL_GIT_PREVIOUS_SHA=deployed) == 1
+
+
+def test_production_push_fetches_previous_sha_and_skips_docs_only(tmp_path: Path) -> None:
+    clone, deployed = main_push_clone(tmp_path, web_since_deploy=False)
+    assert run(clone, VERCEL_ENV="production", VERCEL_GIT_PREVIOUS_SHA=deployed) == 0
