@@ -86,5 +86,7 @@ in one call). Router OFF, reply drafting OFF, nothing sent externally, no paid c
 - Rollback would not help (Tier B rollback is for a bad deploy). Nothing in this spec can reopen billing. **Web app is up** (Vercel, `version.json` = `2cd4b2b0`) but every API call fails.
 
 ## To resume
+- **This session may close while the panel runs** (~07:14 to ~15:30 UTC). Its checks at 11:37 and 15:43 UTC are session-only. A new session: reconstruct from this file, then the step below.
+- Done and merged before any label: #759 (model-check fix), #744 (web deps), #761 (strict + intervals, report only). `result.json` and `votes.json` do not exist yet.
 - Check `kaggle kernels status gauravgandhi2411/review-intent-star19-panel`. COMPLETE -> `kaggle kernels output ... -p D:/ml-cache/s41/panel_star19_out`, check the pin with
   `engine/labelling/panel_pin.py`, then `engine/intent/star_compare.py votes` and `score` (once). Never re-launch it while it is queued or running.
