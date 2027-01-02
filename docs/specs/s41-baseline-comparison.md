@@ -61,6 +61,18 @@ Supported: build the demo (draft PR, preview only). Not supported: report it, bu
 - Recall stands beside precision: 55 percent on 4-5 star reviews, 42 percent for beauty and 48 percent for food.
 - Never say the list beats the LLM. It is a cleaner, cheaper list that finds fewer problems.
 
+## How open points are read (added 2027-01-02, before gpt-oss-20b finished and before any alert was computed; changes no rule above)
+
+Fixed in `engine/intent/star_compare.py` and its tests:
+
+- **Group of a month:** which alerts fired inside that calendar month. "Stars only" means either star alert fired and Samidha did not.
+- **Shortfall:** if a group has fewer than 20 months, all are taken, and the free places are drawn at random from all months left over.
+- **Confirmed problem:** at least 3 judges say "needs action: yes". A missing answer is not a yes. No earlier review means no event.
+- **Decision rule (a)** and the 20-event minimum count labelled events, quiet months included. **Rule (b)** compares totals weighted back to all alert months; quiet months are left out of it, because each one
+  stands for so many months that one event would swamp the total. **Rule (c)** compares weighted false alerts; all three alerts share one denominator, since whether an alert could fire depends only on review dates.
+- **False alert:** an alert whose own calendar month is not an event, even if it came just before an event in the next month. This is strict on every alert alike.
+- One long problem can make two neighbouring months events. They are counted as two, and the report says how many such pairs there are.
+
 ## Running it
 
 Free compute only. Our model scores all 66,357 reviews on Kaggle CPU (about 4.5 hours). gpt-oss-20b reads only the reviews our model flags. The panel (at most 5,850 reviews, about 13 GPU-hours) runs after the free GPU quota
