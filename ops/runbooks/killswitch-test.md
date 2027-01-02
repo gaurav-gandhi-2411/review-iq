@@ -89,9 +89,35 @@ gcloud billing projects describe review-iq-prod
 
 ---
 
+### Step 2b — Dry-run test across all target projects
+
+The function also dry-runs when the Pub/Sub message carries the attribute `killswitch_dry_run=true`
+(it can only make a run safer; it never overrides `DRY_RUN=true`). The payload below fires the
+cost rule (cost >= budget) without any threshold key:
+
+```bash
+gcloud pubsub topics publish projects/reviewiq-prod-260813/topics/billing-alerts \
+  --attribute=killswitch_dry_run=true \
+  --message '{"budgetDisplayName":"account-wide-monthly-cap","costAmount":250.0,"budgetAmount":200.0,"currencyCode":"INR"}'
+```
+
+Expected log: one `KILLSWITCH_DRY_RUN would_detach project=<id>` line per target project
+(home project last) and `"dry_run_source": "attribute"` in the `AUTOMATED_KILLSWITCH_FIRED` line.
+A real fire logs `KILLSWITCH_DETACHED project=<id>` or `KILLSWITCH_DETACH_FAILED ...` per project.
+
+Note: the Terraform tfstate bucket is empty, so `ops/budget-killswitch/*.tf` is not the live source
+of truth; the deployed function and IAM were created outside this Terraform state.
+
+---
+
 ### Step 3 — Test real breach (billing disable)
 
 **WARNING: this disables billing on the project. All paid services stop immediately. Re-enable manually after verification (step 4).**
+
+**Since PR #760 a real breach on `projects/reviewiq-prod-260813/topics/billing-alerts` detaches all four prod
+projects (reviewiq, dealhunter, stylemaitri, triageiq), not one. The commands below are the historical
+single-project test against the old `review-iq-prod`; do not adapt them to the new topic. Use Step 2b (dry run),
+and get GG's sign-off before any live breach.**
 
 ```bash
 gcloud pubsub topics publish billing-alerts \
