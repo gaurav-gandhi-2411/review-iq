@@ -124,8 +124,8 @@ def fisher_greater(a: int, n: int, b: int, m: int) -> float:
     )
 
 
-def confirmed(votes: dict[str, str | None]) -> bool:
-    return sum(votes[j] == "yes" for j in JUDGES) >= MIN_AGREE
+def confirmed(votes: dict[str, str | None], min_agree: int = MIN_AGREE) -> bool:
+    return sum(votes[j] == "yes" for j in JUDGES) >= min_agree
 
 
 def is_event(a: int, n: int, b: int, m: int) -> bool:
@@ -159,7 +159,9 @@ def _lead(events: list[dict], star: str) -> dict:
     }
 
 
-def score(drawn: dict, votes: dict, stars: dict[str, int], skip: tuple[str, ...] = ()) -> dict:
+def score(
+    drawn: dict, votes: dict, stars: dict[str, int], skip: tuple[str, ...] = (), min_agree: int = MIN_AGREE
+) -> dict:  # fmt: skip
     population = Counter(m["group"] for m in drawn["alert_months"] if m["product"] not in skip)
     population["quiet"] = sum(n for p, n in drawn["n_quiet_by_product"].items() if p not in skip)
     months = [m for m in drawn["chosen"] if m["product"] not in skip]
@@ -167,8 +169,8 @@ def score(drawn: dict, votes: dict, stars: dict[str, int], skip: tuple[str, ...]
     weight = {g: population[g] / n for g, n in labelled.items()}
     rows = []
     for m in months:
-        yes = [i for i in m["in_month"] if confirmed(votes[i])]
-        before = sum(confirmed(votes[i]) for i in m["earlier"])
+        yes = [i for i in m["in_month"] if confirmed(votes[i], min_agree)]
+        before = sum(confirmed(votes[i], min_agree) for i in m["earlier"])
         fires = drawn["alerts"][m["product"]]["fires"]
         rows.append(
             {
@@ -243,6 +245,50 @@ def score(drawn: dict, votes: dict, stars: dict[str, int], skip: tuple[str, ...]
     }
 
 
+N_BOOT, SEED_BOOT, STRICT_AGREE = 2000, 65, 4  # S42, report only: fixed before any panel label
+
+
+def bootstrap(
+    drawn: dict, votes: dict, stars: dict[str, int], skip: tuple[str, ...] = (),
+    min_agree: int = MIN_AGREE, n: int = N_BOOT, seed: int = SEED_BOOT,
+) -> dict:  # fmt: skip
+    """Report only, never the decision: 95 percent percentile intervals from resampling the labelled months
+    with replacement inside their own group, so every group keeps its labelled count and its weight."""
+    rng = np.random.default_rng(seed)
+    by_group: dict[str, list[dict]] = defaultdict(list)
+    for m in drawn["chosen"]:
+        if m["product"] not in skip:
+            by_group[m["group"]].append(m)
+    samples: dict[str, list[float]] = defaultdict(list)
+    for _ in range(n):
+        chosen = [ms[i] for g in sorted(by_group) for ms in [by_group[g]] for i in rng.integers(0, len(ms), len(ms))]  # fmt: skip
+        r = score({**drawn, "chosen": chosen}, votes, stars, skip, min_agree)
+        al = r["alerts"]
+        for a in ALERTS:
+            samples[f"{a}.events_caught"].append(al[a]["events_caught"])
+            samples[f"{a}.events_caught_weighted"].append(al[a]["events_caught_weighted"])
+            samples[f"{a}.false_alerts_per_product_month"].append(
+                al[a]["false_alerts_per_product_month"] or 0.0
+            )
+        for s in STAR_ALERTS:
+            samples[f"samidha_minus_{s}.events_caught"].append(al["samidha"]["events_caught"] - al[s]["events_caught"])  # fmt: skip
+            samples[f"samidha_minus_{s}.events_caught_weighted"].append(
+                al["samidha"]["events_caught_weighted"] - al[s]["events_caught_weighted"]
+            )
+            if (lead := r["lead_time"][s]["median_days_samidha_earlier"]) is not None:
+                samples[f"lead_days_vs_{s}.median"].append(lead)
+        samples["only_samidha.events"].append(r["only_samidha"]["events"])
+        samples["only_stars.events"].append(r["only_stars"]["events"])
+    return {
+        k: {
+            "p2_5": float(np.percentile(v, 2.5)),
+            "p97_5": float(np.percentile(v, 97.5)),
+            "resamples": len(v),
+        }
+        for k, v in sorted(samples.items())
+    }
+
+
 def read_manifest() -> list[dict]:
     return json.loads(MANIFEST.read_text(encoding="utf-8"))["items"]
 
@@ -308,6 +354,12 @@ def run_score(a: argparse.Namespace) -> None:
         "spec": "docs/specs/s41-baseline-comparison.md",
         "main": score(drawn, votes, stars),
         "without_the_three_named_products": score(drawn, votes, stars, skip=NAMED_BEFORE),
+        # S42, report only (the decision is "main" alone): strict = all four judges say yes, and intervals
+        "report_only": {
+            "strict_4_of_4": score(drawn, votes, stars, min_agree=STRICT_AGREE),
+            "intervals_main": bootstrap(drawn, votes, stars),
+            "intervals_strict_4_of_4": bootstrap(drawn, votes, stars, min_agree=STRICT_AGREE),
+        },
     }
     _write_once(a.out, res)
     print(json.dumps({k: v for k, v in res["main"].items() if k != "months"}, indent=1))

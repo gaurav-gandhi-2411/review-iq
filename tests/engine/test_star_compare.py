@@ -145,6 +145,40 @@ def _hand_made(n_only: int, n_both: int, sampled_both: int) -> tuple[dict, dict,
     return {"alerts": alerts, "alert_months": months, "n_quiet_by_product": {}, "chosen": chosen}, votes, stars  # fmt: skip
 
 
+def test_strict_needs_all_four_judges_and_the_default_is_unchanged() -> None:
+    three = {**YES, "gemma2_9b": "no"}
+    assert C.confirmed(three) and not C.confirmed(three, C.STRICT_AGREE)
+    assert C.confirmed(YES, C.STRICT_AGREE)
+    drawn, votes, stars = _hand_made(5, 30, 15)
+    votes = {
+        i: (three if v == YES else v) for i, v in votes.items()
+    }  # every problem has one dissent
+    assert C.score(drawn, votes, stars)["alerts"]["samidha"]["events_caught"] == 20
+    assert (
+        C.score(drawn, votes, stars, min_agree=C.STRICT_AGREE)["alerts"]["samidha"]["events_caught"]
+        == 0
+    )
+
+
+def test_bootstrap_is_seeded_and_brackets_the_point_estimate() -> None:
+    drawn, votes, stars = _hand_made(5, 30, 15)
+    # half of the 'both' months are not events, so resampling has something to vary
+    for m in drawn["chosen"]:
+        if m["group"] == "both" and int(m["product"].removeprefix("both")) % 2:
+            votes |= dict.fromkeys(m["in_month"], NO)
+    point = C.score(drawn, votes, stars)["alerts"]
+    a = C.bootstrap(drawn, votes, stars, n=200)
+    assert a == C.bootstrap(drawn, votes, stars, n=200)
+    for name in C.ALERTS:
+        iv = a[f"{name}.events_caught_weighted"]
+        assert iv["p2_5"] <= point[name]["events_caught_weighted"] <= iv["p97_5"]
+    only = a["only_samidha.events"]
+    assert (
+        only["p2_5"] == only["p97_5"] == 5
+    )  # the five 'Samidha only' months are all labelled, all events
+    assert a["samidha_minus_low_star_count.events_caught"]["p2_5"] == 5
+
+
 def test_the_rule_needs_five_events_stars_miss_and_twenty_in_all() -> None:
     ok = C.score(*_hand_made(5, 30, 15))
     assert ok["SUPPORTED"]
