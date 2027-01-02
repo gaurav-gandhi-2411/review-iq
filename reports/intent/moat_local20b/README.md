@@ -1,5 +1,8 @@
 # gpt-oss-20b-local moat arm (spec Amendment 9)
 
+> **S41 correction (2026-12-27):** the original sealed set used here had six reviews with a training or pilot copy. Corrected numbers, old and new side by side:
+> `docs/reports/s41-corrected-scores.md`. The numbers below are as first published.
+
 Aggregates only; no review text. Rows live outside git at `D:\ml-cache\s23\llm_local\openai_gpt-oss-20b__local.jsonl` (757 rows, sealed order).
 
 **Infrastructure change, not a replication.** These rows replace the Groq gpt-oss-20b arm (Groq org shared with production failover; benchmark key revoked).

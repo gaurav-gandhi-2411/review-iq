@@ -28,6 +28,11 @@ COPY scripts/probe_failover.py ./scripts/probe_failover.py
 # Non-root user for security
 RUN adduser --disabled-password --gecos "" appuser && \
     mkdir -p /app/data && chown appuser /app/data
+
+# The image tag (`<repo>:sha-<git sha>`, from cloudbuild.yaml) for GET /version. Declared after
+# every RUN/COPY so a new value per commit invalidates no cached layer. Empty -> "unknown".
+ARG IMAGE_TAG=""
+ENV APP_IMAGE_TAG=${IMAGE_TAG}
 USER appuser
 
 # Cloud Run injects PORT=8080; HF Spaces uses 7860. Default covers both.

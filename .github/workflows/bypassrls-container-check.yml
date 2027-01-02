@@ -30,21 +30,15 @@ jobs:
     permissions:
       contents: read
       issues: write # only used by the scheduled-run failure-alert step below
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: postgres
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     steps:
       - uses: actions/checkout@v7.0.1
+
+      # Not a `services:` container: this step can fall back to a second registry.
+      - name: Start throwaway Postgres
+        uses: ./.github/actions/start-postgres
+        with:
+          version: "16"
+          password: postgres
 
       - name: Set up Python
         uses: actions/setup-python@v7.1.0
@@ -52,7 +46,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 

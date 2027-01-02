@@ -102,7 +102,7 @@ Against the offline reference (computed on the laptop) the live service disagree
 not use) is BELIEVED, not verified: the Cloud Run CPU flags were not read.
 
 Effect on the router (silver labels, nothing tuned): on the 757 sealed reviews R1 routes 0.2761 (served) vs 0.2748 (offline); needs_action=yes
-recall 104/111 = 0.937 [0.876, 0.969] served vs 106/111 = 0.955 offline; on the 2,000 fresh items criterion A recomputed on served
+recall 104/111 = 0.937 [0.876, 0.969] served vs 106/111 = 0.955 offline (S41, without six copied reviews: 101/107 vs 103/107); on the 2,000 fresh items criterion A recomputed on served
 decisions is 293/306 = 0.9575 [0.9287, 0.975] (met). So the Amendment 15 verdict holds on the deployed numerics, but the offline
 reference, the validation-fitted thresholds and every sealed number were produced on the other numerics. Before enabling the router:
 decide the reference numerics (set `x64quantprecision=1` everywhere, regenerate the validation predictions and thresholds, re-run the

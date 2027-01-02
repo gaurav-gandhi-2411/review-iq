@@ -1,0 +1,18 @@
+{
+ "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+ "n_logical_cpus": 4,
+ "flags_of_interest": {
+  "avx2": true,
+  "avx512f": false,
+  "avx512_vnni": false,
+  "avx_vnni": false,
+  "amx_int8": false,
+  "amx_tile": false
+ },
+ "onnxruntime": "1.31.0",
+ "python": "3.13.18",
+ "model_sha256": "33158169d014fb424b1284dd32474863a62503530b618e4bf3db39210044b414",
+ "n_items": 10800,
+ "seconds": 2575.7,
+ "max_abs_logit_diff_pinned_vs_unpinned_on_this_cpu": 4.139349937438965
+}

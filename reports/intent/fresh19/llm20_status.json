@@ -1,0 +1,76 @@
+{
+ "mode": "items",
+ "arm": "zeroshot",
+ "model_tag": "gpt-oss:20b",
+ "no_json_mode": false,
+ "commit": "d994ea595295d8b28097ca79c3410a22010197ce",
+ "gpu": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+ "n_items": 10800,
+ "ollama_sha256": "c164ab8b1b28e2a247c29719b8e404c423c5b83ae64c3ab4e59d50c7ff7fc5e0",
+ "ollama_version": "ollama version is 0.40.6",
+ "pull_rc": 0,
+ "tags": [
+  {
+   "name": "gpt-oss:20b",
+   "model": "gpt-oss:20b",
+   "modified_at": "2026-12-27T14:42:49.303068705Z",
+   "size": 13793441566,
+   "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+   "details": {
+    "parent_model": "dhiltgen/gpt-oss:20b-llamacpp",
+    "format": "gguf",
+    "family": "gpt-oss",
+    "families": [
+     "gpt-oss"
+    ],
+    "parameter_size": "20.9B",
+    "quantization_level": "MXFP4",
+    "context_length": 131072,
+    "embedding_length": 2880,
+    "runner": "llamacpp"
+   },
+   "capabilities": [
+    "completion",
+    "tools",
+    "thinking"
+   ]
+  }
+ ],
+ "show": {
+  "details": {
+   "parent_model": "dhiltgen/gpt-oss:20b-llamacpp",
+   "format": "gguf",
+   "family": "gpt-oss",
+   "families": [
+    "gpt-oss"
+   ],
+   "parameter_size": "20.9B",
+   "quantization_level": "MXFP4",
+   "runner": "llamacpp"
+  },
+  "capabilities": [
+   "completion",
+   "tools",
+   "thinking"
+  ],
+  "modified_at": "2026-12-27T14:42:49.303068705Z"
+ },
+ "show_parameters": "temperature                    1",
+ "run_rc": 0,
+ "run_stdout_tail": "{\"stats\": {\"0\": {\"n\": 5400, \"tokens\": 2054014, \"elapsed_s\": 14992.873895645142, \"unparseable\": 0}, \"1\": {\"n\": 5400, \"tokens\": 2030387, \"elapsed_s\": 14842.585170030594, \"unparseable\": 0}}, \"interim\": null, \"complete\": false}\n",
+ "run_stderr_tail": "",
+ "nvidia_smi_after": "Tesla T4, 12435 MiB\nTesla T4, 12435 MiB",
+ "offload_log": [
+  "load_tensors: offloading output layer to GPU",
+  "load_tensors: offloading 23 repeating layers to GPU",
+  "load_tensors: offloaded 25/25 layers to GPU",
+  "llama_kv_cache: size =   96.00 MiB (  4096 cells,  12 layers,  1/1 seqs), K (f16):   48.00 MiB, V (f16):   48.00 MiB",
+  "llama_kv_cache: size =   18.00 MiB (   768 cells,  12 layers,  1/1 seqs), K (f16):    9.00 MiB, V (f16):    9.00 MiB",
+  "load_tensors: offloading output layer to GPU",
+  "load_tensors: offloading 23 repeating layers to GPU",
+  "load_tensors: offloaded 25/25 layers to GPU",
+  "llama_kv_cache: size =   96.00 MiB (  4096 cells,  12 layers,  1/1 seqs), K (f16):   48.00 MiB, V (f16):   48.00 MiB",
+  "llama_kv_cache: size =   18.00 MiB (   768 cells,  12 layers,  1/1 seqs), K (f16):    9.00 MiB, V (f16):    9.00 MiB"
+ ],
+ "elapsed_s": 15166
+}

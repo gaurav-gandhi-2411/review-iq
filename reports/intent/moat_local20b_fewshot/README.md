@@ -1,5 +1,8 @@
 # gpt-oss-20b-local-fewshot moat arm (spec Amendment 10)
 
+> **S41 correction (2026-12-27):** the sealed set used here had six reviews with a training or pilot copy. Corrected scores: `docs/reports/s41-corrected-scores.md` and
+> `reports/intent/s41_rescore/variants.md`. The numbers below are as first published.
+
 Aggregates only; no review text. Rows live outside git at `D:\ml-cache\s24\llm_local_fs\openai_gpt-oss-20b__local_fewshot.jsonl` (300 rows, sealed order).
 Labels are the four-judge panel consensus (SILVER), not human gold.
 

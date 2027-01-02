@@ -9,7 +9,7 @@ command therefore turned main red with nothing anyone could merge to fix it. An 
 trust in that reasoning, so it names the advisory, says why, and EXPIRES: after the date the gate
 fails again and forces a decision (migrate tailwind, or renew with fresh evidence). Any other
 high/critical advisory, runtime or dev, still fails the build. Fails closed if npm's output cannot
-be parsed.
+be parsed. (S36: the braces entry is gone; GitHub withdrew that advisory on 2026-10-23.)
 
 Usage: python scripts/npm_audit_gate.py   (from the repo root; runs `npm audit --json` in web/)
 """
@@ -24,13 +24,10 @@ from pathlib import Path
 from typing import Any
 
 # advisory id -> (expires, reason)
-ALLOWLIST: dict[str, tuple[date, str]] = {
-    "GHSA-vfj7-8cjw-p6xm": (
-        date(2026, 12, 31),
-        "braces<=3.0.3 has no patched 3.x release; reached only via tailwindcss 3 (dev, build-time "
-        "only; `npm audit --omit=dev` = 0). Fix needs tailwindcss 4 (PR #106, breaking).",
-    ),
-}
+# Empty since S36 (2026-12-17): the one entry, braces GHSA-vfj7-8cjw-p6xm, was WITHDRAWN by GitHub on
+# 2026-10-23 and `npm audit` no longer reports it, so the entry matched nothing. A new entry needs an
+# expiry date and a reason, as before.
+ALLOWLIST: dict[str, tuple[date, str]] = {}
 BLOCKING = {"high", "critical"}
 
 

@@ -16,9 +16,9 @@ import json
 import math
 from pathlib import Path
 
-from engine.labelling.leakage_neardup import JACCARD, norm, shingles
-from engine.labelling.pilot_sample import clean
+from engine.labelling.leakage_neardup import JACCARD, shingles
 from engine.labelling.safety_panel import SealedIndex, dump_manifest
+from engine.labelling.textnorm import clean, norm, text_key
 
 SALT = "review-intent-safety-split-v1"
 TEST_SHARE = 0.40
@@ -27,8 +27,8 @@ MIN_SEALED_POSITIVES = 138  # Amendment 5 minimum, kept by Amendment 6
 DIR = Path("reports/labelling/safety")
 
 
-def split_of(sha: str) -> str:
-    h = hashlib.sha256(f"{SALT}:{sha}".encode()).hexdigest()
+def split_of(key: str) -> str:
+    h = hashlib.sha256(f"{SALT}:{key}".encode()).hexdigest()
     u = int(h[:12], 16) / 16**12
     if u < TEST_SHARE:
         return "test"
@@ -89,7 +89,8 @@ def build(items_path: Path, out: Path) -> dict:
         for r in map(json.loads, items_path.read_text(encoding="utf-8").splitlines())
     }
     rows = [
-        {"id": i, "sha": r["sha"], "split": split_of(r["sha"])} for i, r in sorted(labels.items())
+        {"id": i, "sha": r["sha"], "split": split_of(text_key(text[i]))}
+        for i, r in sorted(labels.items())
     ]
     test_fp = {r["sha"]: fingerprint(text[r["id"]]) for r in rows if r["split"] == "test"}
     index = SealedIndex({"items": test_fp})
@@ -125,6 +126,10 @@ def main() -> None:
     ap.add_argument("--items", required=True, type=Path)
     ap.add_argument("--out", type=Path, default=DIR / "split.json")
     a = ap.parse_args()
+    if a.out.exists():
+        raise SystemExit(
+            f"{a.out} exists: this split is frozen (it was made on text_sha, before S41)"
+        )
     res = build(a.items, a.out)
     print(json.dumps({k: v for k, v in res.items() if k != "items"}))
 

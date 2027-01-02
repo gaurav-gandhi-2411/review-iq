@@ -26,18 +26,44 @@ HOST = "api.samidhareviews.xyz"
 API = "https://monitoring.googleapis.com/v3"
 CHECK_NAME = "api-health-https"
 TEST_NAME = "s23-alert-test"  # temporary resources for the email-path test; name is the guard
-POLICY_AVAIL = "Uptime failure - Samidha Reviews"
-POLICY_RATE = "Uptime failure rate - Samidha Reviews"
+# S37: a second check that bypasses Firebase Hosting and hits Cloud Run's own URL. The S36
+# diagnosis found the uptime failures were at the Firebase edge, never in Cloud Run; with both
+# checks, an alert names which path failed: EDGE only = Firebase Hosting, APP too = the service.
+APP_HOST = "review-iq-vd6nfefddq-el.a.run.app"
+CHECK_APP_NAME = "app-health-run-direct"
+EDGE_TAG = "[EDGE: Firebase Hosting -> Cloud Run]"
+APP_TAG = "[APP: Cloud Run direct]"
+POLICY_AVAIL = f"Uptime failure {EDGE_TAG} - Samidha Reviews"
+POLICY_RATE = f"Uptime failure rate {EDGE_TAG} - Samidha Reviews"
 POLICY_CERT = "Uptime TLS certificate expiry - Samidha Reviews"
+POLICY_APP_AVAIL = f"Uptime failure {APP_TAG} - Samidha Reviews"
+POLICY_APP_RATE = f"Uptime failure rate {APP_TAG} - Samidha Reviews"
+# Pre-S37 names of the edge policies; apply renames them in place rather than duplicating.
+LEGACY_NAMES = {
+    POLICY_AVAIL: "Uptime failure - Samidha Reviews",
+    POLICY_RATE: "Uptime failure rate - Samidha Reviews",
+}
 UPTIME_METRIC = "monitoring.googleapis.com/uptime_check/"
 
+_DOC_EDGE = (
+    "Path: api.samidhareviews.xyz -> Firebase Hosting -> Cloud Run. If the APP policy is quiet, "
+    "Cloud Run is healthy and the failure is at the Firebase edge (S36 diagnosis); check "
+    "status.firebase.google.com. If APP fires too, the service itself is failing."
+)
+_DOC_APP = (
+    "Path: Cloud Run's own run.app URL, no Firebase. A failure here is the service itself "
+    "(container, DB, deploy). Check Cloud Run logs and the latest revision."
+)
 
-def check_body(display: str, path: str, matcher: str | None, ssl: bool) -> dict[str, Any]:
+
+def check_body(
+    display: str, path: str, matcher: str | None, ssl: bool, host: str = HOST
+) -> dict[str, Any]:
     body: dict[str, Any] = {
         "displayName": display,
         "monitoredResource": {
             "type": "uptime_url",
-            "labels": {"project_id": PROJECT, "host": HOST},
+            "labels": {"project_id": PROJECT, "host": host},
         },
         "httpCheck": {
             "requestMethod": "GET",
@@ -64,7 +90,9 @@ def _flt(metric: str, check_id: str) -> str:
     )
 
 
-def policy_body(kind: str, check_id: str, channel: str, display: str | None = None) -> dict:
+def policy_body(
+    kind: str, check_id: str, channel: str, display: str | None = None, route: str = "edge"
+) -> dict:
     # Thresholds and their evidence: ops/monitoring/README.md ("Why these thresholds").
     if kind == "avail":  # unchanged semantics: > 1 region failing for 120 s
         cond = {
@@ -146,7 +174,7 @@ def policy_body(kind: str, check_id: str, channel: str, display: str | None = No
             },
         }
         name = TEST_NAME
-    return {
+    body: dict[str, Any] = {
         "displayName": display or name,
         "combiner": "OR",
         "enabled": True,
@@ -154,6 +182,14 @@ def policy_body(kind: str, check_id: str, channel: str, display: str | None = No
         "notificationChannels": [channel],
         "alertStrategy": {"autoClose": "1800s"},
     }
+    if route == "app":
+        if kind not in ("avail", "rate"):
+            raise ValueError(f"no app-route policy of kind {kind!r}")
+        body["displayName"] = display or {"avail": POLICY_APP_AVAIL, "rate": POLICY_APP_RATE}[kind]
+        body["documentation"] = {"content": _DOC_APP, "mimeType": "text/markdown"}
+    elif kind in ("avail", "rate"):
+        body["documentation"] = {"content": _DOC_EDGE, "mimeType": "text/markdown"}
+    return body
 
 
 class Api:
@@ -206,7 +242,13 @@ def email_channel(api: Api) -> str:
 
 def upsert(api: Api, kind: str, key: str, body: dict) -> str:
     """Create-or-update by displayName. Returns the resource name."""
-    existing = [r for r in api.list(kind, key) if r["displayName"] == body["displayName"]]
+    resources = api.list(kind, key)
+    existing = [r for r in resources if r["displayName"] == body["displayName"]]
+    rename = False
+    legacy = LEGACY_NAMES.get(body["displayName"])
+    if not existing and legacy:
+        existing = [r for r in resources if r["displayName"] == legacy]
+        rename = bool(existing)
     if len(existing) > 1:
         raise SystemExit(f"{len(existing)} {kind} named {body['displayName']!r}; resolve by hand")
     base = f"{API}/projects/{PROJECT}/{kind}"
@@ -215,7 +257,9 @@ def upsert(api: Api, kind: str, key: str, body: dict) -> str:
     name = existing[0]["name"]
     # PATCH with an explicit mask of managed fields; server-owned fields stay untouched.
     # monitoredResource is immutable on an uptime check (API: "Cannot update the resource").
-    mask = ",".join(k for k in body if k not in ("displayName", "monitoredResource"))
+    # displayName joins the mask only for a rename from a legacy name.
+    skip = ("monitoredResource",) if rename else ("displayName", "monitoredResource")
+    mask = ",".join(k for k in body if k not in skip)
     api.call("PATCH", f"{API}/{name}?updateMask={mask}", body)
     return name
 
@@ -233,11 +277,20 @@ def cmd_plan(api: Api, _: argparse.Namespace) -> None:
     print("channel:", "found" if email_channel(api) else "?")  # address is never fetched/printed
     for kind, key, disp in [
         ("uptimeCheckConfigs", "uptimeCheckConfigs", CHECK_NAME),
+        ("uptimeCheckConfigs", "uptimeCheckConfigs", CHECK_APP_NAME),
         ("alertPolicies", "alertPolicies", POLICY_AVAIL),
         ("alertPolicies", "alertPolicies", POLICY_RATE),
         ("alertPolicies", "alertPolicies", POLICY_CERT),
+        ("alertPolicies", "alertPolicies", POLICY_APP_AVAIL),
+        ("alertPolicies", "alertPolicies", POLICY_APP_RATE),
     ]:
-        print(f"{disp!r}: {'exists' if find(api, kind, key, disp) else 'would create'}")
+        if find(api, kind, key, disp):
+            state = "exists"
+        elif disp in LEGACY_NAMES and find(api, kind, key, LEGACY_NAMES[disp]):
+            state = f"would rename from {LEGACY_NAMES[disp]!r}"
+        else:
+            state = "would create"
+        print(f"{disp!r}: {state}")
 
 
 def cmd_apply(api: Api, args: argparse.Namespace) -> None:
@@ -249,19 +302,33 @@ def cmd_apply(api: Api, args: argparse.Namespace) -> None:
             check_body(CHECK_NAME, "/health", '"status":"ok"', ssl=True),
         )
         print("check ok:", check_id_of(name))
+        name = upsert(
+            api,
+            "uptimeCheckConfigs",
+            "uptimeCheckConfigs",
+            check_body(CHECK_APP_NAME, "/health", '"status":"ok"', ssl=True, host=APP_HOST),
+        )
+        print("app check ok:", check_id_of(name))
     if args.only in ("policies", "all"):
         chk = find(api, "uptimeCheckConfigs", "uptimeCheckConfigs", CHECK_NAME)
-        if chk is None:
-            raise SystemExit(f"check {CHECK_NAME!r} missing; run apply --only checks first")
+        app = find(api, "uptimeCheckConfigs", "uptimeCheckConfigs", CHECK_APP_NAME)
+        if chk is None or app is None:
+            raise SystemExit("an uptime check is missing; run apply --only checks first")
         chan = email_channel(api)
-        for kind in ("avail", "rate", "cert"):
+        for kind, route, check in [
+            ("avail", "edge", chk),
+            ("rate", "edge", chk),
+            ("cert", "edge", chk),
+            ("avail", "app", app),
+            ("rate", "app", app),
+        ]:
             n = upsert(
                 api,
                 "alertPolicies",
                 "alertPolicies",
-                policy_body(kind, check_id_of(chk["name"]), chan),
+                policy_body(kind, check_id_of(check["name"]), chan, route=route),
             )
-            print(f"policy {kind} ok:", n.rsplit("/", 1)[1])
+            print(f"policy {route} {kind} ok:", n.rsplit("/", 1)[1])
 
 
 def cmd_test_alert(api: Api, args: argparse.Namespace) -> None:

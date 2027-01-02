@@ -1,5 +1,8 @@
 # POST /v2/classify: local Docker benchmark and parity (S24 A6)
 
+> **S41 correction (2026-12-27):** the sealed set used here had six reviews with a training or pilot copy. Corrected scores: `docs/reports/s41-corrected-scores.md` and
+> `reports/intent/s41_rescore/variants.md`. The numbers below are as first published.
+
 Provenance: commit `8953ecf4aa3e`; artifacts `reports/serving/v2_classify_bench.json` (assembled from the bench and parity runs named in it). **local Docker, loaded machine, 1 vCPU container, not Cloud Run.** Served model: run 2, int8_ffn_full (torch dynamic int8), tasks needs_action / broad_intent / sentiment / urgency.
 
 ## Image

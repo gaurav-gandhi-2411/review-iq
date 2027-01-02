@@ -34,9 +34,21 @@ export GIT_TERMINAL_PROMPT=0 GIT_HTTP_LOW_SPEED_LIMIT=1000 GIT_HTTP_LOW_SPEED_TI
 BASE_BRANCH="${VERCEL_IGNORE_BASE_BRANCH:-main}"
 REMOTE_REF="${VERCEL_IGNORE_BASE_REF:-origin/$BASE_BRANCH}"
 
+HEAD_SHA=$(git rev-parse HEAD 2>/dev/null || true)
+
+# S37: on a production (main) deploy the merge-base of HEAD and main IS HEAD, so tier 2 always
+# found "web/ unchanged" and skipped. Every production web build from 2026-10-11 to 2026-12-17 was
+# skipped this way (Vercel log: "base = merge-base with public main <HEAD>; skipping build"); the
+# live app stayed on the 2026-10-09 build. A base equal to HEAD says nothing about what was last
+# deployed, so it is never a base; and the previous deployed commit, usually outside the shallow
+# clone, is fetched by SHA before falling back.
 BASE=""
-if [ -n "${VERCEL_GIT_PREVIOUS_SHA:-}" ] && git cat-file -e "${VERCEL_GIT_PREVIOUS_SHA}^{commit}" 2>/dev/null; then
-  BASE="$VERCEL_GIT_PREVIOUS_SHA"
+PREV="${VERCEL_GIT_PREVIOUS_SHA:-}"
+if [ -n "$PREV" ] && ! git cat-file -e "${PREV}^{commit}" 2>/dev/null; then
+  git fetch --no-tags --depth=1 origin "$PREV" >/dev/null 2>&1 || true
+fi
+if [ -n "$PREV" ] && [ "$PREV" != "$HEAD_SHA" ] && git cat-file -e "${PREV}^{commit}" 2>/dev/null; then
+  BASE="$PREV"
   echo "ignore-step: base = previous deployed commit $BASE"
 fi
 
@@ -61,9 +73,13 @@ if [ -z "$BASE" ]; then
   fi
 fi
 
+if [ -n "$BASE" ] && [ "$BASE" = "$HEAD_SHA" ]; then
+  echo "ignore-step: merge-base is HEAD itself (a push to $BASE_BRANCH); not a usable base"
+  BASE=""
+fi
+
 if [ -z "$BASE" ]; then
   # Tier 3: shallow clone with no usable base.
-  HEAD_SHA=$(git rev-parse HEAD 2>/dev/null || true)
   OLDEST=""
   if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = "true" ]; then
     # In a shallow clone the boundary commit is grafted parentless, so it is the one root.

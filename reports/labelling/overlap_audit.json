@@ -1,0 +1,4225 @@
+{
+ "sizes": {
+  "pilot1": 300,
+  "pilot2": 480,
+  "pilot3": 360,
+  "scale-train": 3777,
+  "scale-test": 763,
+  "scale-val": 460,
+  "safety-val": 87,
+  "safety-test": 720,
+  "safety-train": 787,
+  "safety-dropped": 206,
+  "fresh15": 2000,
+  "fresh16": 3900,
+  "train16-train16": 1940,
+  "train16-val16": 460,
+  "fresh17": 4200,
+  "fresh18": 8100,
+  "fresh19": 10800,
+  "few-shot text": 618
+ },
+ "sealed_sets": [
+  "scale-test",
+  "safety-test",
+  "fresh15",
+  "fresh16",
+  "fresh17",
+  "fresh18",
+  "fresh19"
+ ],
+ "pairs": [
+  {
+   "a": "pilot1",
+   "b": "pilot2",
+   "exact": 7,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "pilot3",
+   "exact": 7,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "scale-train",
+   "exact": 15,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "scale-test",
+   "exact": 4,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "scale-val",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "safety-val",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "safety-test",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "safety-train",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "safety-dropped",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "fresh15",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot1",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "pilot3",
+   "exact": 5,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "scale-train",
+   "exact": 9,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "scale-test",
+   "exact": 3,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "scale-val",
+   "exact": 1,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "safety-val",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "safety-test",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "safety-train",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "safety-dropped",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "fresh15",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot2",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "scale-train",
+   "exact": 12,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "scale-test",
+   "exact": 5,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "scale-val",
+   "exact": 1,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "safety-val",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "safety-test",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "safety-train",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "safety-dropped",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "fresh15",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "pilot3",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "scale-test",
+   "exact": 2,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "scale-val",
+   "exact": 1,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "safety-val",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "safety-test",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "safety-train",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "safety-dropped",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "fresh15",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-train",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "scale-val",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "safety-val",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "safety-test",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "safety-train",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "safety-dropped",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "fresh15",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-test",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "safety-val",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "safety-test",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "safety-train",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "safety-dropped",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "fresh15",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "scale-val",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
+   "b": "safety-test",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
+   "b": "safety-train",
+   "exact": 25,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
+   "b": "safety-dropped",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
+   "b": "fresh15",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
+   "b": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-val",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-test",
+   "b": "safety-train",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-test",
+   "b": "safety-dropped",
+   "exact": 209,
+   "near": 12,
+   "quoted": 22,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-test",
+   "b": "fresh15",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-test",
+   "b": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-test",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-test",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-test",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-test",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-test",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-test",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-train",
+   "b": "safety-dropped",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-train",
+   "b": "fresh15",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-train",
+   "b": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-train",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-train",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-train",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-train",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-train",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-train",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-dropped",
+   "b": "fresh15",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-dropped",
+   "b": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-dropped",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-dropped",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-dropped",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-dropped",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-dropped",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "safety-dropped",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh15",
+   "b": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh15",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh15",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh15",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh15",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh15",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh15",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh16",
+   "b": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh16",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh16",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh16",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 1,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh16",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh16",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "train16-train16",
+   "b": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "train16-train16",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "train16-train16",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "train16-train16",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "train16-train16",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "train16-val16",
+   "b": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "train16-val16",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "train16-val16",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "train16-val16",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh17",
+   "b": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh17",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh17",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh18",
+   "b": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh18",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "a": "fresh19",
+   "b": "few-shot text",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  }
+ ],
+ "within_one_set": [
+  {
+   "set": "pilot1",
+   "exact": 7,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "pilot2",
+   "exact": 9,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "pilot3",
+   "exact": 7,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "scale-train",
+   "exact": 4,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "scale-test",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "scale-val",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "safety-val",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "safety-test",
+   "exact": 72,
+   "near": 8,
+   "quoted": 5,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "safety-train",
+   "exact": 97,
+   "near": 0,
+   "quoted": 1,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "safety-dropped",
+   "exact": 11,
+   "near": 4,
+   "quoted": 9,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "fresh15",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "fresh16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "train16-train16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "train16-val16",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "fresh17",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "fresh18",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "fresh19",
+   "exact": 0,
+   "near": 0,
+   "quoted": 0,
+   "loose_0_8_to_0_9": 0
+  },
+  {
+   "set": "few-shot text",
+   "exact": 93,
+   "near": 13,
+   "quoted": 506,
+   "loose_0_8_to_0_9": 9
+  }
+ ],
+ "cross_set_hits_touching_a_sealed_set": [
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot1",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot1-vernacular-027",
+    "scale-vernacular-0024"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot1",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot1-vernacular-034",
+    "scale-vernacular-0087"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot1",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot1-vernacular-051",
+    "scale-vernacular-0026"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot1",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot1-vernacular-053",
+    "scale-vernacular-0031"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot2",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot2-vernacular-010",
+    "scale-vernacular-0000"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot2",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot2-vernacular-020",
+    "scale-vernacular-0043"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot2",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot2-vernacular-027",
+    "scale-vernacular-0033"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot3",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot3-vernacular-019",
+    "scale-vernacular-0101"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot3",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot3-vernacular-023",
+    "scale-vernacular-0080"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot3",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot3-vernacular-035",
+    "scale-vernacular-0033"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot3",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot3-vernacular-037",
+    "scale-vernacular-0080"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "pilot3",
+    "scale-test"
+   ],
+   "ids": [
+    "pilot3-vernacular-053",
+    "scale-vernacular-0021"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "scale-train",
+    "scale-test"
+   ],
+   "ids": [
+    "scale-vernacular-0011",
+    "scale-vernacular-0108"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "scale-train",
+    "scale-test"
+   ],
+   "ids": [
+    "scale-vernacular-0067",
+    "scale-vernacular-0028"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0001",
+    "safety-flipkart-0943"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1247",
+    "safety-flipkart-0010"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1248",
+    "safety-flipkart-0011"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0012",
+    "safety-flipkart-1249"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0956",
+    "safety-flipkart-0014"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0959",
+    "safety-flipkart-0017"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0962",
+    "safety-flipkart-0021"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1250",
+    "safety-flipkart-0022"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0027",
+    "safety-flipkart-0963"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0030",
+    "safety-flipkart-1052"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1255",
+    "safety-flipkart-0031"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1256",
+    "safety-flipkart-0033"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1055",
+    "safety-flipkart-0036"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0039",
+    "safety-flipkart-0965"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0967",
+    "safety-flipkart-0041"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0968",
+    "safety-flipkart-0042"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0043",
+    "safety-flipkart-0969"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0970",
+    "safety-flipkart-0044"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0045",
+    "safety-flipkart-0971"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0973",
+    "safety-flipkart-0047"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0048",
+    "safety-flipkart-0974"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0975",
+    "safety-flipkart-0049"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0976",
+    "safety-flipkart-0050"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0052",
+    "safety-flipkart-1257"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1258",
+    "safety-flipkart-0053"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1260",
+    "safety-flipkart-0055"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0058",
+    "safety-flipkart-0978"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0979",
+    "safety-flipkart-0059"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0980",
+    "safety-flipkart-0060"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0981",
+    "safety-flipkart-0062"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0983",
+    "safety-flipkart-0064"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0986",
+    "safety-flipkart-0068"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0074",
+    "safety-flipkart-0991"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0992",
+    "safety-flipkart-0075"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0082",
+    "safety-flipkart-0997"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0083",
+    "safety-flipkart-0998"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1001",
+    "safety-flipkart-0086"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0087",
+    "safety-flipkart-1002"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0093",
+    "safety-flipkart-1005"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1007",
+    "safety-flipkart-0097"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0597",
+    "safety-flipkart-0100"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1261",
+    "safety-flipkart-0100"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0104",
+    "safety-flipkart-1264"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0105",
+    "safety-flipkart-1265"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1266",
+    "safety-flipkart-0107"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1267",
+    "safety-flipkart-0108"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1268",
+    "safety-flipkart-0109"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0110",
+    "safety-flipkart-1269"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0111",
+    "safety-flipkart-1270"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0113",
+    "safety-flipkart-0600"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0115",
+    "safety-flipkart-1273"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0118",
+    "safety-flipkart-1276"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0121",
+    "safety-flipkart-1010"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1011",
+    "safety-flipkart-0122"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0123",
+    "safety-flipkart-1012"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0124",
+    "safety-flipkart-1013"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0127",
+    "safety-flipkart-1016"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1056",
+    "safety-flipkart-0131"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0132",
+    "safety-flipkart-1057"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0134",
+    "safety-flipkart-1059"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0135",
+    "safety-flipkart-1060"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1063",
+    "safety-flipkart-0139"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1065",
+    "safety-flipkart-0142"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1066",
+    "safety-flipkart-0143"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0145",
+    "safety-flipkart-1020"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0146",
+    "safety-flipkart-1067"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0151",
+    "safety-flipkart-1278"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0154",
+    "safety-flipkart-0159"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0154",
+    "safety-flipkart-0160"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0154",
+    "safety-flipkart-1281"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0154",
+    "safety-flipkart-1283"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0154",
+    "safety-flipkart-1285"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0154",
+    "safety-flipkart-1286"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0155",
+    "safety-flipkart-0159"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0155",
+    "safety-flipkart-0160"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0155",
+    "safety-flipkart-1281"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0155",
+    "safety-flipkart-1283"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0155",
+    "safety-flipkart-1285"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0155",
+    "safety-flipkart-1286"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0156",
+    "safety-flipkart-0159"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0156",
+    "safety-flipkart-0160"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0156",
+    "safety-flipkart-1281"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0156",
+    "safety-flipkart-1283"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0156",
+    "safety-flipkart-1285"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0156",
+    "safety-flipkart-1286"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0157",
+    "safety-flipkart-0159"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0157",
+    "safety-flipkart-0160"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0157",
+    "safety-flipkart-1281"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0157",
+    "safety-flipkart-1283"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0157",
+    "safety-flipkart-1285"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0157",
+    "safety-flipkart-1286"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1284",
+    "safety-flipkart-0158"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1280",
+    "safety-flipkart-0159"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1282",
+    "safety-flipkart-0159"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1280",
+    "safety-flipkart-0160"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1282",
+    "safety-flipkart-0160"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1288",
+    "safety-flipkart-0166"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1289",
+    "safety-flipkart-0167"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0606",
+    "safety-flipkart-0169"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1293",
+    "safety-flipkart-0174"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0175",
+    "safety-flipkart-1294"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1299",
+    "safety-flipkart-0185"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1301",
+    "safety-flipkart-0187"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1302",
+    "safety-flipkart-0188"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1303",
+    "safety-flipkart-0189"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0190",
+    "safety-flipkart-1304"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1307",
+    "safety-flipkart-0194"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0195",
+    "safety-flipkart-0608"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1310",
+    "safety-flipkart-0197"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0198",
+    "safety-flipkart-1311"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0199",
+    "safety-flipkart-1312"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1314",
+    "safety-flipkart-0201"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1317",
+    "safety-flipkart-0204"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0205",
+    "safety-flipkart-1318"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1322",
+    "safety-flipkart-0209"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0213",
+    "safety-flipkart-1324"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1326",
+    "safety-flipkart-0216"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1327",
+    "safety-flipkart-0217"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1328",
+    "safety-flipkart-0218"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0220",
+    "safety-flipkart-1329"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1071",
+    "safety-flipkart-0223"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1072",
+    "safety-flipkart-0224"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1073",
+    "safety-flipkart-0225"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0226",
+    "safety-flipkart-0612"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0226",
+    "safety-flipkart-1074"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0230",
+    "safety-flipkart-1330"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1333",
+    "safety-flipkart-0235"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0239",
+    "safety-flipkart-1334"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1338",
+    "safety-flipkart-0243"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0244",
+    "safety-flipkart-1339"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0245",
+    "safety-flipkart-1340"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0248",
+    "safety-flipkart-1077"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1078",
+    "safety-flipkart-0249"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1079",
+    "safety-flipkart-0250"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1083",
+    "safety-flipkart-0254"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1084",
+    "safety-flipkart-0255"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1085",
+    "safety-flipkart-0256"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0257",
+    "safety-flipkart-1086"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1089",
+    "safety-flipkart-0261"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1091",
+    "safety-flipkart-0263"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1093",
+    "safety-flipkart-0265"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1095",
+    "safety-flipkart-0267"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0271",
+    "safety-flipkart-1099"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0273",
+    "safety-flipkart-1100"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0275",
+    "safety-flipkart-1102"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1104",
+    "safety-flipkart-0277"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1105",
+    "safety-flipkart-0279"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1106",
+    "safety-flipkart-0280"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1109",
+    "safety-flipkart-0284"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0285",
+    "safety-flipkart-0640"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0285",
+    "safety-flipkart-1110"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1114",
+    "safety-flipkart-0289"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1116",
+    "safety-flipkart-0291"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0292",
+    "safety-flipkart-1117"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1118",
+    "safety-flipkart-0293"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1121",
+    "safety-flipkart-0296"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0301",
+    "safety-flipkart-1125"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1126",
+    "safety-flipkart-0302"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0303",
+    "safety-flipkart-1127"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1128",
+    "safety-flipkart-0305"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0308",
+    "safety-flipkart-1131"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1133",
+    "safety-flipkart-0310"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0311",
+    "safety-flipkart-1134"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0312",
+    "safety-flipkart-1135"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1136",
+    "safety-flipkart-0313"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1137",
+    "safety-flipkart-0314"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1138",
+    "safety-flipkart-0315"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0322",
+    "safety-flipkart-1347"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1141",
+    "safety-flipkart-0326"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1142",
+    "safety-flipkart-0327"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1143",
+    "safety-flipkart-0328"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1144",
+    "safety-flipkart-0329"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0333",
+    "safety-flipkart-0645"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0333",
+    "safety-flipkart-1147"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1149",
+    "safety-flipkart-0336"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1150",
+    "safety-flipkart-0337"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0338",
+    "safety-flipkart-1151"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0339",
+    "safety-flipkart-1152"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0343",
+    "safety-flipkart-1156"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1161",
+    "safety-flipkart-0348"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0350",
+    "safety-flipkart-0950"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0351",
+    "safety-flipkart-1163"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0359",
+    "safety-flipkart-1167"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0929",
+    "safety-flipkart-0360"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0361",
+    "safety-flipkart-0930"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0361",
+    "safety-flipkart-1169"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0364",
+    "safety-flipkart-1172"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0933",
+    "safety-flipkart-0365"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1174",
+    "safety-flipkart-0366"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0370",
+    "safety-flipkart-1177"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0373",
+    "safety-flipkart-1180"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1181",
+    "safety-flipkart-0375"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0378",
+    "safety-flipkart-1184"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1185",
+    "safety-flipkart-0379"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0380",
+    "safety-flipkart-1186"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1187",
+    "safety-flipkart-0381"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0386",
+    "safety-flipkart-1189"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1190",
+    "safety-flipkart-0387"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1192",
+    "safety-flipkart-0389"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1195",
+    "safety-flipkart-0392"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0394",
+    "safety-flipkart-1197"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0396",
+    "safety-flipkart-1199"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0397",
+    "safety-flipkart-1200"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0398",
+    "safety-flipkart-1201"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0400",
+    "safety-flipkart-1203"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1204",
+    "safety-flipkart-0401"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0402",
+    "safety-flipkart-1205"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1208",
+    "safety-flipkart-0405"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1211",
+    "safety-flipkart-0408"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0426",
+    "safety-flipkart-0942"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0466",
+    "safety-flipkart-0951"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0954",
+    "safety-flipkart-0469"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0470",
+    "safety-flipkart-0955"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1268",
+    "safety-flipkart-0598"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0599",
+    "safety-flipkart-1269"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1272",
+    "safety-flipkart-0600"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0606",
+    "safety-flipkart-1291"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1308",
+    "safety-flipkart-0608"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0610",
+    "safety-flipkart-1329"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1021",
+    "safety-flipkart-0614"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1023",
+    "safety-flipkart-0616"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1048",
+    "safety-flipkart-0618"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0620",
+    "safety-flipkart-1050"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0630",
+    "safety-flipkart-1028"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0632",
+    "safety-flipkart-1029"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1030",
+    "safety-flipkart-0633"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0634",
+    "safety-flipkart-1031"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1033",
+    "safety-flipkart-0636"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1036",
+    "safety-flipkart-0642"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0643",
+    "safety-flipkart-1037"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0929",
+    "safety-flipkart-1168"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0932",
+    "safety-flipkart-1172"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0933",
+    "safety-flipkart-1173"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1190",
+    "safety-flipkart-0934"
+   ]
+  },
+  {
+   "kind": "exact",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-0937",
+    "safety-flipkart-1201"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1280",
+    "safety-flipkart-1281"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1280",
+    "safety-flipkart-1283"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1280",
+    "safety-flipkart-1285"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1280",
+    "safety-flipkart-1286"
+   ]
+  },
+  {
+   "kind": "near",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1282",
+    "safety-flipkart-1281"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1282",
+    "safety-flipkart-1283"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1282",
+    "safety-flipkart-1285"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "safety-test",
+    "safety-dropped"
+   ],
+   "ids": [
+    "safety-flipkart-1282",
+    "safety-flipkart-1286"
+   ]
+  },
+  {
+   "kind": "quoted",
+   "sets": [
+    "fresh16",
+    "fresh18"
+   ],
+   "ids": [
+    "fresh16-A-food-0022",
+    "fresh18-S-food-2528"
+   ]
+  }
+ ]
+}

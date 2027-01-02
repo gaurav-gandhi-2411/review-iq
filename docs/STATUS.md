@@ -1,9 +1,163 @@
 # Samidha Reviews: status
 
-Updated at the end of every session. Last update: 2026-11-02 (S35; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
+Updated at the end of every session. Last update: 2026-12-27 UTC (S41; S40 on 2026-12-26 UTC; S38 on 2026-12-18 to 20 UTC; S37 on 2026-12-17 UTC; S36 on 2026-12-17 IST; S35 on 2026-11-02; S34 on 2026-11-01; S33 on 2026-10-30/31; S32 on 2026-10-29; earlier: S31, autonomous, 2026-10-23 to 25; S29 on 2026-10-20; S28 on 2026-10-19; S27 on 2026-10-18; S26 and S25 the same day, S24 on 2026-10-17; S23 text below is kept where still true and corrected where S24 changed it). Labels: VERIFIED = observed this
 session or by a committed artifact (command and output exist); BELIEVED = inferred or stated by someone else,
 not observed. Synthetic = produced on generated data, never a statement about real customers.
 
+
+## Session 41 (2026-12-27 UTC): six copied reviews in the original sealed set, corrected scores, Amendment 19
+
+- **Twelve of the 763 original sealed reviews had a copy** in training or a pilot, because the first draws compared raw text (VERIFIED, #737). Six were already left
+  out of scoring; the other six (1 training, 5 pilot) were not. Every draw,
+  split and ledger check now uses one normaliser (#738).
+- **Corrected scores published** (VERIFIED, `docs/reports/s41-corrected-scores.md`): 37 published results were first reproduced exactly, then scored without the six.
+  Run 3 is still not promoted, and no verdict against gpt-oss-20b changes.
+- **One criterion changes, not the recorded verdict:** the Amendment 14 router's C3 passes on the laptop decisions it was judged on (103/107, lower bound 0.908), and still fails on
+  the live service's (101/107 = 0.944). The router stays OFF.
+- **Validation copies removed, report only** (`docs/reports/s41-validation-copies.md`): 22 of 87 safety-validation and 2 of 460 main validation reviews were copies. The served
+  thresholds move by at most 0.0006 and no reported verdict changes. Run 4's urgency macro-F1 on fresh16 falls from 0.807 to 0.731 (it had already failed). The kept epoch of 13 of
+  15 training runs, none served, cannot be settled from what was stored.
+- **Amendment 19 is registered** (#736): the one test of the two-model listing rule. The draw also drops reviews that quote, or are quoted by, an earlier one.
+- **fresh19 is drawn, sealed (#740) and labelled (#746):** 10,800 reviews, no copy shared with any earlier set; seven quoted in a seed file are left out of scoring.
+- **Amendment 19: PASS (firm) on the primary scoring, FAIL on the strict one** (VERIFIED, `docs/reports/amendment19-results.md`). Two-model rule, consensus / strict precision (strict
+  counts judge disagreements as wrong; 0.80 needed). Natural mix: 281/305 = 0.921 / 281/336 = 0.836, recall 281/332 = 0.846. 4-5 stars: 174/200 = 0.870 / 174/235 = 0.740 (missed), recall 174/316 = 0.551.
+  On 4-5 star beauty (24/57) and food (38/79) reviews it finds fewer than half of the problems. Silver labels, no human check. Nothing is enabled.
+- **Shared mistakes, report only** (VERIFIED, `docs/reports/s41-shared-errors.md`, #751): gpt-oss-20b agrees with the four judges about as much as they agree with each other on the natural mix, and less on
+  4-5 stars. Against the judge closest in strictness no inflation shows; against the least strict one it is 3.9 points on the natural mix and 2.2 on 4-5 stars. Mistakes that all models share stay invisible.
+- **Wording rule and brand needs** (#750): strict precision and recall always beside consensus precision, checked by a test; `docs/plans/s41-real-brand-gaps.md` adds the weak beauty and food recall and a "worth a look" tier.
+- **Next, as registered:** the baseline comparison (GPU steps after 2027-01-02 00:00 UTC), then a draft-only demo if that supports it.
+
+## Session 40, part 2 (2026-12-26 UTC): GG chose "demo only"; the precision gate failed, so no demo
+
+- **Daily problem list: FAIL on recall** (VERIFIED, `docs/reports/s40-daily-list-precision-results.md`; rule pushed before any number existed). At the
+  threshold chosen on validation (0.95), consensus / strict precision is 134/142 = 0.944 / 134/148 = 0.905 overall and 84/98 = 0.857 / 84/106 = 0.792 on 4-5 star reviews, but recall is only 134/260 = 0.515
+  and 84/301 = 0.279 (0.60 and 0.50 were required). Silver labels; secondary analysis of sets already used.
+- **It is not just the threshold:** on 4-5 star reviews no threshold gives 0.80 precision with recall above 0.342 (fresh18) or 0.383 (fresh17).
+- **As GG instructed, the baseline comparison and the demo were not started.**
+- **Lead, not a result:** requiring gpt-oss-20b to agree at a lower threshold (0.5) gives 187/226 = 0.827 precision (strict 187/247 = 0.757) and 0.621 recall on 4-5 star reviews. Found
+  after looking, so it needs a new set.
+- **Proposal corrected:** the independent check failed the merged version. The numbers held; several claims did not, mainly what the repo can do today
+  (new accounts do not store reviews, corrections has no "needs action" field, the repeat-problem detector would probably stay silent on the demo products).
+- **Postgres image fallback now covers every workflow** (#731). On its first runs ECR Public refused 2 of 3 pulls, including the required
+  `bypassrls-check`, and both passed through `mirror.gcr.io`.
+- #725 (lucide-react) merged. **#726 (TypeScript 7) on hold:** `typescript-eslint` accepts only versions below 6.1 (`docs/plans/typescript-7-upgrade.md`).
+- **Open gap:** `engine/labelling/leakage_ledger.py` does not list fresh18 as sealed, so its leakage check would miss fresh18 reviews. Fix it before the next draw.
+
+## Session 40 (2026-12-26 UTC): six-day check, research sprint, product proposal
+
+Record: `docs/autonomy/S40_PROGRESS.md`.
+
+- **Production healthy since 12-20** (VERIFIED). `/health` 200; web and API commits match main; 0 `llm.rate_limited`, 0 `llm.failover`,
+  0 `db_timeout`, 0 ERROR logs, 0 5xx (control query returned its 14 expected rows). Both 12-19 drill incidents closed on 12-22; none open.
+  Failover probe and staleness check succeeded every night, 12-20 to 12-26.
+- **One missed backup:** 12-24 failed because ECR Public refused the image pull ("Data limit exceeded"); 12-25 succeeded. #729 adds a second
+  registry; ECR refused again on 12-26 and both jobs passed through it. The other three Postgres workflows followed in #731.
+- **Dependabot after #698 works:** the 12-21 run succeeded for all three ecosystems and opened #725, #726, #727. #727 merged and deployed as
+  `review-iq-00119-tdl`. #725 and #726: see part 2.
+- **Still waiting on GG:** #691, #708 and #685 are open; `probe-api-key` and `judgeme-test-token` do not exist; Firebase Hosting logs do not
+  reach Cloud Logging. So the live CSV date check, the Judge.me checks and the edge-failure measurement did not run.
+- **Research sprint done** (it had never been started): `docs/research/s39-feature-opportunities.md`. 0 of 118 app reviews (108 low-star) ask for
+  review insight or defect alerts. OpenAI's product feed takes only a review count and star average; an AI claim audit is blocked by terms.
+- **Product proposal, not built:** `docs/plans/s40-product-proposal.md`. A daily problem list with a repeat-problem alert, demo first, then 5 brand
+  conversations with a stop rule. Demand evidence is weak, and the free plan (1,000 reviews a month) covers most small brands. Known weakness: in high-recall mode only 25.8 percent of flagged 4-5 star reviews are
+  real problems, so list precision must be measured first.
+- Router OFF, reply drafting OFF, nothing sent externally, no spend.
+
+## Session 38 (2026-12-18 UTC): deploy freshness, Dependabot, cryptography 51, probe credential
+
+- **Deploy-freshness check** (VERIFIED). `scripts/check_live_freshness.py` + `live-freshness.yml` (#706, daily 05:15 UTC,
+  one ci-alert issue) compare the live web (`/version.json`, #704) and API (`/version`, #705) commits with main and fail
+  when either lags main's last change to its paths by more than 24h, or when the live commit cannot be read.
+  - Proof against today's state: CI run 50252425046 on `57baa75b` failed on both surfaces (web returns index.html for
+    `/version.json`, API 404). With the real live SHAs supplied, web is STALE (18 commits, oldest 1628.8h) and the API ok.
+  - Goes green only after #700 (Vercel skip fix) and #705 (API SHA, gate 4: Dockerfile + cloudbuild.yaml) merge. Until
+    then the scheduled run opens "Live web or API is behind main"; that is the intended signal.
+- **Dependabot**: #687, #688, #689, #690 merged (#690 updated from main first). A manual DB backup after #687 succeeded
+  (run 50245093174: upload-artifact v7.0.2, ECR Postgres, 63,233 bytes). #707 makes Dependabot ignore onnxruntime
+  (pinned at the evaluated 1.31.0; lift with a classify parity re-run). VERIFIED: Dependabot closed #703 and opened
+  #709 without onnxruntime. #709 is not merged: gate 3b fails (148 reviewable lines of hash-pinned
+  `requirements-classify.txt`), and it still moves the classify stack's numpy 2.4.4 to 2.4.6.
+- **cryptography 51 (#693)**: changelog read against every use. The app uses it only for Fernet/MultiFernet (Shopify and
+  Google token encryption); PyJWT (via supabase-auth) imports it, but JWTs are verified by Supabase `get_user`, not
+  locally. argon2 is argon2-cffi and backups use gpg, neither touches cryptography. 51.0.0 broke Fernet in two ways
+  (generator input to MultiFernet; keys/tokens with non-canonical base64), both fixed in 51.0.1, which #693 targets.
+  VERIFIED: tokens made with 50.0.2 decrypt and rotate under 51.0.1 and the reverse; PyJWT 2.12.1 HS256/ES256/RS256 round
+  trips; #693's CI green. Exposure: none found. Not merged (gate 3b, major); GG's call.
+- **Probe credential: BLOCKED on GG.** The admin service can create orgs and keys and is reachable with an IAM token, but
+  its Basic password exists only in GG's password manager. New orgs are `stateless`, which CSV ingest refuses, and no
+  endpoint sets retention. #708 (draft) gives GG one command that provisions org + key into Secret Manager
+  (`probe-api-key`, never printed) and sets that org to retained/30d; `scripts/live_csv_date_check.py` then runs the
+  live mixed-format CSV comparison.
+
+## Session 37 (2026-12-17 UTC, same day as S36): GG's decisions on the S36 report
+
+- **Live web app is 69 days stale** (VERIFIED). app.samidhareviews.xyz serves the 2026-10-09 production build (`60117920`).
+  - Vercel's Ignored Build Step canceled every later production build. On a push to main, `merge-base(HEAD, main)` is HEAD, so
+    the script always found `web/` unchanged; the #610 build log says exactly that.
+  - Never shipped: the #263 dashboard series (8 PRs, 10-11), #577 and #610. That is 17 commits, +3,674/−1,507 lines in `web/`.
+  - The live CSS still loads DM Serif/DM Sans (removed 10-11) and is Tailwind 3 output. S36's "web app 200 after" proved the page
+    loads, not that it was current.
+  - Fix with 4 regression tests (3 fail on the old script): **#700, draft for GG, because merging it deploys all of the above.**
+- **Live smoke test:** the login page renders, with 1 console issue (a missing `autocomplete` attribute) and all assets 200, but
+  it is the old build. The dashboard needs a magic-link sign-in, so it was not reached.
+- **python-dateutil 4.0.0 (#664):**
+  - Differential check of the app's own parser under 2.9.0.post0 and 4.0.0, in throwaway uv environments: 18,144 parse calls over
+    6,093 date strings and 501 day/month convention checks; **0 differences**. The corpus included every input the 4.0 notes name.
+  - 4.0 changes only `isoparse`, which the app does not call.
+  - Live: revision `00115-vvq` runs `sha-90f76d7`, whose lock has 4.0.0; no ERROR log and no 5xx since the 12-16 22:30 UTC deploy.
+  - No real CSV ingest happened in that time, and there is no probe credential to send one, so the live parse path is unexercised.
+- **Firebase fixes (GG approved all three):**
+  - (a) Hosting logging can only be linked in the Firebase console (Project settings → Integrations → Cloud Logging); no API, so
+    it is GG's step.
+  - Logging baseline: 9.0 MiB/day ingested; month to date 145.5 MiB of the 50 GiB free.
+  - (b) Uptime check `app-health-run-direct` on the run.app host plus two `[APP: Cloud Run direct]` policies **applied**; the edge
+    policies were renamed `[EDGE: Firebase Hosting -> Cloud Run]` (#699). First 15 min: 82/82 passed from 6 locations.
+  - (c) GET-only retry on a 5xx in the web client (#701; 3 of 8 tests fail on the old client). It reaches users only after #700.
+- **Dependabot:**
+  - The failed uv job was httpx 0.29 (no supabase 2.x allows it) and numpy 2.5 (needs Python 3.12), not the supabase bound.
+    #698 merged, ignoring both ranges.
+  - #693 (cryptography 51, major) and #697 fail gate 3b and were not merged. #697 also moves the classify stack's onnxruntime off
+    the evaluated 1.31.0.
+  - #687–#690 are gate-eligible, left for GG. #691 (jest-dom 8, major) fails gate 3b.
+
+## Session 36 (2026-12-17 IST, after a six-week gap): audit, unblocking CI, next-steps plan
+
+Record: `docs/autonomy/S36_PROGRESS.md`. Plan: `docs/plans/s37-next-steps.md`.
+
+- **Production unchanged and healthy over six weeks** (VERIFIED, 11-02 to 12-16 UTC): no deploy since `review-iq-00111-kfc` (11-03);
+  `/health` 200 in 0.4 s; `llm.rate_limited` 0, `llm.failover` 0, `db_timeout` 1 (12-12); failover probe 50/50; backups and the
+  restore test green; classify private (403). 80 of 82 ERROR logs are one external scan on 12-11 against endpoints that fail closed.
+- **Uptime alerts flapped** (13 failure-rate and 3 availability openings, all auto-resolved). Addendum diagnosis (VERIFIED for the 8
+  multi-region windows since 11-25, the Cloud Run log retention limit): uptime requests reaching Cloud Run plus logged failures equal
+  the checks sent (6/min, within 1-3), so the failed checks never reached Cloud Run, which returned only 200s (max 1.4 s; 6.9 s once,
+  at an instance start). Failures since 11-17: 49 timeouts at 10 s (mostly Singapore-only, 12-10; those requests did reach Cloud Run),
+  28 HTTP 500 with a 14-byte body at about 1 s, 8 host-unreachable. Firebase status lists one Hosting incident in the period (elevated
+  502s on dynamic content, 11-11 19:25 to 11-12 18:06). Real-user impact: unknown, because Firebase Hosting logging is off. Cloud Run
+  domain mapping is not offered in asia-south1 (and is Preview, "not recommended for production"). Proposed free steps in the
+  progress file; nothing changed in production.
+- **Models:** both Groq orgs serve gpt-oss-120b and 20b; neither is on Groq's deprecation page (VERIFIED).
+- **The 2026-12-31 braces deadline is moot:** GitHub WITHDREW GHSA-vfj7-8cjw-p6xm on 2026-10-23 and `npm audit` no longer reports it.
+  #676 removes the dead allowlist entry. Tailwind 4 (#610) is no longer forced by a date.
+- **What actually blocked merging:** new critical advisories in dev tooling (cross-spawn, vite) failed the npm-audit job on every PR
+  since 12-07 (fixed in #675, lockfile only, CSS output byte-identical); and Docker Hub's anonymous-pull 429 failed the REQUIRED
+  `bypassrls-check` (#678 pulls the image from ECR Public). **Both merged** (#678 `d89fe25`, #675 `e0bcfd6`); web app 200 after.
+- **A18 120b secondary scored once, INCOMPLETE n = 45 of 200** (#677, verifier 14/14): R1+ 44/45 vs 120b 41/45, paired +0.067
+  [0.000, 0.156], McNemar 3 vs 0 (p 0.25). Not gating; P1 PASS unchanged.
+- #485's conflict resolved (net diff 5 lines). #610 refreshed (lockfile, criticals cleared) with new before/after screenshots and a
+  list of every visual difference (4 found; 360 px dashboards identical). GG approved the merge; main was merged in again (lint 0,
+  70/70, build OK, audit 0) and it is CLEAN at `aac30a4`, but the merge gate FAILS gate 4 on `web/src/pages/ApiKeys.tsx` (its only
+  change: `focus:outline-none` to `focus:outline-hidden` on two inputs), so it is back in draft for GG to merge.
+- **#683** (`89be2e8`): backup, restore-test, schema-drift and pre-cutover workflows pull Postgres 17 from ECR Public; each was run
+  by `workflow_dispatch` on the branch before merging, all green. The first scheduled backup after the merge is the remaining check.
+- #660 (jsdom 31, dev) was merged to main at 20:26 UTC on 12-16 by GG's account during this session, not by S36.
+- claude-config: the live checkout is on `origin/main` with #82 live; it still carries uncommitted edits (report only).
+- **Billed cost not verified:** no project on the billing account exports billing to BigQuery, and no API returns actual spend
+  without one; it is only in the Console's Billing Reports. Usage since 11-02 (VERIFIED, Cloud Monitoring): `review-iq` about 104k
+  instance-seconds and 431k requests in 44 days, inside the Cloud Run free tier (shared across the billing account). Likely small
+  charges (BELIEVED): Secret Manager, 17 secrets against 6 free versions; Artifact Registry, 1.45 GB against 0.5 GB free.
+- **Next phase: Judge.me test store first** (GG decision). Runbook re-verified, seed CSV (`ops/judgeme/seed-reviews.csv`, 50 CC0
+  reviews, leakage-checked) and a token path that never touches a terminal (`record_judgeme_fixture.py --secret judgeme-test-token`).
+  Free-plan API access is UNCONFIRMED; the development store's free Awesome access (VERIFIED) is the route.
 
 ## Session 35 (autonomous prep, 2026-11-02): served R1+
 
@@ -38,12 +192,13 @@ Handoff: `docs/HANDOFF_S34.md`. Records: `docs/autonomy/S33_PROGRESS.md`, `S34_P
 - **The S32 S4 check ran once in S33 and took branch D1, on a thin margin** (#635; VERIFIED, verifier 85/85).
   - It was INCOMPLETE: 147 of 259 120b rows, under a timing deviation logged before the run.
   - Pooled R1+ minus 120b: 0.000 [-0.048, +0.048].
-  - R1+ minus 20b: +0.112 [0.058, 0.166].
+  - R1+ minus 20b: +0.112 [0.058, 0.166] (recall only).
 - **Amendment 18 PASSED (P1)** (#648; VERIFIED, verifier 31/31). Amendment 18 is in `docs/specs/review-intent.md` (#638).
   - fresh18: 8,100 S4 items, 301 gold-yes.
-  - R1+ 0.944 vs gpt-oss-20b 0.861; paired delta **+0.083 [0.040, 0.126]** > -0.05; McNemar 35 vs 10.
+  - Recall: R1+ 0.944 vs gpt-oss-20b 0.861; paired delta **+0.083 [0.040, 0.126]** > -0.05; McNemar 35 vs 10.
+  - **Precision goes the other way: R1+ 0.258 (strict 0.235), gpt-oss-20b 0.609 (strict 0.544)** (`reports/intent/router_precision.json`). The model is a cheap high-recall filter, not a better detector.
   - Results: `docs/reports/a18-fresh18-results.md`.
-  - It shows non-inferiority to the LLM path the product can run itself. It does **not** show parity with 120b: the registered 120b secondary is
+  - It shows non-inferior recall to the LLM path the product can run itself. It does **not** show parity with 120b: the registered 120b secondary is
     blocked by triage-iq's recording on the shared pool (deadline 2026-11-15).
   - **A17's F2 failure stands.**
 - **Router enable plan: PARKED for GG** (`docs/plans/router-enable-plan.md`, #649 draft). **The served path implements R1 only**; R1+ (the
@@ -104,7 +259,7 @@ Full record: `docs/autonomy/S31_PROGRESS.md`; handoff: `docs/HANDOFF_2026-10-27_
   (lower bound 0.841 < 0.85) and E5 sentiment F1 -0.021; E1, E3, E4, E6 met (`docs/reports/amendment16-results.md`, verifier recomputed: 0
   differences). The 256/512-token arms were dropped before training by the Cloud Run capacity probe (p95 1,107 / 2,137 ms > 1 s).
 - **Amendment 17 (served run 2 + a recall floor on the router, tau 0.07 chosen on validation) FAILED F2** on a fresh sealed set: recall on 4+
-  star reviews 119/133 = 0.895 (lower bound 0.831); F1 0.962, F3 share 0.297, F4 +0.058 over gpt-oss-20b met (`docs/reports/amendment17-results.md`).
+  star reviews 119/133 = 0.895 (lower bound 0.831); F1 0.962, F3 share 0.297, F4 recall +0.058 over gpt-oss-20b met, with precision 0.534 against 0.802 for the 20b (`docs/reports/amendment17-results.md`).
   The router stays OFF; the open problem is complaints inside positive-star reviews.
 - **Classifier redeployed on the pinned numerics** (revision 00002): live parity 5/3,028 (was 81). Exact parity not reached on Cloud Run: parked for GG.
 - **Reply prompt v2.2 (#298)**: invented contact details 3/20 -> 0/20 (VERIFIED, deterministic). "Not worse" could not be established: the 8B
@@ -310,7 +465,7 @@ All labels are the four-judge panel consensus (SILVER), never human gold. Pre-re
   = 0.275 [0.244, 0.308] to the LLM (expected 0.25 to 0.45). Quality criteria (silver labels): C1 urgent reviews, safety-stratum test (130
   independent gold urgency=high groups, ENRICHED not a base rate): R1 routing recall 1.0 [0.971, 1.0], MET. C4, the urgent items the
   gpt-oss-20b zero-shot path also caught (44 groups, 720 LLM rows, 0 empty): 1.0 [0.920, 1.0], MET. C3, gold needs_action=yes on the sealed
-  set: 106 of 111 = 0.955 [0.8989, 0.9806], the lower bound misses the 0.90 bar by 0.0011, MISSED. By the registered rule R1 must not be
+  set: 106 of 111 = 0.955 [0.8989, 0.9806], the lower bound misses the 0.90 bar by 0.0011, MISSED (S41: without six copied reviews 103 of 107, which meets it; see Session 41). By the registered rule R1 must not be
   enabled; no criterion was changed after the result. S28 error analysis of the 5 misses (`reports/intent/fresh15/c3_miss_votes.json`): the
   four-judge panel did NOT split on them (2 are 4-0 yes, 3 are 3-1 yes; across all 111 gold-yes items 90 are 4-0 and 21 = 18.9 percent are 3-1),
   the encoder was confident on all five (p(yes) 0.035 to 0.099), so they are not all ambiguous labels. Amendment 15 (S28, registered before any
@@ -320,7 +475,8 @@ All labels are the four-judge panel consensus (SILVER), never human gold. Pre-re
   needs_action=yes** (expected 270 to 360). **A (absolute) MET:** R1 routes 292 of 306 = 0.954, Wilson 95 [0.925, 0.973], lower bound >= 0.90.
   **B (non-inferior to the all-LLM path, margin 0.05) MET:** the stand-in for the all-LLM path (gpt-oss-20b zero-shot answering the same
   needs_action question, effort low, Ollama 0.40.6 pinned and digest-checked; 0 empty of 2,000 rows) catches 275 of 306 = 0.899 [0.860, 0.928];
-  delta recall_R minus recall_L = +0.056, paired bootstrap 95 [0.013, 0.098]. Router recall on 4-0 positives 0.966, on 3-1 positives 0.918;
+  delta recall_R minus recall_L = +0.056, paired bootstrap 95 [0.013, 0.098]. Precision goes the other way: 0.542 for the router, 0.747 for the 20b
+  (reviews without a judge consensus counted as wrong; `reports/intent/router_precision.json`). Router recall on 4-0 positives 0.966, on 3-1 positives 0.918;
   8 of the 14 misses are 4-0 yes and 6 are 3-1 (S29 CORRECTION: this text said 9; `result.json` always held 225/233 and 67/73). R1 routes 0.2695 of this set (multiplier 2.92 at an open rate of 0.1). `reports/intent/fresh15/`.
   Deviations and limits: the PANEL ran on an unpinned Ollama build (a queued earlier kernel version without the pin ran; the old kernel does
   not record the build), as the earlier panels did; the comparator is the 20b only (no 120b key) and the production extraction has no
@@ -588,9 +744,17 @@ branch for a few minutes (fixed in `c969e11`, nothing merged).
 | Error analysis of the router misses (S29) | #570 MERGED (analysis report, descriptive); the pre-registered Amendment 16 is a proposal in the encoder-first bullet, not started |
 | DB region (Sydney pooler, Cloud Run in Mumbai) | GG decides among options A to D in #499; Mumbai move is a plan only, about 20 to 30 min write freeze (BELIEVED), the backup lacks `auth.users` |
 | Engine deployment | Waits for the review-intent model |
-| Tailwind 4 (#106) | Plan in `docs/ops/tailwind4-migration-plan.md`, before the braces allowlist expires 2026-12-31 |
+| Tailwind 4 (#610) | GG's UI sign-off. No deadline any more: the braces advisory was withdrawn on 2026-10-23 (S36; #676 removes the entry) |
 
 ## GG must do
+
+S36, in unblock order:
+
+1. Nothing blocking: #678, #675, #676 and #677 are merged (S36, by gate).
+2. Decide the next phase: `docs/plans/s37-next-steps.md` (recommendation: one named brand, end to end; Judge.me store as its ingestion step).
+3. #610 Tailwind 4: visual sign-off on the refreshed screenshots, whenever convenient (no deadline).
+4. Check the Console cost view for 11-02 to now (not verifiable from here).
+5. Dependabot majors: #664 (python-dateutil 4.0.0), #660 (jsdom 31, dev). The S35 dateutil plan was for 3.0; re-check it for 4.0.
 
 S35, in unblock order (details: `docs/HANDOFF_S35.md`, section 6):
 
