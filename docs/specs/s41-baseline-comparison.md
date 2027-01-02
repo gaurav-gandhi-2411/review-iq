@@ -77,3 +77,10 @@ Fixed in `engine/intent/star_compare.py` and its tests:
 
 Free compute only. Our model scores all 66,357 reviews on Kaggle CPU (about 4.5 hours). gpt-oss-20b reads only the reviews our model flags. The panel (at most 5,850 reviews, about 13 GPU-hours) runs after the free GPU quota
 resets on 2027-01-02 00:00 UTC. Both GPU jobs together must fit one week's 30 hours; if they do not, the rest waits a week and no size changes. Computed once; an independent verifier recomputes it. No review text enters the repo.
+
+## Report-only additions (added 2027-01-02 in S42, while the panel kernel was running and before any panel label existed; changes no rule above)
+
+- **Strict:** the same score with a confirmed problem needing all four judges (4 of 4), shown beside the registered 3 of 4. It never enters the decision.
+- **Intervals:** 95 percent percentile intervals from 2,000 resamples (seed 65) of the labelled months, with replacement inside each month group, for events caught (labelled and
+  weighted), Samidha minus each star alert, false alerts per product-month, the median lead in days and the "only" counts. For both the registered and the strict score.
+- The decision stays `main.SUPPORTED`, computed once as registered.
